@@ -13,26 +13,30 @@
 /* ── 卡片 ─────────────────────────────── */
 .ring {
   position: fixed; inset: 0; z-index: 1; overflow: hidden;
-  perspective: 1500px; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  perspective: 1500px; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  cursor: grab;
 }
+.ring.is-drag, .ring.is-drag .card { cursor: grabbing; }
 .card {
   position: absolute; left: 0; top: 0; display: block; padding: 0; overflow: hidden;
   border-radius: 14px; background: var(--ink); color: var(--paper); text-align: left;
   box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
-  will-change: transform, width, height, opacity; backface-visibility: hidden;
+  will-change: transform, opacity; backface-visibility: hidden; contain: layout paint;
   cursor: pointer;
 }
 .card img {
   position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover;
-  filter: grayscale(0.7) sepia(0.28) contrast(1.06) brightness(var(--lum, 0.8)); pointer-events: none;   /* 老图统一成暖调的单色，和黑白地图是一家 */
+  filter: grayscale(0.7) sepia(0.28) contrast(1.06) brightness(0.86); pointer-events: none;   /* 老图统一成暖调的单色，和黑白地图是一家 */
 }
+/* 卡片的明暗：一层黑，只改透明度 */
+.card__dim { position: absolute; inset: 0; background: #04060b; opacity: 0; pointer-events: none; will-change: opacity; }
 .card::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   background: linear-gradient(180deg, rgba(4, 6, 11, 0.38) 0%, rgba(4, 6, 11, 0) 34%, rgba(4, 6, 11, 0.2) 56%, rgba(4, 6, 11, 0.9) 100%);
   box-shadow: inset 0 0 0 1px rgba(241, 237, 228, 0.16);
 }
 .card__txt { position: absolute; inset: 0; z-index: 1; display: block; }
-.card__no { position: absolute; left: 20px; top: 16px; font-size: 13px; letter-spacing: 0.14em; color: var(--tone); }
+.card__no { position: absolute; left: 20px; top: 16px; font-size: 13px; letter-spacing: 0.14em; color: var(--tone); text-shadow: 0 1px 10px rgba(4, 6, 11, 0.9); }
 .card__name {
   position: absolute; right: 18px; top: 18px; writing-mode: vertical-rl;
   font-size: clamp(24px, 2.5vw, 38px); font-weight: 500; letter-spacing: 0.1em; line-height: 1.15;
@@ -72,15 +76,23 @@
 }
 .stage__ctl button:hover { border-color: var(--paper); background: rgba(241, 237, 228, 0.1); }
 .stage__ctl button:active { transform: scale(0.94); }
-.stage__hint {
-  position: absolute; left: 60%; transform: translateX(-50%);
-  display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; color: var(--fog); letter-spacing: 0.06em; white-space: nowrap;
+/* 卡片正下方的向下箭头：点一下走进这张卡片（位置由 main.js 量出来，写在 --cx / --cy 上） */
+.stage__enter {
+  position: absolute; left: var(--cx, 60%); top: var(--cy, 80%); width: 44px; height: 44px; margin-left: -22px; pointer-events: auto;
+  display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(241, 237, 228, 0.3); color: var(--paper);
+  background: rgba(4, 6, 11, 0.4); transition: border-color 0.2s, background-color 0.2s, transform 0.2s var(--ease);
 }
-.stage__hint i { width: 1px; height: 26px; background: linear-gradient(var(--paper), transparent); transform-origin: top; animation: drop 2.4s var(--ease) infinite; }
+.stage__enter:hover { border-color: var(--paper); background: rgba(241, 237, 228, 0.1); }
+.stage__enter:active { transform: scale(0.94); }
+.stage__enter i { width: 9px; height: 9px; margin-top: -4px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); animation: nudge 2.4s var(--ease) infinite; }
+@keyframes nudge { 0%, 100% { translate: 0 -2px; } 50% { translate: 0 3px; } }
 /* 放不下左右并排时：标题横排在上，卡片居中 */
 .is-compact .stage__title { writing-mode: horizontal-tb; top: 84px; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.25; letter-spacing: 0.02em; white-space: nowrap; }
 .is-compact .stage__title span { display: inline; }
 .is-compact .stage__lead { display: none; }
+/* 放不下时左右两个箭头也收到卡片下面，和向下箭头排成一行；右下角留给地图画法开关 */
+.is-compact .stage__ctl { left: var(--cx, 50%); right: auto; top: var(--cy, 80%); bottom: auto; transform: translateX(-50%); gap: 68px; }
+.is-compact .stage__ctl #count { display: none; }
 
 /* ── 卡片里面 ─────────────────────────────── */
 #chapter { pointer-events: none; }
@@ -143,17 +155,19 @@
 @media (max-width: 860px) {
   .stage__title, .en .stage__title { top: 78px; font-size: 24px; }
   .stage__idx { display: none; }
-  .stage__hint i { display: none; }
+  .nextbar { bottom: 104px; }
   .scrim { background: rgba(4, 6, 11, 0.78); }
   .ch__in { max-width: none; }
   .facts { gap: 12px; }
   .tbl li { grid-template-columns: 1fr; gap: 2px; }
-  .readout { left: var(--pad); right: auto; bottom: 14px; font-size: 12px; padding: 6px 12px; border-radius: 999px; background: rgba(4, 6, 11, 0.7); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .readout { left: var(--pad); right: auto; bottom: 98px; max-width: calc(100vw - var(--pad) * 2); white-space: nowrap; font-size: 12px; padding: 6px 12px; border-radius: 999px; background: rgba(4, 6, 11, 0.7); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .readout span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .case { padding: 20px 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .js .rv { opacity: 1; transform: none; transition: none; }
-  .stage__hint i { animation: none; }
+  .stage__enter i { animation: none; }
+  .stage__enter, .stage__ctl button, .stage__idx button { transition: none; }
 }
 
 /* ── 2026-11-27 第十轮：标题字、横排 ─────────────────────────────── */
@@ -162,7 +176,6 @@
 .ch h1, .en .ch h1 { font-weight: 600; letter-spacing: 0; }
 .blk h2, .facts b { font-family: var(--display); }
 .facts b { font-weight: 600; }
-.stage__hint { flex-direction: row; gap: 12px; }
 
 /* ── 第十五轮：文字不总在左边；章节里有一段跟着滚动播放的实拍视频 ─────────────────────────────── */
 .ch--right .ch__in { margin-left: auto; }
