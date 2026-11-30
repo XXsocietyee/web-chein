@@ -1,0 +1,29 @@
+{
+  "9913101": {
+    "opening": "1949 年 5 月，上海。东北边的炮声，一天比一天近。每个星期六，晚报中缝里都会登一个字：安。那是抄写员登的。你是他的交通员，三年里只认得他的字，没见过他的脸。",
+    "characters": [
+      {
+        "name": "抄写员",
+        "role": "每个星期六在晚报中缝登一个字",
+        "line": "安。"
+      },
+      {
+        "name": "灰鹭",
+        "role": "没人见过他，学谁的口气都像",
+        "line": "别管信封。上来，天台，能看见整条江。"
+      },
+      {
+        "name": "你",
+        "role": "交通员"
+      }
+    ],
+    "narration": {
+      "src": "/src/topicmap/fixtures/sample-narration.wav",
+      "seconds": 12
+    },
+    "badge": {
+      "name": "徽章名称",
+      "img": "/src/topicmap/fixtures/sample-badge.svg"
+    }
+  }
+}
