@@ -1,51 +1,34 @@
-import './styles/build-motion.css';
+// 构建页第二屏「一个主题怎么做出来」：右边四步滚到哪一步，左边的示意地图就长到哪一步。
+// 地点（落点位、画围栏）→ 章节（路线分三段画出来）→ 玩法（到点打卡 / 线上剧情两种点位）→ 发布（一个玩家沿路线走起来）。
+// HTML 里默认四步全亮（没有脚本时看到的是完成的图），脚本接手后按滚动位置逐步点亮。
+import './styles/build-motion.css'
 
-const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const hero = document.querySelector('.blueprint-hero');
-const cube = document.querySelector('.cy-hero-cube');
-const route = document.querySelector('.cy-method-illustration');
-const rider = document.querySelector('.cy-route-rider');
-const revealTargets = document.querySelectorAll('.hero-copy article, .compare-card, .cinema-content, .protocol-heading, .focus-title, .focus-copy, .adv-card, .cta-logo');
-const illustrations = [...document.querySelectorAll('.focus-art, .adv-visual, .cy-incentive-illustration')];
-const clamp = value => Math.max(0, Math.min(1, value));
-
-const observer = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('is-revealed');
-      observer.unobserve(entry.target);
-    }
+const box = document.querySelector('.mk')
+if (box) {
+  const steps = [...box.querySelectorAll('.mk__step')]
+  const rail = [...box.querySelectorAll('.mk__rail a')]
+  let cur = -1
+  const show = (n) => {
+    if (n === cur) return
+    cur = n
+    for (let i = 1; i <= steps.length; i++) box.classList.toggle(`is-${i}`, i <= n)
+    steps.forEach((el, i) => el.classList.toggle('is-on', i === n - 1))
+    rail.forEach((el, i) => { el.classList.toggle('is-on', i === n - 1); el.classList.toggle('is-done', i < n - 1) })
   }
-}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-for (const target of revealTargets) {
-  target.classList.add('cy-reveal');
-  observer.observe(target);
-}
-
-let queued = false;
-function update() {
-  queued = false;
-  const reduced = motion.matches;
-  const heroRect = hero.getBoundingClientRect();
-  const progress = reduced ? 0 : clamp(-heroRect.top / 260);
-  cube.style.setProperty('--cube-open', progress.toFixed(3));
-  const hold = reduced ? 0 : Math.min(220, Math.max(0, -heroRect.top));
-  hero.style.setProperty('--hero-hold', `${hold}px`);
-  const routeRect = route.getBoundingClientRect();
-  const ride = reduced ? 0.48 : clamp((innerHeight - routeRect.top) / (innerHeight + routeRect.height));
-  rider.style.left = `${19 + ride * 56}%`;
-  rider.style.top = `${24 + Math.sin(ride * Math.PI * 2) * 13}%`;
-  rider.style.rotate = reduced ? '0deg' : `${Math.cos(ride * Math.PI * 2) * 5}deg`;
-  for (const art of illustrations) {
-    const rect = art.getBoundingClientRect();
-    const offset = reduced ? 0 : (clamp((innerHeight - rect.top) / (innerHeight + rect.height)) - 0.5) * 38;
-    art.style.translate = `0 ${offset.toFixed(2)}px`;
+  let queued = false
+  const update = () => {
+    queued = false
+    // 读到哪一步：哪一步的中线最靠近「视口里没被地图挡住的那一块」的中线
+    const stage = box.querySelector('.mk__stage').getBoundingClientRect()
+    const stacked = stage.width > innerWidth * 0.7                      // 窄屏：地图吸在上面，文字在下面走
+    const mid = stacked ? (stage.bottom + innerHeight) / 2 : innerHeight / 2
+    let best = 0, bd = Infinity
+    steps.forEach((el, i) => { const r = el.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = i } })
+    show(box.getBoundingClientRect().top > innerHeight * 0.85 ? 0 : best + 1)
   }
+  const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(update) } }
+  box.classList.add('is-live')
+  addEventListener('scroll', schedule, { passive: true })
+  addEventListener('resize', schedule, { passive: true })
+  update()
 }
-function schedule() {
-  if (!queued) { queued = true; requestAnimationFrame(update); }
-}
-addEventListener('scroll', schedule, { passive: true });
-addEventListener('resize', schedule, { passive: true });
-motion.addEventListener('change', schedule);
-update();

@@ -292,3 +292,21 @@ body[data-sky] .pg-txt::before, body[data-sky] .pg-two > div::before { display: 
 @media (prefers-reduced-motion: reduce) { .arv__nav polyline, .arv__sprite, .arv__door, .arv__voice i { animation: none; } .arv__nav polyline { opacity: 0.7; } }
 /* 构建页的背景动起来：一段夜里车流的俯拍跟着滚动走（.pg-bgv 里的画布），压得很暗，字还是最前面 */
 .pg-quiet .pg-bgv canvas { opacity: 1; filter: brightness(0.34) saturate(0.6) contrast(1.1); }
+
+/* ── 2026-11-30：合作页收紧。入口只有一行字；联系一段是小程序码 + 企业公示 ───────────────── */
+.pg-doors strong { margin-top: 0; font-size: clamp(18px, 1.7vw, 22px); }
+.pg-doors a { padding: 22px 0; }
+.pg-doors i { transition: transform 0.4s var(--ease); }
+.pg-doors a:hover i { transform: translateX(6px); }
+.pg-two--contact { align-items: end; padding-bottom: clamp(72px, 13vh, 130px); }
+.pg-two--contact .pg-qr { grid-template-columns: 168px minmax(0, 1fr); gap: 24px; margin-top: 24px; }
+.pg-two--contact .pg-qr img { width: 168px; height: 168px; border-radius: 14px; padding: 8px; }
+.pg-two--contact .pg-qr p { font-size: 15px; }
+.pg-two--contact .pg-facts { margin-top: 0; }
+.pg-two--contact .pg-facts div:last-child { border-bottom: 1px solid var(--rule); }
+@media (max-width: 860px) {
+  .pg-two--contact .pg-qr { grid-template-columns: 132px minmax(0, 1fr); gap: 18px; }
+  .pg-two--contact .pg-qr img { width: 132px; height: 132px; }
+}
+/* 构建页：通栏那一段的要点在窄屏上竖排 */
+.pg-hero .pg-lead { font-size: clamp(15px, 1.25vw, 18px); }

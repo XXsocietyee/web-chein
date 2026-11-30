@@ -4,16 +4,16 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <link rel="canonical" href="https://chein.ink/build.html" />
-  <title>构建 · 城瘾怎么运转</title>
-  <meta name="title-en" content="Build · How Chein works" />
-  <meta name="description" content="城瘾怎么运转：创作者、商家、俱乐部与玩家怎么一起把一张城市地图做满，AI 角色、AI 向导和天气系统怎么进到故事里，其他游戏与 IP 怎么合作，门店怎么接入。" />
+  <title>构建 · 城瘾</title>
+  <meta name="title-en" content="Build · Chein" />
+  <meta name="description" content="一个城瘾主题怎么做出来：在地图上落点位，编成章节，写玩法，审核后发布。也讲 AI 角色、其他游戏与 IP 的合作、门店接入。" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#04060b" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="城瘾" />
-  <meta property="og:title" content="构建 · 城瘾怎么运转" />
-  <meta property="og:description" content="城瘾怎么运转：创作者、商家、俱乐部与玩家怎么一起把一张城市地图做满，AI 角色、AI 向导和天气系统怎么进到故事里，其他游戏与 IP 怎么合作，门店怎么接入。" />
+  <meta property="og:title" content="构建 · 城瘾" />
+  <meta property="og:description" content="一个城瘾主题怎么做出来：在地图上落点位，编成章节，写玩法，审核后发布。也讲 AI 角色、其他游戏与 IP 的合作、门店接入。" />
   <meta property="og:url" content="https://chein.ink/build.html" />
   <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="/assets/fonts/fonts.css" />
@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="/src/site/site.css" />
 </head>
 <body class="pg-video pg-quiet">
-  <a class="skip" href="#how" data-en="Skip to the content">跳到正文</a>
+  <a class="skip" href="#make" data-en="Skip to the content">跳到正文</a>
   <div class="pg-bgv" aria-hidden="true"></div>
   <header class="hd" id="hd">
     <a class="hd__logo" href="/" aria-label="城瘾首页" data-en-label="Chein home">
@@ -29,6 +29,7 @@
     </a>
     <nav class="hd__nav" aria-label="主导航" data-en-label="Main">
       <a href="/" data-en="Home">首页</a>
+      <a href="/topics.html" data-en="Themes">主题</a>
       <a href="/ip.html" data-en="Modes">模式</a>
       <a href="/build.html" aria-current="page" data-en="Build">构建</a>
       <a href="/about.html" data-en="Partner">合作</a>
@@ -46,35 +47,42 @@
         <span aria-hidden="true" data-en="a story you can take part in">成为可以参与的故事</span>
       </h1>
       <div class="pg-foot">
-        <p class="pg-lead" data-en="Chein is a platform for games played in real places. Creators write the stories, businesses provide the places, clubs lead the groups, and players walk the story through real streets.">城瘾是一个实景游戏平台。创作者写故事，商家提供地点，俱乐部带队，玩家在真实的街道上把故事走完。</p>
+        <p class="pg-lead" data-en="Chein is a platform for games played on real streets.">城瘾是一个实景游戏平台，游戏在真实的街道上进行。</p>
         <div class="pg-cta">
-          <a class="btn btn--lamp" href="#how" data-en="How we work">我们怎么运转</a>
-          <a class="btn btn--line" href="/topics.html" data-en="Browse all themes and games">浏览全部游戏与城市主题</a>
+          <a class="btn btn--lamp" href="#make" data-en="How a theme is built">主题怎么做</a>
+          <a class="btn btn--line" href="/topics.html" data-en="All themes">看全部主题</a>
         </div>
       </div>
-      <p class="pg-down" aria-hidden="true"><span data-en="Scroll">向下滚动</span><i></i></p>
     </section>
 
-    <section class="pg-band rv" aria-label="几个数字" data-en-label="A few numbers" data-shot="river" data-side="center" data-dim="0.4">
-      <div><b>06+</b><span data-en="cities live">已落地真实探索城市</span></div>
-      <div><b>32+</b><span data-en="themes on sale, in sync with the mini-program">小程序与官网同步在售主题</span></div>
-      <div><b>6</b><span data-en="sample game levels you can play now">可以直接玩的示例关卡</span></div>
-      <div><b>V2</b><span data-en="multi-chapter geofence engine">多章节地理围栏空间引擎</span></div>
+    <section class="mk is-1 is-2 is-3 is-4" id="make">
+      <h2 class="mk__h rv" data-en="How a theme is built">一个主题怎么做出来</h2>
+      <div class="mk__body">
+        <div class="mk__stage">
+          <svg class="mk__map" viewBox="-20 -10 600 500" role="img" aria-label="一条路线的示意图：七个点位，分成三章" data-en-label="Diagram of a route: seven stops in three chapters">
+            <g class="mk-streets"><path d="M-30 -40V520"/><path d="M60 -40V520"/><path d="M150 -40V520"/><path d="M240 -40V520"/><path d="M330 -40V520"/><path d="M420 -40V520"/><path d="M510 -40V520"/><path d="M-60 -30H630"/><path d="M-60 60H630"/><path d="M-60 150H630"/><path d="M-60 240H630"/><path d="M-60 330H630"/><path d="M-60 420H630"/><path d="M-60 510H630"/><path class="mk-river" d="M-60 150C120 110 180 250 330 420S560 470 640 400"/></g>
+            <g class="mk-chs"><path class="mk-ch mk-ch--c1" pathLength="1" d="M60 420H150V330H240"/><path class="mk-ch mk-ch--c2" pathLength="1" d="M240 330V240H420"/><path class="mk-ch mk-ch--c3" pathLength="1" d="M420 240V150H330V60H510"/></g>
+            <g class="mk-nds"><g class="mk-nd mk-nd--c1" style="--i:0" transform="translate(60 420)"><circle class="mk-nd__fence" r="26"/><circle class="mk-nd__dot" r="7"/><rect class="mk-nd__off" x="-7" y="-7" width="14" height="14" transform="rotate(45)"/></g><g class="mk-nd mk-nd--c1" style="--i:1" transform="translate(150 330)"><circle class="mk-nd__fence" r="26"/><circle class="mk-nd__dot" r="7"/><rect class="mk-nd__off" x="-7" y="-7" width="14" height="14" transform="rotate(45)"/></g><g class="mk-nd mk-nd--c1 mk-nd--off" style="--i:2" transform="translate(240 330)"><circle class="mk-nd__fence" r="26"/><circle class="mk-nd__dot" r="7"/><rect class="mk-nd__off" x="-7" y="-7" width="14" height="14" transform="rotate(45)"/></g><g class="mk-nd mk-nd--c2" style="--i:3" transform="translate(330 240)"><circle class="mk-nd__fence" r="26"/><circle class="mk-nd__dot" r="7"/><rect class="mk-nd__off" x="-7" y="-7" width="14" height="14" transform="rotate(45)"/></g><g class="mk-nd mk-nd--c2 mk-nd--off" style="--i:4" transform="translate(420 240)"><circle class="mk-nd__fence" r="26"/><circle class="mk-nd__dot" r="7"/><rect class="mk-nd__off" x="-7" y="-7" width="14" height="14" transform="rotate(45)"/></g><g class="mk-nd mk-nd--c3" style="--i:5" transform="translate(330 150)"><circle class="mk-nd__fence" r="26"/><circle class="mk-nd__dot" r="7"/><rect class="mk-nd__off" x="-7" y="-7" width="14" height="14" transform="rotate(45)"/></g><g class="mk-nd mk-nd--c3" style="--i:6" transform="translate(510 60)"><circle class="mk-nd__fence" r="26"/><circle class="mk-nd__dot" r="7"/><rect class="mk-nd__off" x="-7" y="-7" width="14" height="14" transform="rotate(45)"/></g></g>
+            <circle class="mk-run" r="6" style="offset-path:path('M60 420H150V330H240V240H420V150H330V60H510')"/>
+          </svg>
+          <nav class="mk__rail" aria-label="四步" data-en-label="Four steps"><a href="#make-1" data-en="Places">地点</a><a href="#make-2" data-en="Chapters">章节</a><a href="#make-3" data-en="Play">玩法</a><a href="#make-4" data-en="Publish">发布</a></nav>
+        </div>
+        <ol class="mk__steps"><li class="mk__step" id="make-1"><h3><i aria-hidden="true">1</i><span data-en="Places">地点</span></h3><p data-en="Tap the map to drop a stop. Each stop has a name, an address, coordinates and a stay time, inside a 50-metre geofence.">在地图上点一下，落一个点位。每个点位有名字、地址、坐标和停留时间，围栏 50 米。</p></li><li class="mk__step" id="make-2"><h3><i aria-hidden="true">2</i><span data-en="Chapters">章节</span></h3><p data-en="Group the stops into chapters. Each chapter has a title and an opening story shown as players enter.">把点位编进章节。每一章有标题，和一段进入时给玩家看的开场剧情。</p></li><li class="mk__step" id="make-3"><h3><i aria-hidden="true">3</i><span data-en="Play">玩法</span></h3><p data-en="Give each stop a puzzle, a check-in task or a story hint. A stop can require being there, or stay online-only. Then test-play it on a phone.">给每个点位写谜题、打卡要求或剧情提示。可以要求到点打卡，也可以是纯线上剧情。写完先在手机上试玩。</p></li><li class="mk__step" id="make-4"><h3><i aria-hidden="true">4</i><span data-en="Publish">发布</span></h3><p data-en="Set the ticket price and the team size, and choose whether businesses can host stops. Every theme is reviewed before it goes live.">定票价和组队人数上限，选择是否开放给商家承接。提交后先审核，通过再上线。</p></li></ol>
+      </div>
+      <a class="pg-link mk__go rv" href="/login.html?redirect=%2Fworkspace.html"><span data-en="Open the creator console">打开创作者工作台</span><i aria-hidden="true">→</i></a>
     </section>
 
     <section class="pg-row pg-row--pr" id="how" data-no="01">
       <div class="pg-txt rv">
-        <p class="pg-row__no"><span>01</span> / <span data-en="How we work">我们怎么运转</span></p>
         <h2 data-en="One map, filled in by four kinds of people">一张地图，四类人一起把它做满</h2>
-        <p class="pg-one" data-en="Creators write the routes, businesses provide the places, clubs lead the groups, and players walk them.">创作者写路线，商家提供地点，俱乐部带队，玩家去走。</p><ul class="pg-facts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span data-en="Reviewed before listing">审核后上架</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9a7.500 7.500 0 0 1 13-2.500M19 15a7.500 7.500 0 0 1-13 2.500"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><span data-en="Synced across web, mini-program and app">官网、小程序、App 同步</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L5 11l4 4"/><path d="M5 11h9a5 5 0 0 1 0 10h-3"/></svg><span data-en="Full refund if unredeemed">未核销全额退款</span></li></ul>
-        <a class="pg-link" href="/ip.html"><span data-en="See the four ways to play">看平台的四种玩法</span><i aria-hidden="true">→</i></a>
+        <p class="pg-one" data-en="Creators write the routes, businesses provide the places, clubs lead the groups, and players walk them.">创作者写路线，商家提供地点，俱乐部带队，玩家去走。</p><ul class="pg-facts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9a7.500 7.500 0 0 1 13-2.500M19 15a7.500 7.500 0 0 1-13 2.500"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><span data-en="On sale on the website and the mini-program alike">官网和小程序同步在售</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L5 11l4 4"/><path d="M5 11h9a5 5 0 0 1 0 10h-3"/></svg><span data-en="Refund on request if unredeemed">未核销可以申请退款</span></li></ul>
+        <a class="pg-link" href="/ip.html"><span data-en="See the five modes">看五种模式</span><i aria-hidden="true">→</i></a>
       </div>
       <figure class="pg-vid pg-vid--pr rv"><video muted loop playsinline preload="none" poster="/assets/video/build-how.jpg" aria-label="傍晚的外滩，游人望着对岸的陆家嘴" data-en-label="The Bund at dusk, visitors looking across at Lujiazui" data-play><source src="/assets/video/build-how.mp4" type="video/mp4" /></video></figure>
     </section>
 
     <section class="pg-row pg-row--wide" id="ai" data-no="02">
       <div class="pg-txt rv">
-        <p class="pg-row__no"><span>02</span> / <span data-en="AI">AI</span></p>
         <h2 data-en="AI is written into every story">AI 写进了每一个故事</h2>
         <p class="pg-one" data-en="The real street is the base; AI is the layer on top.">真实的街是底，AI 是叠在上面的一层。</p><ul class="pg-facts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.500-5.600 6.500-10.500a6.500 6.500 0 0 0-13 0C5.500 15.400 12 21 12 21z"/><circle cx="12" cy="10.500" r="2.300"/></svg><span data-en="AI guide: arrows on the road">AI 导航：路面上带路</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="8" width="12" height="10" rx="3"/><path d="M12 8V4.500M9.500 13v1M14.500 13v1M3.500 12.500v3M20.500 12.500v3"/></svg><span data-en="AI shopkeeper: waiting at the door">AI 店主：在店门口等你</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h2M8 7v10M12 4v16M16 8v8M20 11v2"/></svg><span data-en="Weather and time of day change the plot">天气和时段会改变剧情</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4M7.500 12h9"/></svg><span data-en="Photo recognition of clues">拍照识别线索</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.500" y="3.500" width="13" height="17" rx="2"/><path d="M9 8.500h6M9 12.500h6M9 16.500h3"/></svg><span data-en="Scripts keep being revised">剧本持续修订</span></li></ul>
         <a class="pg-link" href="/topics.html"><span data-en="Meet them in a story">去一个故事里见见他们</span><i aria-hidden="true">→</i></a>
@@ -83,15 +91,12 @@
         <video muted loop playsinline preload="none" poster="/assets/video/build-ar.jpg" data-play><source src="/assets/video/build-ar.mp4" type="video/mp4" /></video>
         <svg class="arv__nav" viewBox="0 0 1230 528" preserveAspectRatio="none" aria-hidden="true"><polyline style="--i:0" points="558.0,540.0 640.0,505.6 722.0,540.0" stroke-width="11.0"/><polyline style="--i:1" points="559.1,525.2 632.2,494.5 705.4,525.2" stroke-width="9.9"/><polyline style="--i:2" points="560.2,510.5 624.5,483.5 688.8,510.5" stroke-width="8.8"/><polyline style="--i:3" points="561.4,495.8 616.8,472.5 672.1,495.8" stroke-width="7.8"/><polyline style="--i:4" points="562.5,481.0 609.0,461.5 655.5,481.0" stroke-width="6.7"/><polyline style="--i:5" points="563.6,466.2 601.2,450.4 638.9,466.2" stroke-width="5.6"/><polyline style="--i:6" points="564.8,451.5 593.5,439.4 622.2,451.5" stroke-width="4.5"/><polyline style="--i:7" points="565.9,436.8 585.8,428.4 605.6,436.8" stroke-width="3.5"/><polyline style="--i:8" points="567.0,422.0 578.0,417.4 589.0,422.0" stroke-width="2.4"/><path class="arv__door" d="M392 288 h22 M392 288 v22 M506 288 h-22 M506 288 v22 M392 452 h22 M392 452 v-22 M506 452 h-22 M506 452 v-22"/></svg>
         <div class="arv__npc" aria-hidden="true"><i class="arv__sprite"></i><span class="arv__voice"><i></i><i></i><i></i><i></i><i></i></span></div>
-        <p class="arv__tag arv__tag--nav" data-en="AI guide">AI 导航</p>
-        <p class="arv__tag arv__tag--npc" data-en="AI shopkeeper">AI 店主</p>
       </figure>
     </section>
 
     <section class="pg-row pg-row--ptr" id="games" data-no="03">
       <figure class="pg-vid pg-vid--ptr rv"><video muted loop playsinline preload="none" poster="/assets/video/build-games.jpg" aria-label="夜里，一个人举着手机拍脚下的车流" data-en-label="At night, someone films the traffic below on a phone" data-play><source src="/assets/video/build-games.mp4" type="video/mp4" /></video></figure>
       <div class="pg-txt rv">
-        <p class="pg-row__no"><span>03</span> / <span data-en="Working with other games">和其他游戏合作</span></p>
         <h2 data-en="Your game can come into the city too">你的游戏，也可以进城</h2>
         <p class="pg-one" data-en="The rules stay the same; the story becomes yours.">玩法规则不变，故事换成你的。</p><ul class="pg-facts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 5v14M16 5v14M4 9.500h4M4 14.500h4M16 9.500h4M16 14.500h4"/></svg><span data-en="Films, games, brands">影视、游戏、品牌</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.500V5h7.500L20 13.500 13.500 20z"/><circle cx="8.500" cy="9" r="1.300"/></svg><span data-en="Listed at its own price">独立定价上架</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.500" y="3.500" width="13" height="17" rx="2"/><path d="M9 8.500h6M9 12.500h6M9 16.500h3"/></svg><span data-en="Terms agreed per project">合作按项目商定</span></li></ul>
         <a class="pg-link" href="/ip.html#ip"><span data-en="How an IP enters the city">IP 怎么进城</span><i aria-hidden="true">→</i></a>
@@ -100,7 +105,6 @@
 
     <section class="pg-row pg-row--pr" id="merchant" data-no="04">
       <div class="pg-txt rv">
-        <p class="pg-row__no"><span>04</span> / <span data-en="Merchants and shops">商家与门店接入</span></p>
         <h2 data-en="Make your shop a stop in the story">让你的店成为故事里的一站</h2>
         <p class="pg-one" data-en="Once you join, your shop appears on the map and a theme route can pick it as a stop.">入驻后，你的店出现在地图上，可以被主题路线选为一站。</p><ul class="pg-facts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4M7.500 12h9"/></svg><span data-en="Scan at the shop, staff confirm">到店扫码，店员核销</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="4" width="7" height="7" rx="1.500"/><rect x="4" y="13" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/></svg><span data-en="Orders and redemptions in the console">后台管订单与核销</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="8" width="12" height="10" rx="3"/><path d="M12 8V4.500M9.500 13v1M14.500 13v1M3.500 12.500v3M20.500 12.500v3"/></svg><span data-en="Configure a game level and AI avatar">可配置游戏关卡和 AI 形象</span></li></ul>
         <a class="pg-link" href="/login.html?redirect=%2Fmerchant.html"><span data-en="Sign in to the merchant console">登录商家后台，开始入驻</span><i aria-hidden="true">→</i></a>
@@ -125,31 +129,10 @@
       </figure>
     </section>
 
-    <section class="pg-row pg-row--ptr" id="architecture" data-no="05">
-      <figure class="pg-vid pg-vid--ptr rv"><video muted loop playsinline preload="none" poster="/assets/video/build-architecture.jpg" aria-label="夜里的高架路，车灯从楼群之间穿过" data-en-label="An elevated road at night, headlights between the towers" data-play><source src="/assets/video/build-architecture.mp4" type="video/mp4" /></video></figure>
+    <section class="pg-row pg-row--wide" id="labs" data-no="05">
       <div class="pg-txt rv">
-        <p class="pg-row__no"><span>05</span> / <span data-en="Spatial engine">空间引擎</span></p>
-        <h2 data-en="A multi-chapter geofence engine">多章节地理围栏引擎</h2>
-        <p class="pg-one" data-en="Every on-site game runs on one engine.">每一场实景游戏，都跑在同一套引擎上。</p><ul class="pg-facts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.500-5.600 6.500-10.500a6.500 6.500 0 0 0-13 0C5.500 15.400 12 21 12 21z"/><circle cx="12" cy="10.500" r="2.300"/></svg><span data-en="50-metre geofences">50 米定位围栏</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.500" r="2"/><circle cx="7" cy="18.500" r="2"/><circle cx="17" cy="9" r="2"/><path d="M7 7.500v9M17 11c0 3.500-10 2-10 5.500"/></svg><span data-en="Branching plots">分支剧情</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h2M8 7v10M12 4v16M16 8v8M20 11v2"/></svg><span data-en="Live sound and light">实时声光反馈</span></li></ul>
-        <a class="pg-link" href="/topics.html"><span data-en="See 32+ on-site themes and games">查看 32+ 实景主题与互动游戏</span><i aria-hidden="true">→</i></a>
-      </div>
-    </section>
-
-    <section class="pg-row pg-row--pr" id="spaces" data-no="06">
-      <div class="pg-txt rv">
-        <p class="pg-row__no"><span>06</span> / <span data-en="Real places">真实的城市</span></p>
-        <h2 data-en="Real streets and buildings are the stage">真实街区与建筑即舞台</h2>
-        <p class="pg-one" data-en="Real neighbourhoods are the stage. We run them with independent venues and city-walking communities.">真实的街区就是舞台，我们与独立空间和城市探索社群一起运营。</p><ul class="pg-facts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l5-3v14M9 20V4l7 3v13M16 20v-8l4 2v6M3 20h18"/></svg><span data-en="Shanghai, Hangzhou, Nanjing, Xi’an…">上海、杭州、南京、西安……</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.500 19a5.500 5.500 0 0 1 11 0"/><circle cx="17" cy="9.500" r="2.300"/><path d="M15.500 14.200a4.500 4.500 0 0 1 5 4.800"/></svg><span data-en="Independent venues and communities">独立空间与探索社群</span></li></ul>
-        <a class="pg-link" href="/ip.html#orient"><span data-en="Open the city stories">翻开城市故事</span><i aria-hidden="true">→</i></a>
-      </div>
-      <figure class="pg-vid pg-vid--pr rv"><video muted loop playsinline preload="none" poster="/assets/video/build-spaces.jpg" aria-label="透过外白渡桥的钢梁，看见陆家嘴" data-en-label="Lujiazui seen through the trusses of Waibaidu Bridge" data-play><source src="/assets/video/build-spaces.mp4" type="video/mp4" /></video></figure>
-    </section>
-
-    <section class="pg-row pg-row--wide" id="labs" data-no="07">
-      <div class="pg-txt rv">
-        <p class="pg-row__no"><span>07</span> / <span data-en="Game levels">游戏关卡</span></p>
         <h2 data-en="An online game is a level inside a theme">线上游戏，是主题里的一关</h2>
-        <p class="pg-one" data-en="Online games become levels inside a city theme, and a business can configure its own.">线上游戏会成为城市主题里的关卡，商家可以配置自己的游戏。</p><ul class="pg-facts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4v1a3.500 3.500 0 0 1-6.300 2H9.300A3.500 3.500 0 0 1 3 13v-1a4 4 0 0 1 4-4z"/><path d="M7.500 11v3M6 12.500h3M15.500 11.500h.01M17.500 13.500h.01"/></svg><span data-en="Six playable samples">六款可以直接玩</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4M13 5.500l-2 13"/></svg><span data-en="Open source, authors and licences credited">开源作品，作者与许可已注明</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="8" width="12" height="10" rx="3"/><path d="M12 8V4.500M9.500 13v1M14.500 13v1M3.500 12.500v3M20.500 12.500v3"/></svg><span data-en="Businesses can configure an AI avatar">商家可配置 AI 形象</span></li></ul>
+        <p class="pg-one" data-en="A business can set up a level for its own shop.">商家可以给自己的店配一关。</p><ul class="pg-facts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4v1a3.500 3.500 0 0 1-6.300 2H9.300A3.500 3.500 0 0 1 3 13v-1a4 4 0 0 1 4-4z"/><path d="M7.500 11v3M6 12.500h3M15.500 11.500h.01M17.500 13.500h.01"/></svg><span data-en="Six samples you can play now">六款示例可以直接玩</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4M13 5.500l-2 13"/></svg><span data-en="Open source, authors and licences credited">开源作品，作者与许可已注明</span></li></ul>
         <a class="pg-link" href="/labs.html"><span data-en="Play the sample levels">去玩示例关卡</span><i aria-hidden="true">→</i></a>
       </div>
       <figure class="pg-vid pg-vid--wide rv"><video muted loop playsinline preload="none" poster="/assets/video/build-labs.jpg" aria-label="黄昏的外滩，天际线亮成金色" data-en-label="The Bund at golden hour, the skyline lit gold" data-play><source src="/assets/video/build-labs.mp4" type="video/mp4" /></video></figure>
@@ -158,8 +141,8 @@
     <section class="pg-end rv" data-shot="river" data-side="center" data-dim="0.45">
       <h2 data-en="Want to publish a theme, join as a merchant&lt;br&gt;or start a city club?">想发布主题、成为合作商家<br />或发起城市俱乐部？</h2>
       <div class="pg-cta">
-        <a class="btn btn--lamp" href="/login.html?redirect=%2Fworkspace.html" data-en="Sign in to the console">登录进入工作台后台</a>
-        <a class="btn btn--line" href="/about.html" data-en="Partner and contact">合作与联系</a>
+        <a class="btn btn--lamp" href="/login.html?redirect=%2Fworkspace.html" data-en="Open the console">进入工作台</a>
+        <a class="btn btn--line" href="/about.html" data-en="Partner">合作入口</a>
       </div>
     </section>
   </main>
@@ -180,8 +163,8 @@
         </div>
         <div>
           <h3 data-en="Partner">合作</h3>
-          <a href="/build.html" data-en="How we work">我们怎么运转</a>
-          <a href="/about.html" data-en="Partner and contact">合作与联系</a>
+          <a href="/build.html" data-en="How a theme is built">主题怎么做</a>
+          <a href="/about.html" data-en="Partner">合作入口</a>
           <a href="/login.html?redirect=%2Fworkspace.html" data-en="Creator and merchant console">创作者与商家后台</a>
         </div>
         <div>
@@ -204,5 +187,6 @@
     </div>
   </footer>
   <script type="module" src="/src/site/page.js"></script>
+  <script type="module" src="/src/build-motion.js"></script>
 </body>
 </html>

@@ -1,0 +1,14 @@
+/* 顶栏导航在窄屏上：五项要排得下，排不下也不能把页面撑出横向滚动。 */
+.hd__nav a[aria-current="page"] { opacity: 1; }
+@media (max-width: 760px) {
+  .hd__nav { flex: 0 1 auto; min-width: 0; gap: 11px; white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .hd__nav::-webkit-scrollbar { display: none; }
+  .hd__side { flex: none; gap: 12px; }
+  .hd__logo { flex: none; }
+}
+@media (max-width: 480px) {
+  .hd { gap: 10px; }
+  .en .hd__nav { gap: 9px; font-size: 12px; }
+  .en .hd__nav a[href="/"] { display: none; }   /* 英文更长：首页让给左边的标志 */
+  .en .hd__login { padding: 0 10px; }
+}
