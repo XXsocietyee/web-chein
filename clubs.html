@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>俱乐部中心与主理人工作台 · 城瘾</title>
-  <meta name="description" content="浏览城瘾城市俱乐部目录、申请加入同好组织，或成为主理人创建并管理自己的俱乐部。" />
+  <title>俱乐部 · 城瘾</title>
+  <meta name="description" content="建一个俱乐部，发起自由探索，带成员出门。自由探索场次主理人留 97%，平台收 3%。" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#05070e" />
@@ -14,10 +14,67 @@
 </head>
 <body class="cy-portal" data-theme="clubs">
   <div class="cy-cosmos"></div>
+  <main class="pt-page" data-cy-pitch>
+    <header class="pt-hero">
+      <div>
+        <h1 class="cy-h1 pt-h1">带一队人<br>去走一座城</h1>
+        <p class="pt-lead">建一个俱乐部，发起自由探索，带成员出门。</p>
+        <a class="cy-btn cy-btn--primary pt-cta" href="/login.html?redirect=%2Fclubs.html">登录，建俱乐部</a>
+      </div>
+      <figure class="pt-hero__art">
+        <div class="pt-phone"><img src="/assets/app/club.webp" width="540" height="1169" alt="城瘾小程序里的俱乐部页" decoding="async" /></div>
+      </figure>
+    </header>
+    <section class="pt-band pt-who">
+      <h2>适合谁</h2>
+      <ul>
+        <li>已经在带队的跑团和城市漫步社群</li>
+        <li>周末想约朋友出门的人</li>
+        <li>有固定成员的兴趣小组</li>
+      </ul>
+    </section>
+    <section class="pt-band pt-split">
+      <h2>自由探索怎么分</h2>
+      <div>
+        <div class="pt-split__nums">
+          <span class="pt-split__big">97<small>%</small></span>
+          <span class="pt-split__small">3<small>%</small></span>
+        </div>
+        <div class="pt-split__bar" aria-hidden="true"><i></i><i></i></div>
+        <div class="pt-split__who"><span>主理人</span><span>平台</span></div>
+        <p class="pt-split__note">成员在店里的消费，和店家当面结算。</p>
+      </div>
+    </section>
+    <section class="pt-band pt-get">
+      <h2>你得到什么</h2>
+      <ul>
+        <li><h3>自己的俱乐部</h3><p>成员申请加入，由你审批。一个账号最多建 2 个。</p></li>
+        <li><h3>没有固定路线</h3><p>自由探索没有顺序，想先去哪家店都行。</p></li>
+        <li><h3>到店不用等人</h3><p>走到店铺 300–500 米内，点一下“我已到达”。</p></li>
+        <li><h3>店家不用配合</h3><p>店家不需要特别配合，也不用店员核验。</p></li>
+      </ul>
+    </section>
+    <section class="pt-band pt-steps">
+      <h2>三步开始</h2>
+      <ol>
+        <li><h3>登录</h3><p>用手机号登录，创建俱乐部。</p></li>
+        <li><h3>发起一场自由探索</h3><p>定好时间，成员报名。</p></li>
+        <li><h3>带队出发</h3><p>到一家，点亮一家。</p></li>
+      </ol>
+    </section>
+    <section class="pt-join">
+      <div>
+        <h2>扫码看看小程序，<br>或者现在登录</h2>
+        <a class="cy-btn cy-btn--primary pt-cta" href="/login.html?redirect=%2Fclubs.html">登录，建俱乐部</a>
+      </div>
+      <div class="pt-join__qr"><img src="/assets/miniprogram-qr.png" width="430" height="430" alt="城瘾小程序码" loading="lazy" decoding="async" /></div>
+    </section>
+  </main>
+
+  <div data-cy-office hidden>
   <main class="cy-main">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px;">
       <div>
-        <p class="cy-eyebrow">CLUBS & LEADERS · 俱乐部中心</p>
         <h1 class="cy-h1" style="margin-bottom:6px;">城市俱乐部与主理人工作台</h1>
         <p class="cy-lead" style="margin-bottom:0;">加入同城城市探索俱乐部与同好组队开玩，或在线成为主理人、创建并管理自己的俱乐部。</p>
       </div>
@@ -25,8 +82,8 @@
     </div>
 
     <div class="cy-tabs" id="clubTabs">
-      <button class="cy-tab is-active" data-tab="directory" type="button">1. 城市俱乐部目录</button>
-      <button class="cy-tab" data-tab="leader" type="button">2. 我的俱乐部 / 主理人工作台</button>
+      <button class="cy-tab is-active" data-tab="directory" type="button">俱乐部</button>
+      <button class="cy-tab" data-tab="leader" type="button">我的俱乐部</button>
     </div>
 
     <!-- TAB 1: 俱乐部目录 -->
@@ -43,6 +100,7 @@
       </div>
     </section>
   </main>
+  </div>
 
   <script src="/site-shell.js" defer></script>
   <script type="module">
@@ -75,13 +133,6 @@
 
     async function loadClubDirectory() {
       const grid = document.getElementById('clubListGrid');
-      const FEATURED_CLUBS = [
-        { id: 'sh-film', name: '上海 · 胶片街区漫游社', city: '上海', memberCount: 128, leaderName: '林致远', coverImg: '/assets/editorial/stage-city-motherboard.webp', description: '每周五晚穿行外滩源、多伦路与 1933 老场坊，用解谜路线重新阅读上海老建筑。' },
-        { id: 'hz-song', name: '杭州 · 吴山宋韵夜行团', city: '杭州', memberCount: 86, leaderName: '沈知白', coverImg: '/assets/editorial/row-03-urban-club.webp', description: '聚焦河坊街、凤凰山与南宋御街的沉浸式人文漫游与实景线索打卡。' },
-        { id: 'nj-qinhuai', name: '南京 · 金陵城墙解谜社', city: '南京', memberCount: 74, leaderName: '陆明远', coverImg: '/assets/editorial/row-02-merchant-space.webp', description: '围绕中华门、老门东与独立书店节点的城市剧本同好社区。' },
-        { id: 'xa-film', name: '西安 · 长安胶片与独立音乐社', city: '西安', memberCount: 62, leaderName: '周砚青', coverImg: '/assets/editorial/row-04-reality-labs.webp', description: '联动西影厂旧址与城墙根 Livehouse 门店节点的夜间探索主理人组织。' },
-      ];
-
       function renderClubs(rows) {
         grid.innerHTML = rows.map((c) => `
           <article class="cy-topic-card">
@@ -103,13 +154,15 @@
           </article>`).join('');
       }
 
-      // 0ms 首帧立即呈现精选城市俱乐部，后台静默同步线上实时目录
-      renderClubs(FEATURED_CLUBS);
+      const empty = '<div class="cy-card" style="grid-column:1/-1;text-align:center;color:var(--cy-mut);">还没有俱乐部。</div>';
       try {
         const res = await fetchClubList({ pageSize: 24 });
         const rows = (res.data && (res.data.rows || res.data)) || [];
         if (Array.isArray(rows) && rows.length) renderClubs(rows);
-      } catch (err) {}
+        else grid.innerHTML = empty;
+      } catch (err) {
+        grid.innerHTML = empty;
+      }
     }
 
     document.getElementById('clubListGrid').addEventListener('click', async (e) => {
@@ -229,7 +282,7 @@
       }
     }
 
-    loadClubDirectory();
+    if (getToken()) loadClubDirectory();
   </script>
 </body>
 </html>

@@ -600,8 +600,29 @@ body.cy-console-mode main.cy-main {
   -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
   border-bottom-color:rgba(255,255,255,.1);
 }
-.cy-os-dock > span:not(.cy-os-dot), .cy-os-dock > #cySfxToggle{ display:none; }
-.cy-os-dock:hover > span:not(.cy-os-dot), .cy-os-dock:hover > #cySfxToggle,
-.cy-os-dock:focus-within > span:not(.cy-os-dot), .cy-os-dock:focus-within > #cySfxToggle{ display:inline-flex; }
 .cy-os-dock{ opacity:.72; transition:opacity .2s ease; }
 .cy-os-dock:hover, .cy-os-dock:focus-within{ opacity:1; }
+
+/* ── 2026-11-30 顶栏：EN 切换（桌面在右上角，手机在菜单里）；右下角只留音效开关和快捷跳转 ── */
+.cy-header__lang{
+  background:none; border:0; color:inherit; font:inherit; font-size:13px; font-weight:500;
+  color:rgba(255,255,255,.74); cursor:pointer; padding:10px 6px; margin-right:6px; letter-spacing:.02em;
+  transition:color .18s ease;
+}
+.cy-header__lang:hover{ color:#fff; }
+.cy-header__lang:focus-visible{ outline:2px solid #ffc857; outline-offset:2px; }
+.cy-nav-mobile-lang{ display:none; }
+@media(max-width:960px){
+  .cy-nav .cy-nav-mobile-lang{
+    display:block; width:100%; margin:0; text-align:left;
+    padding:18px 22px; border-top:1px solid rgba(255,255,255,.06); font-size:16px;
+  }
+}
+.cy-os-dock{ font-family:"HarmonyOS Sans SC",-apple-system,"PingFang SC",sans-serif; letter-spacing:.02em; }
+.cy-cmdk-item span:last-child{ font-family:inherit; font-size:14px; }
+.cy-cmdk-empty{ padding:12px; color:rgba(255,255,255,.55); font-size:14px; }
+/* 手机菜单打开时：顶栏不再和页面做差值混合，菜单底色不透明，正文不会透上来 */
+.cy-header:has(.cy-nav[data-open="true"]){ mix-blend-mode:normal; background:#08080b; }
+@media(max-width:960px){
+  .cy-nav{ background:#08080b; -webkit-backdrop-filter:none; backdrop-filter:none; }
+}

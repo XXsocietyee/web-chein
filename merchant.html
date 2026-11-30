@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>商家工作台与入驻平台 · 城瘾</title>
-  <meta name="description" content="城瘾商家端网页工作台与入驻中心：管理门店营业状态、查看今日待核销订单与台账、配置承接档案、报名主题节点招商或在线申请入驻。" />
+  <title>商家 · 城瘾</title>
+  <meta name="description" content="入驻后，你的店出现在地图上，可以被主题路线选为一站。不用培训店员，也不用店员核验。" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#05070e" />
@@ -14,10 +14,63 @@
 </head>
 <body class="cy-portal" data-theme="merchant">
   <div class="cy-cosmos"></div>
+  <main class="pt-page" data-cy-pitch>
+    <header class="pt-hero">
+      <div>
+        <h1 class="cy-h1 pt-h1">让你的店<br>成为故事里的一站</h1>
+        <p class="pt-lead">入驻后，你的店出现在地图上，可以被主题路线选为一站。</p>
+        <a class="cy-btn cy-btn--primary pt-cta" href="/login.html?redirect=%2Fmerchant.html">登录，申请入驻</a>
+      </div>
+      <figure class="pt-hero__art">
+        <div class="pt-radius" role="img" aria-label="玩家走到门店 300 到 500 米内，点“我已到达”">
+          <span class="pt-radius__ring"></span>
+          <span class="pt-radius__ring pt-radius__ring--in"></span>
+          <span class="pt-radius__m pt-radius__m--out" aria-hidden="true">500 米</span>
+          <span class="pt-radius__m pt-radius__m--in" aria-hidden="true">300 米</span>
+          <span class="pt-radius__shop" aria-hidden="true">你的店</span>
+          <span class="pt-radius__walker" aria-hidden="true"></span>
+          <span class="pt-radius__tap" aria-hidden="true">我已到达</span>
+        </div>
+      </figure>
+    </header>
+    <section class="pt-band pt-who">
+      <h2>适合谁</h2>
+      <ul>
+        <li>咖啡馆、茶饮店和餐厅</li>
+        <li>书店、手作店和艺术空间</li>
+        <li>有营业执照、有实体门店或固定场地的经营者</li>
+      </ul>
+    </section>
+    <section class="pt-band pt-get">
+      <h2>你得到什么</h2>
+      <ul>
+        <li><h3>出现在地图上</h3><p>玩家在游戏里看到你的店，自己走过来。</p></li>
+        <li><h3>不用配合</h3><p>不用培训店员，也不用店员核验。</p></li>
+        <li><h3>到店怎么算</h3><p>玩家走到门店 300–500 米内，点一下“我已到达”。</p></li>
+        <li><h3>钱怎么结</h3><p>玩家在店里的消费，和你当面结算。</p></li>
+      </ul>
+    </section>
+    <section class="pt-band pt-steps">
+      <h2>三步开始</h2>
+      <ol>
+        <li><h3>登录</h3><p>用手机号登录，打开入驻申请。</p></li>
+        <li><h3>填店铺信息</h3><p>店名、地址、营业执照。</p></li>
+        <li><h3>等审核</h3><p>通过后，你的店出现在地图上。</p></li>
+      </ol>
+    </section>
+    <section class="pt-join">
+      <div>
+        <h2>扫码看看小程序，<br>或者现在登录</h2>
+        <a class="cy-btn cy-btn--primary pt-cta" href="/login.html?redirect=%2Fmerchant.html">登录，申请入驻</a>
+      </div>
+      <div class="pt-join__qr"><img src="/assets/miniprogram-qr.png" width="430" height="430" alt="城瘾小程序码" loading="lazy" decoding="async" /></div>
+    </section>
+  </main>
+
+  <div data-cy-office hidden>
   <main class="cy-main">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px;">
       <div>
-        <p class="cy-eyebrow">MERCHANT PORTAL · 商家工作台与入驻平台</p>
         <h1 class="cy-h1" style="margin-bottom:6px;">城瘾商家生态中心</h1>
         <p class="cy-lead" style="margin-bottom:0;">已入驻商家登录后可直接管理店铺营业状态、核销订单与承接档案；新商家可在线申请入驻或查看主题招商。</p>
       </div>
@@ -25,9 +78,9 @@
     </div>
 
     <div class="cy-tabs" id="merchantTabs">
-      <button class="cy-tab is-active" data-tab="workspace" type="button">1. 我的店铺工作台</button>
-      <button class="cy-tab" data-tab="recruit" type="button">2. 可承接主题招商</button>
-      <button class="cy-tab" data-tab="onboarding" type="button">3. 商家入驻与合作名录</button>
+      <button class="cy-tab is-active" data-tab="workspace" type="button">我的店铺</button>
+      <button class="cy-tab" data-tab="recruit" type="button">可承接的主题</button>
+      <button class="cy-tab" data-tab="onboarding" type="button">入驻申请</button>
     </div>
 
     <!-- TAB 1: 我的店铺工作台 -->
@@ -43,7 +96,7 @@
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
           <div>
             <h2 style="margin:0 0 4px;font-size:20px;color:#fff;">开放门店承接的主题列表</h2>
-            <p class="cy-muted" style="margin:0;">实时拉取 <code>/api/topic/list-to-merchant</code>，商家可查看并报名成为主题路线站点。</p>
+            <p class="cy-muted" style="margin:0;">可以报名成为主题路线里的一站。</p>
           </div>
           <button class="cy-btn cy-btn--ghost cy-btn--sm" id="refreshRecruitBtn" type="button">刷新招商</button>
         </div>
@@ -133,7 +186,7 @@
             </div>
             <label class="cy-check">
               <input type="checkbox" id="mAgree" />
-              <span>我承诺所填企业及门店信息真实有效，并同意遵守《城瘾平台商家入驻规则》（<code>merchant_host_rules</code>）及 <a href="/terms.html" target="_blank">《服务条款》</a>。</span>
+              <span>我承诺所填企业及门店信息真实有效，并同意遵守《城瘾平台商家入驻规则》及 <a href="/terms.html" target="_blank">《服务条款》</a>。</span>
             </label>
             <div class="cy-msg" id="mMsg"></div>
             <button class="cy-btn cy-btn--primary cy-btn--block" id="mSubmitBtn" type="submit">提交入驻申请</button>
@@ -157,12 +210,12 @@
       </div>
     </section>
   </main>
+  </div>
 
   <!-- 商家详情与评价原生 <dialog>（closedby="any" + Top-Layer 动效） -->
   <dialog id="merchantModal" class="cy-dialog" closedby="any" aria-labelledby="modalTitle">
     <div class="cy-card" style="position:relative;">
       <button id="closeModalBtn" type="button" class="cy-btn cy-btn--ghost cy-btn--sm" style="position:absolute;right:18px;top:18px;">关闭</button>
-      <p class="cy-eyebrow">MERCHANT DETAIL · 合作门店档案</p>
       <h2 id="modalTitle" style="margin:0 0 8px;font-size:24px;color:#fff;padding-right:70px;">—</h2>
       <p id="modalDesc" class="cy-muted" style="margin:0 0 16px;"></p>
       <div class="cy-kv" style="margin-bottom:18px;">
@@ -233,7 +286,6 @@
         <div style="display:grid;gap:22px;">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
             <div>
-              <p class="cy-eyebrow" style="margin-bottom:6px;">MERCHANT CONSOLE · 门店工作台</p>
               <h2 style="margin:0 0 6px;font-size:24px;font-weight:400;color:#fff;">开通或管理您的城瘾合作门店</h2>
               <p class="cy-muted" style="margin:0;">已签约门店将在此自动同步营业状态、今日核销台账与营收概览；新门店可直接在线提交入驻申请。</p>
             </div>
@@ -243,9 +295,9 @@
             </div>
           </div>
           <div class="cy-grid cy-grid--3" style="gap:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.1);">
-            <div><div style="font-family:var(--cy-mono);font-size:11px;color:#d8b482;margin-bottom:6px;">01 · VERIFY</div><strong style="display:block;color:#fff;font-size:15px;margin-bottom:4px;">到店核销台账</strong><span class="cy-muted">扫码核销玩家探索票与门店特调/文创权益。</span></div>
-            <div><div style="font-family:var(--cy-mono);font-size:11px;color:#d8b482;margin-bottom:6px;">02 · STORY NODE</div><strong style="display:block;color:#fff;font-size:15px;margin-bottom:4px;">成为剧情据点</strong><span class="cy-muted">将咖啡馆、书店与独立空间接入热门城市路线。</span></div>
-            <div><div style="font-family:var(--cy-mono);font-size:11px;color:#d8b482;margin-bottom:6px;">03 · SETTLEMENT</div><strong style="display:block;color:#fff;font-size:15px;margin-bottom:4px;">周期透明结算</strong><span class="cy-muted">按平台统一规则自动对账与分成结算。</span></div>
+            <div><strong style="display:block;color:#fff;font-size:15px;margin-bottom:4px;">到店核销台账</strong><span class="cy-muted">扫码核销玩家探索票与门店特调/文创权益。</span></div>
+            <div><strong style="display:block;color:#fff;font-size:15px;margin-bottom:4px;">成为剧情据点</strong><span class="cy-muted">将咖啡馆、书店与独立空间接入热门城市路线。</span></div>
+            <div><strong style="display:block;color:#fff;font-size:15px;margin-bottom:4px;">周期透明结算</strong><span class="cy-muted">按平台统一规则自动对账与分成结算。</span></div>
           </div>
         </div>`;
       document.getElementById('quickOnboardBtn')?.addEventListener('click', () => document.querySelector('[data-tab="onboarding"]').click());
@@ -610,11 +662,8 @@
       }
     });
 
-    loadWorkspace();
-    // 未登录访问时默认展示丰富的「商家入驻与合作名录」而非空白登录提示
-    if (!getToken()) {
-      document.querySelector('[data-tab="onboarding"]').click();
-    }
+    // 未登录时这一页只显示介绍，后台不加载
+    if (getToken()) loadWorkspace();
   </script>
 </body>
 </html>
