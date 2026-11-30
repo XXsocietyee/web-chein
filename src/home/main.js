@@ -1,5 +1,6 @@
 // 城瘾首页：DOM 内容、滚动进度、调频小游戏。三维世界在 world.js，按需加载。
 import data from '../web/live-games.json'
+import routes from './routes-lite.json'   // 由 gen-routes-lite.mjs 从 src/topicmap/routes.json 抽出来的；城市数、路线数都从它数
 import { initSmoothScroll, initClickFeedback, initMagnet } from '../site/chrome.js'
 import { createSound } from './sound.js'
 import { initAI } from './ai.js'
@@ -8,6 +9,8 @@ import { createBoot } from './bootfx.js'
 const html = document.documentElement
 const $ = (s) => document.querySelector(s)
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const lite = html.classList.contains('is-lite')          // 手机、省流量、减少动效：不放开场，三维画面晚一点再接上（index.html 头部的那段脚本定的）
+const saveData = html.classList.contains('save-data')
 const canHover = window.matchMedia('(hover: hover)').matches
 
 const all = [...data.topics, ...data.templates]
@@ -29,7 +32,7 @@ let LANG = 'zh'
 try { LANG = localStorage.getItem('chein_lang') || 'zh' } catch (e) { /* 读不到就用中文 */ }
 const EN = LANG === 'en'
 const L = (zh, en) => (EN ? en : zh)
-const CITY_EN = { 上海: 'Shanghai', 杭州: 'Hangzhou', 南京: 'Nanjing', 天津: 'Tianjin', 西安: "Xi'an", 厦门: 'Xiamen', 香港: 'Hong Kong', 深圳: 'Shenzhen' }
+const CITY_EN = Object.fromEntries(routes.map((r) => [r.city, r.cityEn]))
 const CITY = (c) => (EN ? CITY_EN[c] || c : c)
 {
   const btn = $('#langBtn')
@@ -43,27 +46,24 @@ if (EN) {
   const T = {
     '.skip': 'Skip to the story list',
     '.ft__credit': 'The 3D city on this page is built on the open-source project <a href="https://github.com/huangserva/manhattan-free-roam" target="_blank" rel="noopener noreferrer">manhattan-free-roam</a> (MIT). Models generated with Tripo, CC BY 4.0. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors, ODbL.',
-    '.boot__line': 'Connecting to the city',
+    '.boot__line': 'Loading',
     '.hd__nav a:nth-child(1)': 'Home', '.hd__nav a:nth-child(2)': 'Modes', '.hd__nav a:nth-child(3)': 'Build', '.hd__nav a:nth-child(4)': 'Partners',
     '#soundLabel': 'Sound on', '#authLink': 'Sign in',
     '.title': '<span class="title__col">Turn the city into a real-world mystery game</span>',
     '.hero__lead': 'Pick a story and walk it on real streets.<br />Door numbers, reflections and things in shop windows are the clues.',
-    '.hero__cta a:nth-child(1)': 'See all themes and games', '.hero__cta a:nth-child(2)': 'Decode a signal first',
-    '#ringHint': 'Drag the ring. Click any story.', '.hero__down span': 'Scroll into the city',
+    '.hero__cta a:nth-child(1)': 'See all themes', '.hero__cta a:nth-child(2)': 'How to play',
     '.street__line': 'Every street<br />hides a story<br />nobody finished.',
     '.street__sub': 'We write them onto real places and wait for you to walk there.',
     '#how h2': 'How to play',
-    '#howSteps li:nth-child(1) h3': 'Pick a story', '#howSteps li:nth-child(1) p': 'Eight cities, 32 themes.',
-    '#howSteps li:nth-child(2) h3': 'Walk to that street', '#howSteps li:nth-child(2) p': 'The next part unlocks when you arrive.',
-    '#howSteps li:nth-child(3) h3': 'Solve it on the spot', '#howSteps li:nth-child(3) p': 'The clues you find decide the ending.',
-    '.how__meta': '1–4 players · about 90 minutes · pause any time',
+    '#howSteps li:nth-child(1) h3': 'Pick a route',
+    '#howSteps li:nth-child(2) h3': 'Get to the corner and find the clues',
+    '#howSteps li:nth-child(3) h3': 'Solve the ending, earn the badge', '#howSteps li:nth-child(3) p': 'The clues you find decide the ending.',
     '#signal h2': 'A signal is looking for you',
     '#tuneHelp': 'Drag the dial until the noise becomes a sentence. A stronger signal means you are closer. The stories themselves are written in Chinese.',
     '.tuner__unit': 'MHz', '.tuner__from': 'Signal from <span id="tuneCity"></span>', '#tuneGo': 'Open this story', '#tuneAgain': 'Find another',
     '#stories h2': 'Stories happening in the city now',
-    '.rows__all:nth-of-type(1)': 'All themes and games', '.rows__all:nth-of-type(2)': 'Read a script: Prefab Life', '.rows__all:nth-of-type(3)': 'The four ways to play',
-    '#cities h2': 'Eight cities, lights on',
-    '#ai .ai__eyebrow': 'AI', '#ai h2': 'Same street,<br />one more layer',
+    '.rows__all:nth-of-type(1)': 'See all themes', '.rows__all:nth-of-type(2)': 'Read a script: Prefab Life', '.rows__all:nth-of-type(3)': 'Five modes',
+    '#ai h2': 'Same street,<br />one more layer',
     '#aiList li:nth-child(1) b': 'AI navigation', '#aiList li:nth-child(2) b': 'AI characters', '#aiList li:nth-child(3) b': 'Live weather', '#aiList li:nth-child(4) b': 'Branching script',
     '#aiList li:nth-child(1) .ai__d': 'Arrows on the pavement lead you to the next stop.',
     '#aiList li:nth-child(2) .ai__d': 'The person at the shop door knows you, and answers back.',
@@ -73,22 +73,21 @@ if (EN) {
     '.go__title': 'Go in.',
     '.go__lead': 'Scan with WeChat to open the mini-program.<br />Themes and passes bought here sync to your phone.',
     '.go__cta a:nth-child(1)': 'Pick a story', '.go__cta a:nth-child(2)': '30-day pass ¥39',
-    '.go__qr figcaption': 'Scan with WeChat',
     '.go__partner': 'Want to publish a theme, make your shop a stop, or lead a club?<a href="/build.html">How we operate</a><a href="/about.html">Partner with us</a>',
     '.ft__tag': 'Turn the city into a real-world mystery game.',
     '.ft__nav div:nth-child(1) h3': 'Play', '.ft__nav div:nth-child(2) h3': 'Partners', '.ft__nav div:nth-child(3) h3': 'Help', '.ft__nav div:nth-child(4) h3': 'Terms',
-    '.ft__nav div:nth-child(1) a:nth-of-type(1)': 'Themes', '.ft__nav div:nth-child(1) a:nth-of-type(2)': '30-day pass', '.ft__nav div:nth-child(1) a:nth-of-type(3)': 'Four ways to play',
-    '.ft__nav div:nth-child(1) a:nth-of-type(4)': 'Story archive', '.ft__nav div:nth-child(1) a:nth-of-type(5)': 'Script: Prefab Life',
+    '.ft__nav div:nth-child(1) a:nth-of-type(1)': 'Themes', '.ft__nav div:nth-child(1) a:nth-of-type(2)': '30-day pass', '.ft__nav div:nth-child(1) a:nth-of-type(3)': 'Five modes',
+    '.ft__nav div:nth-child(1) a:nth-of-type(4)': 'Script: Prefab Life',
     '.ft__nav div:nth-child(2) a:nth-of-type(1)': 'How we operate', '.ft__nav div:nth-child(2) a:nth-of-type(2)': 'Partner with us', '.ft__nav div:nth-child(2) a:nth-of-type(3)': 'Creator and merchant console',
     '.ft__nav div:nth-child(3) a:nth-of-type(1)': 'Contact and company', '.ft__nav div:nth-child(3) a:nth-of-type(2)': 'Support and complaints', '.ft__nav div:nth-child(3) a:nth-of-type(3)': 'Help and refunds',
     '.ft__nav div:nth-child(4) a:nth-of-type(1)': 'Terms of service', '.ft__nav div:nth-child(4) a:nth-of-type(2)': 'Privacy policy',
-    '.dots a:nth-child(1) span': 'Ring', '.dots a:nth-child(2) span': 'Street', '.dots a:nth-child(3) span': 'How', '.dots a:nth-child(4) span': 'Dial',
+    '.dots a:nth-child(1) span': 'Home', '.dots a:nth-child(2) span': 'Street', '.dots a:nth-child(3) span': 'How', '.dots a:nth-child(4) span': 'Dial',
     '.dots a:nth-child(5) span': 'AI', '.dots a:nth-child(6) span': 'Stories', '.dots a:nth-child(7) span': 'Cities', '.dots a:nth-child(8) span': 'Go',
   }
   for (const [sel, text] of Object.entries(T)) document.querySelectorAll(sel).forEach((el) => { el.innerHTML = text })
 }
 
-const state = { T: 0, px: 0, py: 0, pointerIn: false, lightOn: false, dragging: false, tune: 0, locked: false, reduced }
+const state = { T: 0, px: 0, py: 0, pointerIn: false, lightOn: false, dragging: false, tune: 0, locked: false, reduced, saveData }
 const sound = createSound()
 let world = null
 
@@ -135,40 +134,39 @@ if (canHover) {
   rows.addEventListener('pointerleave', () => { peek.classList.remove('is-on'); live = false })
 }
 
-// ── 城市 ──────────────────────────────────────────
-const GEO = {
-  上海: [121.47, 31.23], 杭州: [120.16, 30.27], 南京: [118.8, 32.06],
-  天津: [117.2, 39.08], 西安: [108.94, 34.34], 厦门: [118.09, 24.48], 香港: [114.16, 22.28], 深圳: [114.06, 22.54],
-}
+// ── 怎么玩：三步，用一条真的路线来讲 ──────────────────────────────────────────
+// 路线、片区、里程和站名来自 routes-lite.json；图是这条路线的封面、路线上的一站（CC0）、小程序里的收集册
+const howCards = []
 {
-  const count = {}
-  all.forEach((s) => { if (GEO[s.city]) count[s.city] = (count[s.city] || 0) + 1 })
-  const cities = Object.keys(GEO).sort((a, b) => (count[b] || 0) - (count[a] || 0))
+  const r = routes.find((x) => x.id === '9913801') || routes[0]
+  const game = byId.get(Number(r.id))
+  const stop = r.stops.find((x) => x.photo && /CC0/.test(x.credit || '')) || r.stops.find((x) => x.photo) || r.stops[0]
+  const p = document.querySelectorAll('#howSteps li p')
+  p[0].textContent = EN
+    ? `“${r.titleEn}”, ${r.areaEn.split(' · ')[0]}, ${r.cityEn}. ${r.km} km, ${r.stops.length} stops.`
+    : `《${game ? game.title : ''}》，${r.city}${r.area.split(' · ')[0]}，${r.km} 公里，${r.stops.length} 站。`
+  p[1].textContent = EN ? `The next part unlocks when you reach ${stop.en}.` : `走到${stop.zh}，下一段才解锁。`
+  const shots = [game && game.imgUrl, stop.photo, '/assets/app/collection.webp']
+  $('#howMedia').innerHTML = shots.map((src, i) => (src
+    ? `<figure class="how__card${i === 2 ? ' how__card--app' : ''}${i === 0 ? ' is-on' : ''}"><img src="${src}" alt="" loading="lazy" decoding="async" /></figure>`
+    : '<figure class="how__card"></figure>')).join('')
+  howCards.push(...document.querySelectorAll('.how__card'))
+}
+
+// ── 城市：有几座城、几条路线，都从路线数据里数 ──────────────────────────────────────────
+{
+  const count = new Map()
+  routes.forEach((r) => count.set(r.city, (count.get(r.city) || 0) + 1))
+  const cities = [...count.keys()].sort((a, b) => count.get(b) - count.get(a))
+  const zhNum = (n) => (n <= 10 ? '零一两三四五六七八九十'[n] : String(n))
+  $('#citiesTitle').textContent = EN
+    ? `${cities.length} cities, ${routes.length} routes`
+    : `${zhNum(cities.length)}座城市，${routes.length} 条路线`
   $('#cityList').innerHTML = cities.map((c) => `
     <li data-city="${c}">
       <span class="cities__name">${CITY(c)}</span>
-      <span class="cities__coord">${L('北纬 ', 'N ')}${GEO[c][1].toFixed(2)}°　${L('东经 ', 'E ')}${GEO[c][0].toFixed(2)}°</span>
-      <span class="cities__count">${count[c] || 0}${L(' 个主题', (count[c] || 0) === 1 ? ' theme' : ' themes')}</span>
+      <span class="cities__count">${count.get(c)}${L(' 条路线', count.get(c) === 1 ? ' route' : ' routes')}</span>
     </li>`).join('')
-
-  const xy = (c) => [((GEO[c][0] - 107) / 18) * 400, ((40.6 - GEO[c][1]) / 17.4) * 460]
-  const [hx, hy] = xy('上海')
-  const label = { 上海: [14, 5, 'start'], 杭州: [-12, 20, 'end'], 南京: [-14, -8, 'end'], 天津: [14, 5, 'start'], 西安: [14, 5, 'start'], 厦门: [14, 5, 'start'], 香港: [-12, 16, 'end'], 深圳: [14, -6, 'start'] }
-  let svg = ''
-  cities.forEach((c) => {
-    if (c === '上海') return
-    const [x, y] = xy(c)
-    svg += `<path class="ln" d="M${hx.toFixed(1)} ${hy.toFixed(1)} Q${((hx + x) / 2 + (y - hy) * 0.12).toFixed(1)} ${((hy + y) / 2 - (x - hx) * 0.12).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}"/>`
-  })
-  cities.forEach((c, i) => {
-    const [x, y] = xy(c)
-    const [dx, dy, anchor] = label[c]
-    const r = c === '上海' ? 5 : 3.4
-    svg += `<circle class="halo" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" style="animation-delay:${(-i * 0.55).toFixed(2)}s"/>`
-    svg += `<circle class="pt" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>`
-    svg += `<text x="${(x + dx).toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${anchor}">${CITY(c)}</text>`
-  })
-  $('#cityMap').innerHTML = svg
 }
 
 // ── 滚动 → 场景时间 T（第几屏 + 屏内进度）──────────────────────────────────────────
@@ -203,6 +201,7 @@ function onScroll() {
   if (k !== stepOn) {
     stepOn = k
     steps.forEach((li, n) => li.classList.toggle('is-on', n === k))
+    howCards.forEach((el, n) => el.classList.toggle('is-on', n === k))
     sound.tick()
   }
 }
@@ -213,7 +212,7 @@ window.addEventListener('load', () => { measure(); onScroll() })
 if (document.fonts) document.fonts.ready.then(() => { measure(); onScroll() })
 
 // ── 指针：视差、拖动圆环、点开故事 ──────────────────────────────────────────
-const hero = $('#hero'), hint = $('#ringHint')
+const hero = $('#hero')
 let drag = null
 window.addEventListener('pointermove', (e) => {
   state.px = (e.clientX / window.innerWidth) * 2 - 1
@@ -257,7 +256,6 @@ const endDrag = () => {
     if (d.story) window.location.href = topicUrl(d.story)
     return
   }
-  hint.classList.add('is-gone')
   if (world && !reduced && performance.now() - d.t < 120) world.fling(d.v * 0.6)
 }
 window.addEventListener('pointerup', (e) => {
@@ -378,7 +376,7 @@ soundBtn.addEventListener('click', () => {
 // ── 开场与三维世界 ──────────────────────────────────────────
 // 开场不显示百分比：标志由一条条切片装出来，加载到多少就对齐到多少；好了以后镜头从标志里穿过去（bootfx.js）
 let seq = null
-try { seq = reduced ? null : createBoot($('#bootfx'), '/assets/logo-mask-1k.png') } catch (e) { /* 没有就直接淡出 */ }
+try { seq = reduced || lite ? null : createBoot($('#bootfx'), '/assets/logo-mask-1k.png') } catch (e) { /* 没有就直接淡出 */ }
 const bootAt = performance.now()
 let shown = 0, goal = 0.12, done = false
 function reveal() {
@@ -401,7 +399,8 @@ function reveal() {
     html.style.scrollBehavior = ''
   }
 }
-(function tick() {
+if (lite) reveal()        // 没有开场：文字第一帧就在，圆环好了自己淡进来
+else (function tick() {
   shown += (goal - shown) * 0.14
   if (seq) seq.set({ form: shown })
   if (goal >= 1 && shown > 0.992 && performance.now() - bootAt > 2300) { reveal(); return }   // 至少让标志亮完整一次
@@ -417,19 +416,27 @@ function fallback() {
 
 let gl2 = false
 try { gl2 = !!document.createElement('canvas').getContext('webgl2') } catch (e) { gl2 = false }
-if (!gl2) fallback()
-else {
+function startWorld() {
   import('./world.js')
     .then((m) => m.createWorld({
       canvas: $('#world'), stories: RING, state,
       onProgress: (p) => { goal = Math.max(goal, 0.12 + p * 0.8) },
     }))
     .then((w) => {
-      world = w; goal = 1; if (done) w.start()
+      world = w; goal = 1; html.classList.add('has-world'); if (done) w.start()
+      // 圆环自己转一小段再慢下来：不用写“拖动”两个字，也看得出它能转
+      if (!reduced) setTimeout(() => { if (!drag && state.T < 0.3) w.fling(1.5) }, done ? 1500 : 4200)
       // （预渲染的城市影片 film.js 已不用：城市现在是 public/city 里实时画的那一座）
     })
     .catch((err) => { console.warn('[home] 3D 世界没有启动，改用静态首页', err); fallback() })
 }
+if (!gl2 || saveData) fallback()                 // 省流量：不取 three.js 和那十二张封面，用静态的三张
+else if (lite) {
+  // 手机上先让文字和按钮出来、能点，等页面空下来再去取三维的那部分
+  const idle = window.requestIdleCallback ? (f) => window.requestIdleCallback(f, { timeout: 2500 }) : (f) => setTimeout(f, 300)
+  if (document.readyState === 'complete') idle(startWorld)
+  else window.addEventListener('load', () => idle(startWorld), { once: true })
+} else startWorld()
 
 // ── 城市上空的任务标记（“选一个故事”那一步）──
 {
@@ -482,12 +489,12 @@ const ai = initAI({ EN, reduced })
   const takeAt = (T) => { let k = 0; while (k < TAKE.length - 2 && T > TAKE[k + 1][0]) k++; const a = TAKE[k], b = TAKE[k + 1]; return a[1] + (b[1] - a[1]) * Math.min(1, Math.max(0, (T - a[0]) / (b[0] - a[0]))) }
   const dim = $('#citydim'), lay = $('#ailay')
   let ready = false, asked = false
-  if (reduced || window.innerWidth <= 860) document.documentElement.classList.add('no-city')   // 手机和“减少动效”不加载这座城：AI 那一屏只有字
+  if (reduced || saveData || window.innerWidth <= 860) document.documentElement.classList.add('no-city')   // 手机和“减少动效”不加载这座城：AI 那一屏只有字
   window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data === 'chein-city-ready') ready = true })
   function city() {
     requestAnimationFrame(city)
     const R = state.R || 0
-    if (!asked && (R > 0.25 || performance.now() > 6000) && !reduced && window.innerWidth > 860) { asked = true; frame.src = '/city/index.html?embed=1' }
+    if (!asked && (R > 0.25 || performance.now() > 6000) && !reduced && !saveData && window.innerWidth > 860) { asked = true; frame.src = '/city/index.html?embed=1' }
     const em = ready && frame.contentWindow && frame.contentWindow.__embed
     if (!em) { lay.style.opacity = 0; return }
     const k = sm(1.2, 1.45, R) * (1 - sm(5.5, 5.88, R))            // 这块画布让给城市多少
@@ -523,3 +530,11 @@ const ai = initAI({ EN, reduced })
 
 
 // （六边形亮片的鼠标效果先停掉了：做得不对，等说清楚了再做。代码还在 src/site/sequins.js 的 initSequinTrail）
+
+// 开发时核对一下：routes-lite.json 是不是跟着 src/topicmap/routes.json 更新过（这一段不会进正式构建）
+if (import.meta.env.DEV) {
+  import('../topicmap/routes.json').then((m) => {
+    const ids = Object.keys(m.default).sort().join()
+    if (ids !== routes.map((r) => r.id).sort().join()) console.warn('[home] routes-lite.json 过期了，跑一下 node src/home/gen-routes-lite.mjs')
+  })
+}

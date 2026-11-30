@@ -585,3 +585,54 @@ html.no-city .ai__chips { display: none; }
 @media (prefers-reduced-motion: reduce) { .q__pin::after { animation: none; } }
 .ailay__nav { padding: 0 0 14px; }
 .ailay__nav::before { left: 50%; top: auto; bottom: 0; margin: 0 0 0 -3px; }
+
+/* ── 首页 1130：首屏、怎么玩的三张图、城市、轻量模式（只有 index.html 用到这些类）─────────────────────────────── */
+/* 开场那行字只留给读屏 */
+.boot__line { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); bottom: 0; }
+/* 圆环：能拖，光标说话；提示文字拿掉了 */
+@media (hover: hover) { .has-world .s-hero { cursor: grab; } }
+.hero__down { padding: 10px 14px; margin: -10px -14px; }
+
+/* 手机、省流量、减少动效：没有开场，标题和按钮第一帧就在；圆环取到了再淡进来 */
+.is-lite #boot { display: none; }
+.js.is-lite .title__col, .js.is-lite .hero__foot, .js.is-lite .hero__down { opacity: 1; transform: none; transition: none; }
+.is-lite #world { opacity: 0; transition: opacity 1.4s var(--ease); }
+.is-lite.has-world #world { opacity: 1; }
+
+/* 调频的杂音用系统等宽字：这些符号不在站点字体子集里，否则会把 0.9 MB 的整套字体拉下来 */
+.tuner__text .x { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+/* 怎么玩：左边三步，右边跟着换的三张真图 */
+.how__stick { flex-direction: row; align-items: center; justify-content: space-between; gap: clamp(24px, 6vw, 96px); }
+.how__txt { flex: 0 1 30em; min-width: 0; }
+.how__media { position: relative; flex: 0 0 auto; width: min(27vw, 46vh, 400px); aspect-ratio: 3 / 4; margin-right: clamp(0px, 5vw, 80px); }
+.how__card {
+  position: absolute; inset: 0; margin: 0; overflow: hidden; border-radius: 18px;
+  background: var(--ink); box-shadow: 0 0 0 1px rgba(241, 237, 228, 0.14), 0 30px 80px rgba(0, 0, 0, 0.55);
+  opacity: 0; transform: translate3d(0, 28px, 0) rotate(2.4deg) scale(0.95);
+  transition: opacity 0.6s var(--ease), transform 0.9s var(--ease);
+}
+.how__card.is-on { opacity: 1; transform: none; }
+.how__card img { width: 100%; height: 100%; object-fit: cover; }
+.how__card--app { inset: 0 13%; border-radius: 28px; }
+.how__card--app img { object-position: 50% 0; }
+
+/* 城市：只有名字和路线数 */
+.cities__list li { grid-template-columns: 1fr auto; }
+.cities__count { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 760px) {
+  .how__stick { flex-direction: column; align-items: stretch; justify-content: center; gap: clamp(14px, 2.6svh, 24px); padding-top: 64px; }
+  .how__txt { display: contents; }
+  .how__stick h2 { order: 0; margin-bottom: 0; }
+  .how__media { order: 1; width: 100%; height: min(32svh, 280px); aspect-ratio: auto; margin: 0; }
+  .how__steps { order: 2; gap: clamp(10px, 2svh, 18px); }
+  .how__steps li { grid-template-columns: 40px 1fr; }
+  .how__n { font-size: 26px; }
+  .how__card { border-radius: 14px; transform: translate3d(0, 16px, 0) scale(0.97); }
+  .how__card--app { inset: 0; border-radius: 14px; }
+  .how__card--app img { object-position: 50% 46%; }
+  /* 没有 WebGL 或省流量：三张封面排在标题和按钮之间 */
+  .no-webgl .hero__fallback { position: static; width: 100%; gap: 10px; margin-block: auto; }
+  .no-webgl .hero__fallback img:nth-child(2) { transform: translateY(3vh); }
+}

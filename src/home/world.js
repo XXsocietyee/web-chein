@@ -1198,7 +1198,9 @@ export async function createWorld({ canvas, stories, state, onProgress }) {
   document.body.appendChild(geoBox)
   // 城市：曼哈顿中城（楼高数据最全，夜景最完整）。镜头沿第五大道往南飞，尽头是帝国大厦
   const AVENUE = [[833.5, 874.5], [-52.2, -723.4]]                    // 第五大道：57 街 → 34 街（米，原点在模型中心）
-  createRealCity({ url: '/assets/city3d/nyc-midtown.json', fogDensity: FOG_D, shared: { uTime: timeU, uLight: cityU.uLight, uLightK: cityU.uLightK }, lite, line: AVENUE, landmarks: false, official: '/assets/city3d/nyc-midtown-official.bin' }).then((rc) => {
+  // 这座城有 9 MB（楼体、立面贴图）。首屏只有圆环，用不到它：等页面开始往下滚再去取，省流量模式不取（一直用生成的城市）
+  let cityAsked = false
+  const askCity = () => { cityAsked = true; createRealCity({ url: '/assets/city3d/nyc-midtown.json', fogDensity: FOG_D, shared: { uTime: timeU, uLight: cityU.uLight, uLightK: cityU.uLightK }, lite, line: AVENUE, landmarks: false, official: '/assets/city3d/nyc-midtown-official.bin' }).then((rc) => {
     const S = 1 / 16                                           // 场景里 1 个单位 = 16 米
     const [P0, P1] = rc.line
     const ang = (x, z) => Math.atan2(z, x)
@@ -1218,7 +1220,7 @@ export async function createWorld({ canvas, stories, state, onProgress }) {
       geoBox.appendChild(el)
       geo.push({ el, local: new THREE.Vector3(g.x, g.h || 90, -g.y), from: g.from ?? 1.9, to: g.to ?? 3.9 })
     }
-  }).catch((e) => console.warn('[home] 真实城市模型没有加载，继续用生成的城市', e))
+  }).catch((e) => console.warn('[home] 真实城市模型没有加载，继续用生成的城市', e)) }
 
   // ── 宝箱：路线尽头的那只箱子。“在现场破案”的时候它出现在街的尽头，调对信号（或者走到跟前）就打开 ──
   const chest = new THREE.Group()
@@ -1466,6 +1468,7 @@ export async function createWorld({ canvas, stories, state, onProgress }) {
     time += dt
     timeU.value = time
     const calm = state.reduced
+    if (!cityAsked && state.T > 0.08 && !state.saveData) askCity()
 
     t = calm ? state.T : t + (state.T - t) * (1 - Math.exp(-dt * 4.5))
     px += (state.px - px) * (1 - Math.exp(-dt * 3))
