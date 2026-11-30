@@ -1,6 +1,7 @@
 // 内页共用：语言、登录入口、顶栏滚动状态。
 // 文案写法：中文写在 HTML 里，英文写在同一元素的 data-en 上。
 import Lenis from 'lenis'
+import './nav.css'
 
 const html = document.documentElement
 let lang = 'zh'
@@ -12,11 +13,34 @@ export function translate(root = document) {
   if (!EN) return
   root.querySelectorAll('[data-en]').forEach(el => { el.innerHTML = el.dataset.en })
   root.querySelectorAll('[data-en-label]').forEach(el => { el.setAttribute('aria-label', el.dataset.enLabel) })
+  root.querySelectorAll('[data-en-alt]').forEach(el => { el.setAttribute('alt', el.dataset.enAlt) })
   root.querySelectorAll('[data-en-placeholder]').forEach(el => { el.setAttribute('placeholder', el.dataset.enPlaceholder) })
+}
+
+// 顶栏导航：全站同一组（和 public/site-shell.js 那一套保持一致）。
+// 页面 HTML 里写的是什么都会被换成这一组，所以改导航只改这里和 scripts/gen-inner-pages.py。
+export const NAV = [
+  { href: '/', zh: '首页', en: 'Home', on: ['/', '/index.html'] },
+  { href: '/topics.html', zh: '主题', en: 'Themes', on: ['/topics.html', '/topic.html', '/topic-map.html'] },
+  { href: '/ip.html', zh: '模式', en: 'Modes', on: ['/ip.html'] },
+  { href: '/build.html', zh: '构建', en: 'Build', on: ['/build.html'] },
+  { href: '/about.html', zh: '合作', en: 'Partner', on: ['/about.html'] },
+]
+export function initNav() {
+  const nav = document.querySelector('.hd__nav')
+  if (!nav) return
+  const here = location.pathname.replace(/\/+$/, '') || '/'
+  nav.replaceChildren(...NAV.map((n) => {
+    const a = document.createElement('a')
+    a.href = n.href; a.textContent = n.zh; a.dataset.en = n.en
+    if (n.on.includes(here)) a.setAttribute('aria-current', 'page')
+    return a
+  }))
 }
 
 export function initChrome() {
   html.classList.add('js')
+  initNav()
   initSmoothScroll()
   initClickFeedback()
   if (!document.body.classList.contains('ip')) initMagnet()
