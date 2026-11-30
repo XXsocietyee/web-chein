@@ -23,6 +23,10 @@ const RING = pick([9914101, 9913101, 9914001, 9913901, 9913701, 9914701, 9914801
 const ROWS = pick([9914601, 9914101, 9913101, 9914801, 9913701, 9914001, 9913901, 9914701])
 const CLUES = pick([9914601, 9914501, 9914301, 9913101, 9913701, 9914801, 9914401])
 
+// 圆环上那十二张封面缩到卡片大小的一份（src/home/ring，由 gen-ring-covers.py 生成）；列表缩略图和怎么玩的第一张图也用它
+const SMALL = import.meta.glob('./ring/*.webp', { eager: true, query: '?url', import: 'default' })
+const cover = (s) => SMALL[`./ring/${s.id}.webp`] || s.imgUrl
+
 initSmoothScroll()
 initClickFeedback()
 initMagnet()
@@ -37,6 +41,7 @@ const CITY = (c) => (EN ? CITY_EN[c] || c : c)
 {
   const btn = $('#langBtn')
   btn.textContent = EN ? '中文' : 'EN'
+  if (EN) { btn.setAttribute('aria-label', '中文'); btn.lang = 'zh-CN'; $('#soundBtn').setAttribute('aria-label', 'Sound') }
   btn.addEventListener('click', () => { try { localStorage.setItem('chein_lang', EN ? 'zh' : 'en') } catch (e) { /* 忽略 */ } location.reload() })
 }
 if (EN) {
@@ -103,8 +108,8 @@ try {
 // ── 故事列表 ──────────────────────────────────────────
 const rows = $('#storyRows')
 rows.innerHTML = ROWS.map((s) => `
-  <li><a href="${topicUrl(s)}" data-img="${s.imgUrl}">
-    <img class="rows__thumb" src="${s.imgUrl}" alt="" loading="lazy" width="64" height="64" />
+  <li><a href="${topicUrl(s)}" data-img="${cover(s)}">
+    <img class="rows__thumb" src="${cover(s)}" alt="" loading="lazy" width="64" height="64" />
     <span class="rows__name">${s.title}</span>
     <span class="rows__meta rows__city">${CITY(s.city)}</span>
     <span class="rows__meta rows__time">${s.duration}${L(' 分钟', ' min')}</span>
@@ -140,13 +145,15 @@ const howCards = []
 {
   const r = routes.find((x) => x.id === '9913801') || routes[0]
   const game = byId.get(Number(r.id))
-  const stop = r.stops.find((x) => x.photo && /CC0/.test(x.credit || '')) || r.stops.find((x) => x.photo) || r.stops[0]
+  // 第二张图：起点之后的一站（封面拍的就是起点那栋楼，不重复）；先挑不需要署名的 CC0 照片
+  const later = r.stops.slice(1)
+  const stop = later.find((x) => x.photo && /CC0/.test(x.credit || '')) || later.find((x) => x.photo) || r.stops[0]
   const p = document.querySelectorAll('#howSteps li p')
   p[0].textContent = EN
     ? `“${r.titleEn}”, ${r.areaEn.split(' · ')[0]}, ${r.cityEn}. ${r.km} km, ${r.stops.length} stops.`
     : `《${game ? game.title : ''}》，${r.city}${r.area.split(' · ')[0]}，${r.km} 公里，${r.stops.length} 站。`
   p[1].textContent = EN ? `The next part unlocks when you reach ${stop.en}.` : `走到${stop.zh}，下一段才解锁。`
-  const shots = [game && game.imgUrl, stop.photo, '/assets/app/collection.webp']
+  const shots = [game && cover(game), stop.photo, '/assets/app/collection.webp']
   $('#howMedia').innerHTML = shots.map((src, i) => (src
     ? `<figure class="how__card${i === 2 ? ' how__card--app' : ''}${i === 0 ? ' is-on' : ''}"><img src="${src}" alt="" loading="lazy" decoding="async" /></figure>`
     : '<figure class="how__card"></figure>')).join('')
@@ -197,7 +204,9 @@ function onScroll() {
     document.querySelectorAll('.dots a').forEach((a, n) => a.classList.toggle('is-on', n === sceneNow))
   }
 
-  const k = Math.max(0, Math.min(2, Math.floor((state.T - 2) * 3)))
+  // 三步各占这一段的哪一截：第三步要在这一屏还钉着的时候就出现（原来到 2/3 才换，那时这一屏已经快滚走了）
+  const hp = state.R - 2
+  const k = hp < 0.24 ? 0 : hp < 0.52 ? 1 : 2
   if (k !== stepOn) {
     stepOn = k
     steps.forEach((li, n) => li.classList.toggle('is-on', n === k))
@@ -410,7 +419,7 @@ setTimeout(() => { goal = 1 }, 7000) // 无论如何 7 秒后放行
 
 function fallback() {
   html.classList.add('no-webgl')
-  $('.hero__fallback').innerHTML = RING.slice(0, 3).map((s) => `<img src="${s.imgUrl}" alt="" />`).join('')
+  $('.hero__fallback').innerHTML = RING.slice(0, 3).map((s) => `<img src="${cover(s)}" alt="" />`).join('')
   goal = 1
 }
 
@@ -419,7 +428,7 @@ try { gl2 = !!document.createElement('canvas').getContext('webgl2') } catch (e) 
 function startWorld() {
   import('./world.js')
     .then((m) => m.createWorld({
-      canvas: $('#world'), stories: RING, state,
+      canvas: $('#world'), stories: RING.map((s) => ({ ...s, imgUrl: cover(s) })), state,
       onProgress: (p) => { goal = Math.max(goal, 0.12 + p * 0.8) },
     }))
     .then((w) => {
@@ -446,9 +455,10 @@ else if (lite) {
   // 一个菱形的点、一根引线、故事名和城市·时长；轮流有一个被框住，旁边出现“接受”。都是清楚的线和字。
   fc.className = 'quests'
   // 位置错开排：左边一列的字往右写，右边一列的字往左写，行与行不撞
-  const spots = [[50, 20, 1.0], [92, 30, 0.8], [56, 40, 0.85], [94, 50, 1.0], [50, 60, 0.9], [91, 70, 0.8], [57, 80, 1.0], [93, 90, 0.85]]
+  // 右边三分之一现在放“怎么玩”的照片，标记都排在中间那一条里：左列的字往右写，右列的字往左写
+  const spots = [[40, 20, 1.0], [57, 30, 0.8], [41, 40, 0.85], [58, 50, 1.0], [40, 60, 0.9], [57, 70, 0.8], [41, 80, 1.0], [58, 90, 0.85]]
   const quests = RING.slice(0, spots.length).map((st, i) => {
-    const a = document.createElement('a'), left = spots[i][0] > 78
+    const a = document.createElement('a'), left = spots[i][0] > 50
     a.href = topicUrl(st); a.tabIndex = -1; a.className = 'q' + (left ? ' q--left' : '')
     a.style.cssText = `left:${spots[i][0]}%;top:${spots[i][1]}%;--s:${spots[i][2]};--d:${(i * 0.09).toFixed(2)}s`
     a.dataset.depth = spots[i][2]

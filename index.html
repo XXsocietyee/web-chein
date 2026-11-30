@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="home">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -21,6 +21,8 @@
       if(c.contains('save-data')||m('(max-width: 860px)')||m('(prefers-reduced-motion: reduce)'))c.add('is-lite','is-ready','is-booted');
       setTimeout(function(){c.add('is-ready')},9000)})()
   </script>
+  <!-- 首页正文只用字体子集（见 src/home/home.css 末尾）。写在这里是因为脚本可能在 home.css 到之前就量版面，那一刻只有 fonts.css 生效，会去下载整套字体 -->
+  <style>html.home,html.home body,html.home button,html.home input,html.home textarea,html.home select{font-family:"Chein Home","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}</style>
   <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <link rel="stylesheet" href="/src/home/home.css" />
 </head>
@@ -51,8 +53,8 @@
       <a href="/about.html">合作</a>
     </nav>
     <div class="hd__side">
-      <button type="button" class="hd__lang" id="langBtn" aria-label="Switch language">EN</button>
-      <button type="button" class="hd__sound" id="soundBtn" aria-pressed="false">
+      <button type="button" class="hd__lang" id="langBtn" aria-label="EN English">EN</button>
+      <button type="button" class="hd__sound" id="soundBtn" aria-pressed="false" aria-label="声音">
         <span class="hd__bars" aria-hidden="true"><i></i><i></i><i></i></span>
         <span id="soundLabel">打开声音</span>
       </button>
@@ -105,7 +107,9 @@
     </section>
 
     <!-- 2 怎么玩：沿着一条路线走三站 -->
-    <section class="s s-how" id="how" data-scene data-snap-steps="3">
+    <section class="s s-how" id="how" data-scene>
+      <!-- 滚动停下来时页面会对齐到这两处（第二步、第三步）；第一步对齐在这一段的顶上 -->
+      <i class="how__snap" data-snap style="top:38%"></i><i class="how__snap" data-snap style="top:62%"></i>
       <div class="how__stick">
         <div class="how__txt">
           <h2>怎么玩</h2>

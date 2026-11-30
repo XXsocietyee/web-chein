@@ -82,7 +82,7 @@ function drawCard(canvas, story, img) {
   g.fillStyle = shade
   g.fillRect(0, H * 0.42, W, H * 0.58)
 
-  const font = '"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif'
+  const font = '"Chein Home","PingFang SC","Microsoft YaHei",sans-serif'
   const pad = 44
   g.textBaseline = 'alphabetic'
   // 标题：最多两行
@@ -180,7 +180,7 @@ export async function createWorld({ canvas, stories, state, onProgress }) {
     return img
   })))
   // 画布文字需要字体；等不到就先用系统字体，字体到了再重画
-  const fontReady = document.fonts ? document.fonts.load('500 50px "HarmonyOS Sans SC"', '城瘾故事') : Promise.resolve()
+  const fontReady = document.fonts ? document.fonts.load('500 50px "Chein Home"', '城瘾故事') : Promise.resolve()
   await Promise.race([fontReady, new Promise((r) => setTimeout(r, 1500))])
 
   stories.forEach((story, i) => {
@@ -707,7 +707,7 @@ export async function createWorld({ canvas, stories, state, onProgress }) {
       const g = atlasCv.getContext('2d')
       g.fillStyle = '#000'; g.fillRect(0, 0, 1024, 512)
       g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'
-      g.font = '500 96px "HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif'
+      g.font = '500 96px "Chein Home","PingFang SC","Microsoft YaHei",sans-serif'
       const names = stories.map((st) => st.title.replace(/[，。·《》、 ]/g, '').slice(0, 4))
       for (let i = 0; i < 8; i++) [...(names[i % names.length] || '城瘾')].forEach((ch, k, arr) => g.fillText(ch, i * 128 + 64, 256 + (k - (arr.length - 1) / 2) * 118))
     }
