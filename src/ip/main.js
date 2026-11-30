@@ -19,7 +19,8 @@ const ease = (t) => { t = clamp(t); return t < 0.5 ? 4 * t * t * t : 1 - Math.po
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
 
 const ring = $('#ring'), chapter = $('#chapter'), scrim = $('#scrim'), stage = $('#stage')
-const titleEl = $('.stage__title'), leadEl = $('.stage__lead'), hintEl = $('.stage__hint')
+const titleEl = $('.stage__title'), leadEl = $('.stage__lead'), enterBtn = $('#enter')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const readout = $('#readout'), nextbar = $('#nextbar'), idx = $('#idx'), count = $('#count')
 
 // ── 从哪张开始：#fog、?m=fog，或旧链接 ?project=modes ──────────────────────────
@@ -72,13 +73,16 @@ const cards = MODELS.map((m, i) => {
   el.className = 'card'
   el.style.setProperty('--tone', m.tone)
   el.setAttribute('aria-label', `${T(m).name}：${T(m).one}`)
-  el.innerHTML = `<img src="${m.img}" alt="" draggable="false" decoding="async" />
+  el.innerHTML = `<img src="${m.img}" alt="" draggable="false" decoding="async" /><i class="card__dim"></i>
     <span class="card__txt"><span class="card__no">${m.no}</span><span class="card__name">${esc(T(m).name)}</span>
     <span class="card__one">${esc(T(m).one)}</span><span class="card__credit">${esc(m.credit[EN ? 1 : 0])}</span></span><i class="card__tone"></i>`
   el.dataset.i = i
   ring.appendChild(el)
   return el
 })
+// 每张卡片上一帧写过的样式：值没变就不再写，停着不动时一帧什么都不碰
+const parts = cards.map((el) => ({ el, dim: el.querySelector('.card__dim'), txt: el.querySelector('.card__txt'), s: {}, sd: {}, st: {} }))
+const put = (node, cache, key, val) => { if (cache[key] !== val) { cache[key] = val; node.style[key] = val } }
 MODELS.forEach((m, i) => {
   const b = document.createElement('button')
   b.type = 'button'; b.textContent = T(m).name; b.style.setProperty('--tone', m.tone)
@@ -117,12 +121,20 @@ function renderChapter() {
   chapter.querySelectorAll('.rv').forEach((el) => (io ? io.observe(el) : el.classList.add('is-in')))
   initScrub(chapter)
   scrim.classList.toggle('scrim--right', m.side === -1)
-  ;[...idx.children].forEach((b, i) => b.setAttribute('aria-current', i === mod(abs, N) ? 'true' : 'false'))
-  count.textContent = `${m.no} / 0${N}`
+  mark(mod(abs, N))
   readout.style.setProperty('--tone', m.tone)
   nextbar.firstElementChild.textContent = `${EN ? 'Next' : '下一张'} · ${T(nx).name}`
   try { history.replaceState(null, '', `${location.pathname}#${m.id}`) } catch (e) { /* 忽略 */ }
   measure()
+}
+
+// 底部的名字和页码：拖动时跟着最靠前的那张走
+let marked = -1
+function mark(i) {
+  if (i === marked) return
+  marked = i
+  ;[...idx.children].forEach((b, k) => b.setAttribute('aria-current', k === i ? 'true' : 'false'))
+  count.textContent = `${MODELS[i].no} / 0${N}`
 }
 
 // ── 尺寸 ──────────────────────────
@@ -141,10 +153,15 @@ function measure() {
     cx0 = Math.max(vw * 0.6, need)
     if (cx0 + cw / 2 > vw - 36) wide = false
   }
-  if (!wide) { html.classList.add('is-compact'); cx0 = vw * 0.5 }
-  cy0 = wide ? vh * 0.5 : vh * 0.52
-  hintEl.style.left = `${cx0}px`
-  hintEl.style.top = `${cy0 + chh / 2 + 16}px`
+  if (!wide) {
+    // 窄屏：卡片放在标题和底部按钮之间，矮屏幕就把卡片缩小，不让任何东西叠在一起
+    html.classList.add('is-compact'); cx0 = vw * 0.5
+    const top = titleEl.getBoundingClientRect().bottom + 20, bottom = vh - 104 - 60
+    if (chh > bottom - top) { chh = Math.max(220, bottom - top); cw = chh * 0.72 }
+    cy0 = (top + bottom) / 2
+  } else cy0 = vh * 0.5
+  stage.style.setProperty('--cx', `${cx0}px`)
+  stage.style.setProperty('--cy', `${cy0 + chh / 2 + 16}px`)
   ring.style.perspectiveOrigin = `${cx0}px ${cy0}px`
   E = vh * 0.9; nxLen = vh * 1.2
   maxY = Math.max(1, document.documentElement.scrollHeight - vh)
@@ -156,45 +173,64 @@ if ('ResizeObserver' in window) new ResizeObserver(measure).observe(chapter)
 function goTo(target) {
   if (target === abs) return
   if (window.scrollY > 4) jumpTo(0)
+  const onCard = document.activeElement && document.activeElement.classList.contains('card')
   abs = target; rotTarget = target
   renderChapter()
+  if (onCard) cards[mod(abs, N)].focus({ preventScroll: true })   // 键盘焦点跟着转到正中的那张
 }
-function enter() { glideTo(E + vh * 0.2) }
+function enter() { const y = E + vh * 0.2; if (reduced.matches) jumpTo(y); else glideTo(y) }
 $('#prev').addEventListener('click', () => goTo(abs - 1))
 $('#next').addEventListener('click', () => goTo(abs + 1))
+enterBtn.addEventListener('click', enter)
 window.addEventListener('keydown', (e) => {
-  if (window.scrollY > E * 0.3 || e.altKey || e.metaKey || e.ctrlKey) return
+  if (window.scrollY > E * 0.3 || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return
   if (e.key === 'ArrowRight') goTo(abs + 1)
   else if (e.key === 'ArrowLeft') goTo(abs - 1)
+  else if (e.key === 'Home') goTo(abs + nearest(0))
+  else if (e.key === 'End') goTo(abs + nearest(N - 1))
+  else return
+  e.preventDefault()
 })
 
-// 拖动：横向拖卡片；松手吸附到最近一张
-let drag = null
+// 拖动：横向拖卡片，手指走多少卡片转多少；松手带着速度滑出去，再吸附到落点最近的一张
+let drag = null, vel = 0                           // vel：卡片每秒转过几张
 ring.addEventListener('pointerdown', (e) => {
-  if (window.scrollY > E * 0.08) return
-  drag = { x: e.clientX, y: e.clientY, rot, moved: 0, id: e.pointerId, card: e.target.closest('.card'), lastX: e.clientX, v: 0 }
+  if (window.scrollY > E * 0.08 || (e.pointerType === 'mouse' && e.button !== 0)) return
+  drag = { x: e.clientX, y: e.clientY, rot, moved: 0, id: e.pointerId, card: e.target.closest('.card'), lastX: e.clientX, lastT: e.timeStamp, v: 0, on: false }
 })
 window.addEventListener('pointermove', (e) => {
   if (!drag || e.pointerId !== drag.id) return
   const dx = e.clientX - drag.x
   drag.moved = Math.max(drag.moved, Math.abs(dx), Math.abs(e.clientY - drag.y))
-  if (Math.abs(dx) > 6) {
-    rot = rotTarget = drag.rot - dx / (cw * 1.05)
-    drag.v = e.clientX - drag.lastX; drag.lastX = e.clientX
-  }
+  if (!drag.on && Math.abs(dx) > 6) { drag.on = true; ring.classList.add('is-drag') }
+  if (!drag.on) return
+  const per = cw * 1.05                            // 拖过这么多像素，转过一张
+  rot = rotTarget = drag.rot - dx / per
+  const dt = Math.max(1, e.timeStamp - drag.lastT)
+  drag.v = lerp(drag.v, -(e.clientX - drag.lastX) / per / (dt / 1000), 0.5)
+  drag.lastX = e.clientX; drag.lastT = e.timeStamp
+  mark(mod(Math.round(rot), N))
 }, { passive: true })
+function settle(target) {
+  rotTarget = target
+  if (target !== abs) { abs = target; renderChapter() } else mark(mod(abs, N))
+}
 function endDrag(e) {
   if (!drag || (e && e.pointerId !== drag.id)) return
   const d = drag; drag = null
-  if (d.moved < 7) {
-    if (!d.card) return
-    const i = +d.card.dataset.i, off = nearest(i)
+  ring.classList.remove('is-drag')
+  if (!d.on) {
+    // 没拖动就是点了一下；浏览器把手势收走去上下滚动（pointercancel）不算点击
+    if (!d.card || d.moved >= 7 || (e && e.type === 'pointercancel')) return
+    const off = nearest(+d.card.dataset.i)
     if (off === 0) enter(); else goTo(abs + off)
     return
   }
-  const target = Math.round(rot - clamp(d.v / 24, -0.5, 0.5))
-  rotTarget = target
-  if (target !== abs) { abs = target; renderChapter() }
+  const still = e && e.timeStamp - d.lastT > 90    // 停住再松手：不带速度
+  const v = still || reduced.matches ? 0 : clamp(d.v, -9, 9)
+  vel = v
+  settle(Math.round(rot + clamp(v * 0.2, -2, 2)))
 }
 window.addEventListener('pointerup', endDrag)
 window.addEventListener('pointercancel', endDrag)
@@ -207,11 +243,9 @@ window.addEventListener('wheel', (e) => {
   e.preventDefault()
   rot = rotTarget = rot + e.deltaX / 700
   clearTimeout(wheelT)
-  wheelT = setTimeout(() => {
-    const target = Math.round(rot)
-    rotTarget = target
-    if (target !== abs) { abs = target; renderChapter() }
-  }, 130)
+  vel = 0
+  mark(mod(Math.round(rot), N))
+  wheelT = setTimeout(() => settle(Math.round(rot)), 130)
 }, { passive: false })
 
 window.addEventListener('hashchange', () => {
@@ -220,9 +254,12 @@ window.addEventListener('hashchange', () => {
 })
 
 // ── 每一帧 ──────────────────────────
-let switching = false
-function frame() {
+// 卡片朝目标转过去：一根弹簧，按真实时间走（60 帧和 120 帧的屏幕手感一样），到位时略微过一点再回来
+const STIFF = 130, DAMP = 2 * Math.sqrt(STIFF) * 0.86
+let switching = false, lastT = 0
+function frame(now) {
   requestAnimationFrame(frame)
+  const dt = Math.min(0.05, Math.max(0, (now - lastT) / 1000) || 0.016); lastT = now
   const Y = window.scrollY
   const e = clamp(Y / E)
   const endStart = maxY - nxLen
@@ -239,14 +276,24 @@ function frame() {
     return
   }
 
-  if (!drag) rot += (rotTarget - rot) * 0.11
+  if (!(drag && drag.on)) {
+    if (reduced.matches) { rot = rotTarget; vel = 0 }     // 减少动态效果：直接到位
+    else if (rot !== rotTarget || vel !== 0) {
+      for (let left = dt; left > 1e-5; left -= 1 / 240) {
+        const h = Math.min(left, 1 / 240)
+        vel += (-STIFF * (rot - rotTarget) - DAMP * vel) * h
+        rot += vel * h
+      }
+      if (Math.abs(rot - rotTarget) < 0.0004 && Math.abs(vel) < 0.004) { rot = rotTarget; vel = 0 }
+    }
+  }
   const cp = clamp((Y - E) / Math.max(1, endStart - E))
   const back = smooth(x / 0.3)
   const turn = ease((x - 0.22) / 0.78)
   const rotNow = x > 0 ? abs + turn : rot
   const ee = ease(e) * (1 - back)
 
-  cards.forEach((el, i) => {
+  parts.forEach(({ el, dim, txt, s, sd, st }, i) => {
     let d = mod(i - rotNow + N / 2, N) - N / 2
     const ad = Math.abs(d), th = d * 0.56, R = cw * 2.05
     let px = cx0 + Math.sin(th) * R, py = cy0, z = (Math.cos(th) - 1) * R
@@ -259,14 +306,17 @@ function frame() {
       px += Math.sign(d) * ee * vw * 0.55
       op *= 1 - clamp(ee * 1.5)
     }
-    el.style.width = `${w}px`; el.style.height = `${h}px`; el.style.borderRadius = `${rad}px`
-    el.style.transform = `translate3d(${px - w / 2}px, ${py - h / 2}px, ${z}px) rotateY(${ry}rad)`
-    el.style.opacity = op.toFixed(3)
-    el.style.zIndex = String(100 - Math.round(ad * 10))
-    el.style.visibility = op < 0.01 ? 'hidden' : 'visible'
-    el.style.setProperty('--lum', (main ? lerp(0.86, 0.62, ee) : lerp(0.86, 0.42, clamp(ad))).toFixed(3))
-    el.firstElementChild.nextElementSibling.style.opacity = main ? clamp(1 - ee * 2.6).toFixed(3) : '1'
-    el.tabIndex = main ? 0 : -1
+    const shown = op >= 0.01
+    put(el, s, 'visibility', shown ? 'visible' : 'hidden')
+    if (s.tab !== main) { s.tab = main; el.tabIndex = main ? 0 : -1 }
+    if (!shown) return
+    put(el, s, 'width', `${w.toFixed(1)}px`); put(el, s, 'height', `${h.toFixed(1)}px`); put(el, s, 'borderRadius', `${rad.toFixed(1)}px`)
+    put(el, s, 'transform', `translate3d(${(px - w / 2).toFixed(2)}px, ${(py - h / 2).toFixed(2)}px, ${z.toFixed(2)}px) rotateY(${ry.toFixed(4)}rad)`)
+    put(el, s, 'opacity', op.toFixed(3))
+    put(el, s, 'zIndex', String(100 - Math.round(ad * 10)))
+    // 明暗用一层黑色的透明度来调（只动合成，不重画图片）：正中最亮，越靠边越暗，走进卡片后压暗给文字让位
+    put(dim, sd, 'opacity', (main ? lerp(0, 0.28, ee) : lerp(0, 0.5, clamp(ad))).toFixed(3))
+    put(txt, st, 'opacity', main ? clamp(1 - ee * 2.6).toFixed(3) : '1')
   })
 
   const inContent = Y > E * 0.6 && x <= 0
