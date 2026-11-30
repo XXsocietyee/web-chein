@@ -2,38 +2,9 @@
    盖在 portal.css 之上；只管这三个页面。 */
 body.cy-portal .cy-main { max-width: 1240px; padding: 132px clamp(20px, 5vw, 72px) 110px; }
 body.cy-portal .cy-cosmos { display: none; }
-.sh-head h1, .td-hero h1, .td-story h2, .sh-card h2, .td-price { font-family: "Chein Display", "Didot", "Bodoni 72", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-weight: 600; letter-spacing: 0; color: #f2efe8; }
-.sh-head { max-width: 760px; margin-bottom: clamp(40px, 7vh, 72px); }
-.sh-head h1 { margin: 0; font-size: clamp(38px, 5.2vw, 76px); line-height: 1.08; }
-.sh-head p { margin: 22px 0 0; max-width: 30em; font-size: 16px; line-height: 1.85; color: rgba(242, 239, 232, 0.76); }
-.sh-head__act { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.td-hero h1, .td-story h2, .td-price { font-family: "Chein Display", "Didot", "Bodoni 72", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-weight: 600; letter-spacing: 0; color: #f2efe8; }
 
-.sh-filters { position: sticky; top: 72px; z-index: 5; margin: 0 calc(clamp(20px, 5vw, 72px) * -1) 34px; padding: 14px clamp(20px, 5vw, 72px); background: rgba(5, 6, 7, 0.78); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-top: 1px solid rgba(242, 239, 232, 0.08); border-bottom: 1px solid rgba(242, 239, 232, 0.08); }
-.sh-filters__row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: 10px; }
-.sh-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.sh-chips .cy-filter-btn { all: unset; cursor: pointer; padding: 8px 16px; border-radius: 999px; font-size: 15px; color: rgba(242, 239, 232, 0.7); transition: background-color 0.2s, color 0.2s; }
-.sh-chips .cy-filter-btn:hover { color: #f2efe8; }
-.sh-chips .cy-filter-btn.is-active { background: #f2efe8; color: #0a0a0a; }
-.sh-chips--quiet .cy-filter-btn { padding: 5px 12px; font-size: 13px; color: rgba(242, 239, 232, 0.55); }
-.sh-chips--quiet .cy-filter-btn.is-active { background: rgba(242, 239, 232, 0.12); color: #f2efe8; }
-.sh-chips .cy-filter-btn:focus-visible { outline: 2px solid #ffc857; outline-offset: 2px; }
-.sh-search { margin-left: auto; }
-.sh-search .cy-input { width: 220px; height: 36px !important; border-radius: 999px !important; font-size: 13px !important; padding: 0 16px !important; }
 
-.sh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: clamp(36px, 5vh, 60px) clamp(20px, 2.4vw, 36px); }
-.sh-card { display: block; color: inherit; text-decoration: none; }
-.sh-card figure { margin: 0; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 14px; background: #101214; }
-.sh-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s; filter: brightness(0.9); }
-.sh-card:hover img { transform: scale(1.045); filter: none; }
-.sh-card--game figure { aspect-ratio: 16 / 10; }
-.sh-card__meta { margin: 16px 0 0; font-size: 12px; letter-spacing: 0.06em; color: #ffc857; }
-.sh-card h2 { margin: 6px 0 0; font-size: clamp(21px, 1.9vw, 27px); line-height: 1.25; text-wrap: balance; }
-.sh-card__desc { margin: 10px 0 0; font-size: 14px; line-height: 1.75; color: rgba(242, 239, 232, 0.62); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.sh-card__foot { display: flex; justify-content: space-between; align-items: baseline; margin: 14px 0 0; padding-top: 12px; border-top: 1px solid rgba(242, 239, 232, 0.1); font-size: 13px; color: rgba(242, 239, 232, 0.6); }
-.sh-card__foot b { font-size: 16px; font-weight: 500; color: #f2efe8; font-variant-numeric: tabular-nums; }
-.sh-card__foot i { font-style: normal; color: #f2efe8; }
-.sh-empty { grid-column: 1 / -1; padding: 60px 0; text-align: center; font-size: 16px; color: rgba(242, 239, 232, 0.6); }
-#loadMoreWrap { margin-top: 56px !important; }
 
 /* 主题详情 */
 .cy-breadcrumb a { font-size: 14px; color: rgba(242, 239, 232, 0.7); text-decoration: none; }
@@ -64,16 +35,9 @@ body.cy-portal .cy-cosmos { display: none; }
 .td-share { all: unset; cursor: pointer; justify-self: center; padding: 6px 0; font-size: 13px; color: rgba(242, 239, 232, 0.6); border-bottom: 1px solid rgba(242, 239, 232, 0.25); }
 .td-share:hover { color: #f2efe8; }
 
-/* 通行证：两张价目卡说清楚，别的收小 */
-body[data-theme="pass"] .cy-h1, body.cy-portal .cy-main > .cy-h1 { font-size: clamp(34px, 4.6vw, 64px) !important; line-height: 1.1 !important; }
-body.cy-portal .cy-lead { font-size: 16px; line-height: 1.85; max-width: 34em; }
 
 @media (max-width: 900px) {
   body.cy-portal .cy-main { padding-top: 96px; }
-  .sh-filters { top: 60px; }
-  .sh-search { margin-left: 0; width: 100%; } .sh-search .cy-input { width: 100%; }
-  .sh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 14px; }
-  .sh-card h2 { font-size: 18px; } .sh-card__desc { display: none; }
   .td-hero { aspect-ratio: 4 / 5; }
   .td-body { grid-template-columns: 1fr; }
   .td-buy { position: static; order: -1; }
@@ -117,36 +81,6 @@ body.cy-portal .cy-lead { font-size: 16px; line-height: 1.85; max-width: 34em; }
 .td-notes p { margin: 14px 0 0; font-size: 14px; line-height: 1.9; color: rgba(242, 239, 232, 0.7); max-width: 38em; }
 .td-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* 正文这一栏不宽，四个排成两行两列 */
 
-/* ── 主题列表（2026-11-28）：筛选平时收着，鼠标移上去才弹出；卡片和字都放大 ───────────────── */
-.sh-filters { display: flex; align-items: center; gap: 6px 34px; flex-wrap: wrap; border: 0 !important; }
-.sh-f { position: relative; }
-.sh-f__btn { all: unset; cursor: pointer; display: flex; align-items: baseline; gap: 10px; padding: 10px 0; }
-.sh-f__btn span { font-size: 12px; letter-spacing: 0.14em; color: rgba(242, 239, 232, 0.5); }
-.sh-f__btn b { font-family: "Chein Display", "PingFang SC", sans-serif; font-weight: 600; font-size: 22px; letter-spacing: 0.06em; color: #f2efe8; transition: color 0.25s; }
-.sh-f__btn b::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 10px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-4px) rotate(45deg); opacity: 0.6; transition: transform 0.3s; }
-.sh-f.is-set .sh-f__btn b { color: #ffc857; }
-.sh-f .sh-chips { position: absolute; left: -22px; top: 100%; z-index: 6; display: grid; gap: 0; min-width: 240px; padding: 14px 22px 18px; background: rgba(5, 6, 7, 0.94); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border-radius: 0 0 16px 16px;
-  opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity 0.25s, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s 0.25s; }
-.sh-f:hover .sh-chips, .sh-f:focus-within .sh-chips { opacity: 1; visibility: visible; transform: none; transition: opacity 0.25s, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
-.sh-f:hover .sh-f__btn b::after, .sh-f:focus-within .sh-f__btn b::after { transform: translateY(0) rotate(225deg); }
-.sh-f.is-closing .sh-chips { opacity: 0 !important; visibility: hidden !important; }
-.sh-f .sh-chips .cy-filter-btn { all: unset; cursor: pointer; display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 7px 0; border-radius: 0; background: none !important; font-family: "Chein Display", "PingFang SC", sans-serif; font-weight: 600; font-size: 26px; line-height: 1.25; letter-spacing: 0.04em; color: rgba(242, 239, 232, 0.36) !important; transition: color 0.2s, padding 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
-.sh-f .sh-chips .cy-filter-btn i { font-style: normal; font-family: "Chein Text", sans-serif; font-weight: 400; font-size: 12px; letter-spacing: 0; color: rgba(242, 239, 232, 0.4); font-variant-numeric: tabular-nums; }
-.sh-f .sh-chips .cy-filter-btn:hover { color: #f2efe8 !important; padding-left: 8px; }
-.sh-f .sh-chips .cy-filter-btn.is-active { color: #f2efe8 !important; }
-.sh-f .sh-chips .cy-filter-btn.is-active i { color: #ffc857; }
-.sh-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(48px, 7vh, 84px) clamp(24px, 2.6vw, 40px); }
-.sh-card figure { aspect-ratio: 4 / 5; }
-.sh-card--game figure { aspect-ratio: 4 / 5; }
-.sh-card__meta { margin-top: 20px; font-size: 13.5px; }
-.sh-card h2 { margin-top: 8px; font-size: clamp(27px, 2.5vw, 40px); line-height: 1.2; letter-spacing: 0.04em; }
-.sh-card__desc { font-size: 15.5px; line-height: 1.7; margin-top: 12px; }
-.sh-card__foot { border-top: 0; padding-top: 0; font-size: 14.5px; }
-.sh-card__foot b { font-size: 19px; }
-@media (max-width: 1000px) { .sh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 620px) { .sh-grid { grid-template-columns: 1fr; } .sh-f .sh-chips { position: static; opacity: 1; visibility: visible; transform: none; display: none; } .sh-f:focus-within .sh-chips { display: grid; } }
-.sh-f .sh-chips { background: #050607; }
-.sh-f .sh-chips .cy-filter-btn { color: rgba(242, 239, 232, 0.52) !important; }
 /* 文字不加框：四个步骤、去看地图的入口，都只留图标和字 */
 .td-steps li { border: 0; background: none; padding: 6px 0 0; }
 .td-steps li:hover { transform: none; }
@@ -157,3 +91,139 @@ body.cy-portal .cy-lead { font-size: 16px; line-height: 1.85; max-width: 34em; }
 .td-shots img { filter: grayscale(1) contrast(1.06) brightness(0.9); transition: filter 0.5s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
 .td-shots figure:hover img { filter: none; }
 .td-shots b { color: #ff5a36; }
+
+
+/* ── 主题列表（2026-11-30）：一行标题、一行筛选，下面就是海报墙 ───────────────────────────── */
+body.sh-page .cy-main { max-width: 1480px; padding: 96px clamp(16px, 2.8vw, 40px) 96px; }
+.sh-head { margin: 0 0 10px; }
+.sh-head h1 { margin: 0; font-family: "Chein Display", "Didot", "Bodoni 72", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-weight: 600; letter-spacing: 0.02em; font-size: clamp(24px, 2.6vw, 38px); line-height: 1.25; color: #f2efe8; white-space: nowrap; }
+
+.sh-filters { position: sticky; top: 72px; z-index: 5; display: flex; align-items: center; gap: 4px clamp(18px, 2.4vw, 34px); height: 52px; margin: 0 calc(clamp(16px, 2.8vw, 40px) * -1) 18px; padding: 0 clamp(16px, 2.8vw, 40px); background: rgba(5, 6, 7, 0.86); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(242, 239, 232, 0.08); }
+.sh-f { position: relative; flex: none; }
+.sh-f__btn { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; height: 52px; font-size: 15px; letter-spacing: 0.04em; color: rgba(242, 239, 232, 0.78); white-space: nowrap; transition: color 0.2s; }
+.sh-f__btn::after { content: ""; width: 6px; height: 6px; margin: -4px 0 0 9px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); opacity: 0.6; transition: transform 0.3s, margin 0.3s; }
+.sh-f__btn:hover, .sh-f.is-open .sh-f__btn { color: #f2efe8; }
+.sh-f__btn:focus-visible { outline: 2px solid #ffc857; outline-offset: -6px; border-radius: 8px; }
+.sh-f.is-set .sh-f__btn { color: #ffc857; }
+.sh-f.is-open .sh-f__btn::after { transform: rotate(225deg); margin-top: 4px; }
+.sh-chips { position: absolute; left: -18px; top: 100%; z-index: 6; display: grid; min-width: 200px; max-height: min(70vh, 460px); overflow-y: auto; padding: 8px 18px 12px; background: #050607; border: 1px solid rgba(242, 239, 232, 0.08); border-top: 0; border-radius: 0 0 14px 14px; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity 0.2s, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s 0.2s; }
+.sh-f.is-open .sh-chips { opacity: 1; visibility: visible; transform: none; transition: opacity 0.2s, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+.sh-chips .cy-filter-btn { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: baseline; justify-content: space-between; gap: 28px; padding: 9px 0; font-size: 16px; line-height: 1.3; color: rgba(242, 239, 232, 0.6); white-space: nowrap; transition: color 0.2s, padding 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+.sh-chips .cy-filter-btn i { font-style: normal; font-size: 12px; color: rgba(242, 239, 232, 0.4); font-variant-numeric: tabular-nums; }
+.sh-chips .cy-filter-btn:hover { color: #f2efe8; padding-left: 6px; }
+.sh-chips .cy-filter-btn.is-active { color: #f2efe8; }
+.sh-chips .cy-filter-btn.is-active i { color: #ffc857; }
+.sh-chips .cy-filter-btn:focus-visible { outline: 2px solid #ffc857; outline-offset: 2px; }
+.sh-search { flex: 0 1 240px; min-width: 0; margin-left: auto; }
+.sh-search .cy-input { box-sizing: border-box; width: 100%; height: 34px !important; border-radius: 999px !important; font-size: 13px !important; padding: 0 14px !important; }
+
+.sh-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(28px, 4.4vh, 44px) clamp(12px, 1.5vw, 22px); }
+.sh-card { display: block; min-width: 0; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease var(--d, 0s), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s); }
+.sh-card.is-in { opacity: 1; transform: none; }
+.sh-card:focus-visible { outline: 2px solid #ffc857; outline-offset: 6px; border-radius: 10px; }
+.sh-card figure { position: relative; margin: 0; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 10px; background: #101214; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px)); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s, filter 0.4s; will-change: transform; }
+.sh-card figure::before { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(242, 239, 232, 0) 30%, rgba(242, 239, 232, 0.06) 50%, rgba(242, 239, 232, 0) 70%) 0 0 / 300% 100%; animation: sh-wait 1.6s linear infinite; }
+.sh-card figure.is-loaded::before { content: none; }
+.sh-card figure::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgba(255, 244, 214, 0.22), rgba(255, 244, 214, 0) 55%); box-shadow: inset 0 0 0 1px rgba(242, 239, 232, 0.08); opacity: 0; transition: opacity 0.35s; }
+.sh-card img { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; filter: blur(16px); transform: scale(1.08); transition: opacity 0.5s, filter 0.8s, transform 1.1s cubic-bezier(0.16, 1, 0.3, 1); }
+.sh-card figure.is-loaded img { opacity: 1; filter: none; transform: none; }
+.sh-card:active figure { --lift: 0px; transform: perspective(900px) scale(0.975); transition-duration: 0.15s; }
+.sh-card h2 { margin: 12px 0 0; font-family: "Chein Display", "Didot", "Bodoni 72", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-weight: 600; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.3; letter-spacing: 0.02em; color: #f2efe8; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sh-card p { margin: 5px 0 0; font-size: 13px; line-height: 1.5; color: rgba(242, 239, 232, 0.72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sh-card p + p { margin-top: 1px; color: rgba(242, 239, 232, 0.5); }
+@media (hover: hover) and (pointer: fine) {
+  .sh-card:hover figure { --lift: -6px; box-shadow: 0 26px 44px -18px rgba(0, 0, 0, 0.9); }
+  .sh-card:hover figure::after { opacity: 1; }
+  .sh-card:hover figure.is-loaded img { transform: scale(1.05); }
+  .sh-grid:has(.sh-card:hover) .sh-card:not(:hover) figure { filter: brightness(0.62) saturate(0.8); }
+}
+@keyframes sh-wait { to { background-position: -300% 0; } }
+.sh-empty { grid-column: 1 / -1; margin: 0; padding: 80px 0; text-align: center; font-size: 16px; color: rgba(242, 239, 232, 0.6); }
+.sh-more { display: flex; justify-content: center; margin-top: 44px; }
+.sh-more[hidden] { display: none; }
+.sh-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: clamp(56px, 9vh, 96px); padding-top: 36px; border-top: 1px solid rgba(242, 239, 232, 0.08); }
+html.en .sh-head h1 { white-space: normal; letter-spacing: 0; }
+@media (max-width: 1240px) { .sh-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 960px) {
+  body.sh-page .cy-main { padding-top: 72px; padding-bottom: 72px; }
+  .sh-filters { top: 56px; height: 48px; gap: 4px 18px; }
+  .sh-f__btn { height: 48px; }
+  .sh-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .sh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  .sh-f { position: static; }
+  .sh-chips { left: 0; right: 0; min-width: 0; padding: 6px 16px 12px; border-left: 0; border-right: 0; border-radius: 0 0 14px 14px; }
+  .sh-chips .cy-filter-btn { padding: 11px 0; }
+  .sh-search { flex: 1 1 0; }
+  .sh-card h2 { font-size: 16px; margin-top: 10px; }
+  .sh-card p { font-size: 12px; }
+  .sh-foot .cy-btn { flex: 1 1 140px; }
+}
+
+/* ── 通行证（2026-11-30）：一张拿得起来的卡，旁边是价钱和一颗按钮 ─────────────────────────── */
+body[data-theme="pass"] .cy-main { max-width: 1240px; padding: 120px clamp(16px, 5vw, 72px) 96px; }
+.ps-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.ps-stage { perspective: 1200px; }
+.ps-card { position: relative; aspect-ratio: 1.586; border-radius: clamp(14px, 1.6vw, 22px); overflow: hidden; isolation: isolate; background: #0b0c0e; color: #f2efe8; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.22) inset, 0 -1px 0 rgba(0, 0, 0, 0.6) inset, 0 2px 0 #1b1c1f, 0 3px 0 #101113, 0 40px 60px -28px rgba(0, 0, 0, 0.95), 0 18px 30px -18px rgba(0, 0, 0, 0.8); touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.ps-card.is-held { transition: transform 0.12s linear, box-shadow 0.5s; }
+.ps-card__wall { position: absolute; inset: 0; display: flex; gap: 1px; background: #050607; }
+.ps-card__wall img { flex: 1 1 0; min-width: 0; height: 100%; object-fit: cover; filter: saturate(0.85) brightness(0.8); opacity: 0; transition: opacity 0.8s var(--d, 0s), filter 0.6s; }
+.ps-card__wall img.is-loaded { opacity: 1; }
+.ps-card.is-held .ps-card__wall img { filter: none; }
+.ps-card::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(5, 6, 7, 0.62) 0%, rgba(5, 6, 7, 0) 30%, rgba(5, 6, 7, 0) 46%, rgba(5, 6, 7, 0.92) 100%); pointer-events: none; }
+.ps-card::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; mix-blend-mode: screen; background: radial-gradient(circle at var(--mx, 30%) var(--my, 0%), rgba(255, 240, 200, 0.34), rgba(255, 240, 200, 0) 46%), linear-gradient(115deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0.16) 50%, rgba(255, 255, 255, 0) 62%) var(--sx, 120%) 0 / 260% 100% no-repeat; opacity: var(--sheen, 0.55); transition: opacity 0.4s; }
+.ps-card__logo { position: absolute; z-index: 2; left: 6%; top: 9%; width: 9%; height: auto; filter: invert(1); }   /* 原图是黑的，卡面上要白的 */
+.ps-card__name { position: absolute; z-index: 2; left: 6%; bottom: 8%; margin: 0; font-family: "Chein Display", "Didot", "Bodoni 72", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-weight: 600; font-size: clamp(30px, 4.4vw, 60px); line-height: 1; letter-spacing: 0.02em; }
+@media (prefers-reduced-motion: no-preference) {
+  @media (min-width: 861px) { .ps-card { --rx: 5deg; --ry: -10deg; } }   /* 平时就侧着一点，像放在桌上的一张卡 */
+  .ps-card:not(.is-held)::after { animation: ps-sweep 7s cubic-bezier(0.4, 0, 0.2, 1) 1.2s infinite; }
+}
+@keyframes ps-sweep { 0%, 62% { background-position: 0 0, 120% 0; } 100% { background-position: 0 0, -40% 0; } }
+
+.ps-buy h1 { margin: 0; font-family: "Chein Display", "Didot", "Bodoni 72", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-weight: 600; font-size: clamp(30px, 4vw, 56px); line-height: 1.1; letter-spacing: 0.02em; color: #f2efe8; }
+.ps-price { margin: 18px 0 0; font-size: clamp(44px, 5vw, 68px); line-height: 1; font-weight: 500; color: #f2efe8; font-variant-numeric: tabular-nums; }
+.ps-list { margin: 26px 0 0; padding: 0; list-style: none; }
+.ps-list li { padding: 12px 0; border-top: 1px solid rgba(242, 239, 232, 0.1); font-size: 16px; line-height: 1.5; color: rgba(242, 239, 232, 0.88); }
+.ps-list li:last-child { border-bottom: 1px solid rgba(242, 239, 232, 0.1); }
+.ps-buy .cy-btn { margin-top: 26px; min-height: 52px; font-size: 15px; white-space: normal; text-align: center; }
+.ps-single { margin: 18px 0 0; font-size: 14px; color: rgba(242, 239, 232, 0.6); }
+.ps-single b { font-weight: 500; color: #f2efe8; margin: 0 14px 0 6px; font-variant-numeric: tabular-nums; }
+.ps-single a { color: #f2efe8; text-decoration: none; border-bottom: 1px solid rgba(242, 239, 232, 0.35); padding-bottom: 2px; transition: border-color 0.2s; }
+.ps-single a:hover { border-bottom-color: #ffc857; }
+
+.ps-reel { display: flex; gap: clamp(10px, 1.2vw, 16px); margin: clamp(56px, 9vh, 104px) calc(clamp(16px, 5vw, 72px) * -1) 0; padding: 0 clamp(16px, 5vw, 72px) 14px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: clamp(16px, 5vw, 72px); scrollbar-width: none; }
+.ps-reel::-webkit-scrollbar { display: none; }
+.ps-reel a { flex: 0 0 clamp(120px, 12vw, 156px); min-width: 0; scroll-snap-align: start; color: inherit; text-decoration: none; }
+.ps-reel figure { margin: 0; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 8px; background: #101214; }
+.ps-reel img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.6s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+.ps-reel img.is-loaded { opacity: 1; }
+.ps-reel a:hover img { transform: scale(1.06); }
+.ps-reel span { display: block; margin-top: 9px; font-size: 13px; line-height: 1.4; color: rgba(242, 239, 232, 0.72); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ps-reel a:focus-visible { outline: 2px solid #ffc857; outline-offset: 4px; border-radius: 8px; }
+
+.ps-sec { margin-top: clamp(56px, 9vh, 104px); }
+.ps-sec h2 { margin: 0 0 16px; font-family: "Chein Display", "Didot", "Bodoni 72", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-weight: 600; font-size: clamp(22px, 2.2vw, 30px); letter-spacing: 0.02em; color: #f2efe8; }
+.ps-sec .cy-table { table-layout: fixed; }
+.ps-sec .cy-table th { font-family: inherit; font-size: 13px; }
+.ps-sec .cy-table th:first-child, .ps-sec .cy-table td:first-child { width: 26%; color: rgba(242, 239, 232, 0.6); }
+.ps-sec .cy-table td { color: rgba(242, 239, 232, 0.9); line-height: 1.6; vertical-align: top; }
+.ps-notes p { margin: 0 0 8px; max-width: 46em; font-size: 14px; line-height: 1.8; color: rgba(242, 239, 232, 0.6); }
+@media (max-width: 860px) {
+  body[data-theme="pass"] .cy-main { padding: 76px 16px 72px; }
+  .ps-reel { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; scroll-padding-left: 16px; }
+  .ps-hero { grid-template-columns: 1fr; gap: 30px; }
+  .ps-list li { font-size: 15px; padding: 11px 0; }
+  .ps-buy .cy-btn { margin-top: 22px; }
+  .ps-sec .cy-table { font-size: 13px; }
+  .ps-sec .cy-table th, .ps-sec .cy-table td { padding: 11px 8px 11px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sh-card, .sh-card figure, .sh-card img, .sh-chips, .ps-card, .ps-card__wall img, .ps-reel img { transition: none !important; }
+  .sh-card { opacity: 1; transform: none; }
+  .sh-card img { filter: none; transform: none !important; }
+  .sh-card figure { transform: none !important; }
+  .sh-card figure::before { animation: none; }
+  .ps-card { transform: none !important; }
+}

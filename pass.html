@@ -16,101 +16,123 @@
 <body class="cy-portal" data-theme="pass">
   <div class="cy-cosmos"></div>
   <main class="cy-main">
-    <h1 class="cy-h1">城瘾 30 天城市探索通行证</h1>
-    <p class="cy-lead">明码标价的平台信息与玩法通行服务。一次性直购 30 天有效，绝不默认勾选或自动续费。</p>
-
-    <div class="cy-grid cy-grid--2" style="margin-bottom:28px;align-items:stretch;">
-      <section class="cy-card cy-hud-frame" style="border-color:rgba(255,255,255,.45);display:flex;flex-direction:column;gap:20px;">
-        <!-- 3D 全息倾斜通行证黑卡 -->
-        <div class="cy-holo-stage">
-          <div class="cy-holo-card" id="holoPassCard">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span style="font-family:var(--cy-mono);font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.6);">CHEIN REALITY OS · ACCESS PASS</span>
-              <span style="display:inline-flex;align-items:center;gap:6px;font-family:var(--cy-mono);font-size:11px;color:#fff;"><i class="cy-pulse-dot"></i> 30 DAYS</span>
-            </div>
-            <div>
-              <div style="font-family:'Bebas Neue',var(--cy-sans);font-size:48px;line-height:1;letter-spacing:.06em;color:#fff;">¥39 <span style="font-size:14px;font-family:var(--cy-mono);color:rgba(255,255,255,.5);">/ 30 天直购 · 不自动续费</span></div>
-              <div style="margin-top:8px;font-size:12px;font-family:var(--cy-mono);color:rgba(255,255,255,.45);letter-spacing:.08em;">NO. 2026-CITY-0039 · ALL PLATFORM NODES UNLOCKED</div>
-            </div>
-          </div>
+    <section class="ps-hero">
+      <div class="ps-stage">
+        <div class="ps-card" id="passCard" aria-hidden="true">
+          <div class="ps-card__wall" id="passWall"></div>
+          <img class="ps-card__logo" src="/assets/logo-header.png" alt="" width="96" height="85" />
+          <p class="ps-card__name" data-en="30 days">30 天</p>
         </div>
+      </div>
 
-        <p class="cy-muted" style="margin:0;">玩 2 个主题单买 ¥59.8，开通 30 天通行证仅 ¥39，立省 ¥20.8。一次性直购，到期自动失效，无任何隐形扣费。</p>
-        <ul style="margin:0;padding-left:18px;color:var(--cy-fg);font-size:14px;line-height:2;">
-          <li>30 天内畅玩平台自营城市探索主题与剧情包</li>
-          <li>解锁全部在线路线线索、GPS 节点打卡与数字图鉴</li>
-          <li>支持单人自玩或发起好友小队协作</li>
-          <li><strong>不自动续费</strong>：开通起 30 个自然日内有效</li>
+      <div class="ps-buy">
+        <h1>30 天通行证</h1>
+        <p class="ps-price">¥39</p>
+        <ul class="ps-list">
+          <li data-en="Every Chein-run theme, for 30 days">30 天内，平台自营主题都能玩</li>
+          <li data-en="Play alone, or as a team of up to four">一个人玩，或最多四人组队</li>
+          <li data-en="No auto-renewal. It simply expires">不自动续费，到期自动失效</li>
+          <li data-en="Full refund while unused">未使用可全额退款</li>
         </ul>
-        <a class="cy-btn cy-btn--primary cy-btn--block" style="margin-top:auto;" href="/checkout.html?pass=1">立即开通 30 天通行证 ¥39</a>
-      </section>
-
-      <section class="cy-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <span class="cy-badge">单次体验 · 自玩票</span>
-          <span class="cy-muted">按主题购买</span>
-        </div>
-        <div class="cy-price" style="font-size:36px;margin-bottom:10px;color:var(--cy-violet);">¥29.9 <small>/ 单主题</small></div>
-        <p class="cy-muted" style="margin:0 0 18px;">适合单次体验特定城市或特定 IP 路线，按单个主题明码标价购买。</p>
-        <ul style="margin:0 0 22px;padding-left:18px;color:var(--cy-fg);font-size:14px;line-height:2;">
-          <li>解锁所选单个主题全部章节与路线任务</li>
-          <li>支持线下实景打卡与商家联动节点体验</li>
-          <li>自由探索票在主题有效期内未使用可申请全额退</li>
-          <li>俱乐部领队场次按场次时间单独结算</li>
-        </ul>
-        <a class="cy-btn cy-btn--ghost cy-btn--block" href="/topics.html">去挑选单次主题 →</a>
-      </section>
-    </div>
-
-    <section class="cy-card" style="margin-bottom:28px;">
-      <h2 style="margin:0 0 14px;font-size:20px;color:#fff;">权益对照表</h2>
-      <div style="overflow-x:auto;">
-        <table class="cy-table">
-          <thead>
-            <tr>
-              <th>服务项目</th>
-              <th>30 天通行证（¥39）</th>
-              <th>单主题自玩票（¥29.9 起）</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>平台自营主题库访问</td><td>30 天内不限次畅玩</td><td>仅限所购单个主题</td></tr>
-            <tr><td>线上线索与实时位置打卡</td><td>全部包含</td><td>仅限所购主题</td></tr>
-            <tr><td>自动续费声明</td><td><strong>无自动续费（一次性直购）</strong></td><td>一次性购买</td></tr>
-            <tr><td>有效期说明</td><td>开通之日起 30 个自然日</td><td>以主题详情页标注为准</td></tr>
-            <tr><td>退款规则</td><td colspan="2">未核销前按《帮助中心》退款规则全额退；已核销/已开玩不支持退款</td></tr>
-          </tbody>
-        </table>
+        <a class="cy-btn cy-btn--primary cy-btn--block" href="/checkout.html?pass=1">立即开通 30 天通行证 ¥39</a>
+        <p class="ps-single"><span data-en="Single theme">单个主题</span><b>¥29.9</b><a href="/topics.html">去挑一个主题 →</a></p>
       </div>
     </section>
 
-    <section class="cy-card">
-      <h2 style="margin:0 0 12px;font-size:18px;color:#fff;">购买与退款口径声明</h2>
-      <p class="cy-muted" style="margin:0 0 8px;">1. 本通行证由上海城瘾科技有限公司提供，支付前可清晰核对价格、有效期及服务范围。</p>
-      <p class="cy-muted" style="margin:0 0 8px;">2. 退款遵循平台统一规则：未核销、未使用的订单支持在线申请全额退款；已核销或错过约定集合/有效时间不支持退款。详见 <a class="cy-link" href="/help.html#refund">《帮助中心 · 退款规则》</a>。</p>
-      <p class="cy-muted" style="margin:0;">3. 如遇支付或权益异常，请通过 <a class="cy-link" href="/support.html">客服与投诉入口</a> 提交工单。</p>
+    <!-- 这张通行证能打开的主题：封面和名字读自现有数据，点开就是那条路线 -->
+    <nav class="ps-reel" id="passReel" aria-label="通行证包含的主题"></nav>
+
+    <section class="ps-sec">
+      <h2>权益对照表</h2>
+      <table class="cy-table">
+        <thead>
+          <tr>
+            <th>服务项目</th>
+            <th>30 天通行证（¥39）</th>
+            <th>单主题自玩票（¥29.9 起）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>平台自营主题库访问</td><td>30 天内不限次畅玩</td><td>仅限所购单个主题</td></tr>
+          <tr><td>线上线索与实时位置打卡</td><td>全部包含</td><td>仅限所购主题</td></tr>
+          <tr><td>自动续费声明</td><td><strong>无自动续费（一次性直购）</strong></td><td>一次性购买</td></tr>
+          <tr><td>有效期说明</td><td>开通之日起 30 个自然日</td><td>以主题详情页标注为准</td></tr>
+          <tr><td>退款规则</td><td colspan="2">未核销前按《帮助中心》退款规则全额退；已核销/已开玩不支持退款</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="ps-sec ps-notes">
+      <h2>购买与退款口径声明</h2>
+      <p>1. 本通行证由上海城瘾科技有限公司提供，支付前可清晰核对价格、有效期及服务范围。</p>
+      <p>2. 退款遵循平台统一规则：未核销、未使用的订单支持在线申请全额退款；已核销或错过约定集合/有效时间不支持退款。详见 <a class="cy-link" href="/help.html#refund">《帮助中心 · 退款规则》</a>。</p>
+      <p>3. 如遇支付或权益异常，请通过 <a class="cy-link" href="/support.html">客服与投诉入口</a> 提交工单。</p>
+      <p><span>4. </span><span>俱乐部领队场次按场次时间单独结算</span></p>
     </section>
   </main>
 
   <script src="/site-shell.js" defer></script>
-  <script>
-    (function () {
-      var card = document.getElementById('holoPassCard');
-      if (!card || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      card.addEventListener('pointermove', function (e) {
-        var r = card.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width;
-        var py = (e.clientY - r.top) / r.height;
-        var rx = (0.5 - py) * 14;
-        var ry = (px - 0.5) * 14;
-        card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
-        card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
-        card.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
-      });
-      card.addEventListener('pointerleave', function () {
-        card.style.transform = 'rotateX(0deg) rotateY(0deg)';
-      });
-    })();
+  <script type="module">
+    import LIVE from './src/web/live-games.json';   // 主题的名字和封面（和主题列表是同一份）
+
+    let EN = false;
+    try { EN = localStorage.getItem('chein_lang') === 'en'; } catch (e) {}
+    const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (EN) document.querySelectorAll('[data-en]').forEach((el) => { el.textContent = el.dataset.en; });
+
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const topics = (LIVE.topics || []).filter((t) => t.imgUrl);
+    const shown = (img) => img.classList.add('is-loaded');
+    const watch = (root) => root.querySelectorAll('img').forEach((img) => {
+      if (img.complete && img.naturalWidth) shown(img); else img.addEventListener('load', () => shown(img), { once: true });
+    });
+
+    // 卡面：前七个主题的封面，竖着切成七条
+    const wall = document.getElementById('passWall');
+    wall.innerHTML = topics.slice(0, 7).map((t, i) => `<img src="${esc(t.imgUrl)}" alt="" decoding="async" style="--d:${(i * 0.07).toFixed(2)}s" />`).join('');
+    watch(wall);
+
+    // 卡片下面：全部主题排成一条，可以横着滑
+    const reel = document.getElementById('passReel');
+    reel.innerHTML = topics.map((t) => `
+      <a href="/topic.html?id=${encodeURIComponent(t.id)}" data-id="${esc(t.id)}" data-noi18n>
+        <figure><img src="${esc(t.imgUrl)}" alt="" loading="lazy" decoding="async" /></figure>
+        <span>${esc(t.title)}</span>
+      </a>`).join('');
+    watch(reel);
+    if (EN) {
+      import('./src/topicmap/routes.json').then((m) => {
+        const routes = m.default || m;
+        reel.querySelectorAll('a').forEach((a) => { const r = routes[a.dataset.id]; if (r && r.titleEn) a.querySelector('span').textContent = r.titleEn; });
+      }).catch(() => {});
+    }
+
+    // 卡片：跟着鼠标或手指侧过去，高光跟着走；松开回正
+    const card = document.getElementById('passCard');
+    if (!REDUCED) {
+      const MAX = 11;
+      const tilt = (e) => {
+        const b = card.getBoundingClientRect();
+        const x = Math.min(1, Math.max(0, (e.clientX - b.left) / b.width));
+        const y = Math.min(1, Math.max(0, (e.clientY - b.top) / b.height));
+        card.classList.add('is-held');
+        card.style.setProperty('--ry', `${((x - 0.5) * 2 * MAX).toFixed(2)}deg`);
+        card.style.setProperty('--rx', `${((0.5 - y) * 2 * MAX * 0.7).toFixed(2)}deg`);
+        card.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+        card.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+        card.style.setProperty('--sx', `${(120 - x * 160).toFixed(1)}%`);
+        card.style.setProperty('--sheen', '1');
+      };
+      const rest = () => {
+        card.classList.remove('is-held');
+        ['--rx', '--ry', '--mx', '--my', '--sx', '--sheen'].forEach((k) => card.style.removeProperty(k));
+      };
+      card.addEventListener('pointermove', tilt);
+      card.addEventListener('pointerdown', tilt);
+      card.addEventListener('pointerleave', rest);
+      card.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') rest(); });
+      card.addEventListener('pointercancel', rest);
+    }
   </script>
 </body>
 </html>
