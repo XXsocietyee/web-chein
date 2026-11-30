@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href="https://chein.ink/capabilities.html" />
+  <title>产品能力 · 城瘾</title>
+  <meta name="description" content="了解城瘾小程序当前产品范围：城市探索、地点打卡、俱乐部、商家合作、社区内容与成长记录。" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0b0b0f" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="城瘾" />
+  <meta property="og:title" content="产品能力 · 城瘾" />
+  <meta property="og:description" content="了解城瘾小程序当前产品范围：城市探索、地点打卡、俱乐部、商家合作、社区内容与成长记录。" />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <style>
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body {
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      font-size: 16px; line-height: 24px;
+      background: #000; color: #fff;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ===== Utility ===== */
+    .font-mono { font-family: 'DM Mono', monospace; }
+    .font-sans  { font-family: 'DM Sans', system-ui, sans-serif; }
+    .uppercase { text-transform: uppercase; }
+    .text-12 { font-size: 12px; }
+    .text-26 { font-size: 26px; }
+    .text-32 { font-size: 32px; }
+    .text-48 { font-size: 48px; }
+    .leading-none { line-height: 1; }
+    .tracking-wide { letter-spacing: 0.05em; }
+    .tracking-widest { letter-spacing: 0.1em; }
+
+    /* ===== Layout ===== */
+    .page-wrap { min-height: 100vh; }
+
+    /* ── Grid system ── */
+    .grid { display: grid; }
+    .grid-cols-6  { grid-template-columns: repeat(6, 1fr); }
+    .grid-cols-12 { grid-template-columns: repeat(12, 1fr); }
+    .grid-cols-8  { grid-template-columns: repeat(8, 1fr); }
+    .gap-x-12 { column-gap: 12px; }
+    .gap-x-24 { column-gap: 24px; }
+    .gap-y-16 { row-gap: 16px; }
+    .gap-y-60 { row-gap: 60px; }
+
+    .col-span-6  { grid-column: span 6; }
+    .col-span-4  { grid-column: span 4; }
+    .col-span-8  { grid-column: span 8; }
+    .col-span-3  { grid-column: span 3; }
+
+    .px-container { padding-left: 24px; padding-right: 24px; }
+    @media (min-width: 768px) {
+      .md\\:grid-cols-12 { grid-template-columns: repeat(12, 1fr); }
+      .md\\:grid-cols-8  { grid-template-columns: repeat(8, 1fr); }
+      .md\\:col-span-4   { grid-column: span 4; }
+      .md\\:col-span-8   { grid-column: span 8; }
+      .md\\:col-span-3   { grid-column: span 3; }
+      .md\\:col-span-9   { grid-column: span 9; }
+      .md\\:gap-x-12     { column-gap: 12px; }
+      .md\\:gap-x-48     { column-gap: 48px; }
+      .md\\:gap-y-60     { row-gap: 60px; }
+      .md\\:px-33        { padding-left: 33.6px; padding-right: 33.6px; }
+    }
+    @media (min-width: 1024px) {
+      .lg\\:col-span-3   { grid-column: span 3; }
+      .lg\\:col-span-9   { grid-column: span 9; }
+    }
+
+    /* ===== Header ===== */
+    .Header {
+      position: fixed; left: 0; top: 0; z-index: 99;
+      display: flex; width: 100%; height: 100px;
+      align-items: center; justify-content: center;
+      padding: 0 24px;
+      background: transparent;
+    }
+    .Header-inner {
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; position: relative;
+    }
+    .Header-logo {
+      position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+    }
+    .Header-logo svg { display: block; fill: #fff; }
+    .Header-nav {
+      display: flex; align-items: center; justify-content: center;
+      gap: 48px;
+    }
+    .Header-nav button, .Header-nav a {
+      background: none; border: none; color: #fff; cursor: pointer;
+      text-decoration: none;
+      opacity: 0.6; transition: opacity 0.3s;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-size: 16px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.02em;
+    }
+    .Header-nav button:hover,
+    .Header-nav button:focus { opacity: 1; }
+
+    /* ===== Main ===== */
+    .main-content {
+      position: relative; padding-top: 140px;
+      background: #000;
+    }
+
+    /* ── Hero ── */
+    .hero-section {
+      padding: 40px 24px 20px;
+    }
+    @media (min-width: 768px) {
+      .hero-section { padding: 40px 33.6px 20px; }
+    }
+    .hero-title {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-size: 56px; font-weight: 700;
+      line-height: 1.4; letter-spacing: 0.02em;
+      color: #fff;
+    }
+    .hero-sub {
+      font-family: 'DM Mono', monospace;
+      font-size: 14px; letter-spacing: 0.05em;
+      color: rgba(255,255,255,0.6);
+      margin-top: 16px; line-height: 1.5;
+    }
+
+    /* ── Layout row: sidebar + grid ── */
+    .layout-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px 12px;
+      padding: 0 24px 80px;
+    }
+    @media (min-width: 768px) {
+      .layout-row {
+        grid-template-columns: repeat(12, 1fr);
+        gap: 48px;
+        padding: 0 33.6px 80px;
+      }
+    }
+
+    /* ===== Sidebar ===== */
+    .Sidebar { width: 100%; max-width: 233px; }
+    @media (min-width: 768px) {
+      .Sidebar {
+        grid-column: span 4; max-width: 233px;
+        padding: 0; position: static;
+      }
+    }
+    @media (min-width: 1024px) {
+      .Sidebar { grid-column: span 3; }
+    }
+
+    /* Search */
+    .SearchBox {
+      position: relative; margin-bottom: 32px;
+    }
+    .SearchBox input {
+      appearance: none;
+      width: 100%; height: 46px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 8px;
+      padding: 10px 36px 10px 12px;
+      color: #fff;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .SearchBox input::placeholder { color: rgba(255,255,255,0.3); }
+    .SearchBox input:focus { border-color: rgba(255,255,255,0.5); }
+    .SearchBox svg {
+      position: absolute; right: 12px; top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    /* Filter list */
+    .FilterList { margin-bottom: 32px; }
+    .FilterItem {
+      display: flex; align-items: center; gap: 8px;
+      cursor: pointer;
+      padding: 4px 0;
+      transition: opacity 0.3s;
+      user-select: none;
+    }
+    .FilterItem:not(.active) { opacity: 0.52; }
+    .FilterItem:hover { opacity: 1; }
+    .FilterItem.active { opacity: 1; }
+
+    .FilterItem input[type="checkbox"] { display: none; }
+
+    .FilterItem-name {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 16px; line-height: 1.4;
+      letter-spacing: 0.02em;
+      color: #fff;
+    }
+    .FilterItem-count {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px; font-weight: 400;
+      letter-spacing: 0.05em;
+      color: #fff;
+      padding-top: 4px;
+      line-height: 1.4;
+    }
+
+    /* Sort */
+    .SortSection { margin-top: 16px; }
+    .SortLabel {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px; font-weight: 400;
+      text-transform: uppercase; letter-spacing: 0.24px;
+      color: #fff; margin-bottom: 8px;
+    }
+    .SortSelect {
+      position: relative;
+    }
+    .SortSelect select {
+      height: 40px; border-radius: 2px;
+      cursor: pointer; color: #fff;
+      width: 100%;
+      background: transparent;
+      border: 0; padding: 0;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 32px; line-height: 0.785;
+      text-transform: uppercase;
+      appearance: none;
+      -webkit-appearance: none;
+      position: relative; z-index: 2;
+      opacity: 0;
+    }
+    .SortSelect-display {
+      pointer-events: none;
+      position: absolute; left: 0; top: 50%;
+      transform: translateY(-50%);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 32px; line-height: 0.785;
+      text-transform: uppercase;
+      color: #fff;
+      opacity: 0.45;
+      z-index: 1;
+      white-space: nowrap;
+    }
+    .SortSelect select:hover + .SortSelect-display,
+    .SortSelect select:focus + .SortSelect-display { opacity: 1; }
+    .SortSelect select option {
+      color: #000; background: #fff;
+      font-size: 12px; font-family: 'DM Mono', monospace;
+    }
+
+    /* ===== App Grid ===== */
+    .AppGrid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px 12px;
+    }
+    @media (min-width: 768px) {
+      .AppGrid {
+        grid-column: span 8;
+        grid-template-columns: repeat(8, 1fr);
+        gap: 60px 24px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .AppGrid { grid-column: span 9; }
+    }
+
+    /* ===== Card ===== */
+    .AppCard {
+      display: flex; flex-direction: column;
+      gap: 8px; position: relative;
+    }
+    @media (min-width: 768px) {
+      .AppCard { gap: 24px; }
+    }
+    @media (min-width: 768px) {
+      .AppGrid {
+        grid-template-columns: repeat(8, 1fr);
+        gap: 60px 24px;
+      }
+      .AppCard-wrapper { grid-column: span 4; }
+    }
+    @media (min-width: 1024px) {
+      .AppGrid { grid-template-columns: repeat(9, 1fr); }
+      .AppCard-wrapper { grid-column: span 3; }
+    }
+
+    .AppCard-preview {
+      position: relative;
+      border-radius: 8px; overflow: hidden;
+      aspect-ratio: 608 / 336;
+      background: rgba(255,255,255,0.05);
+    }
+    .AppCard-preview img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .AppCard:hover .AppCard-preview img {
+      transform: scale(1.05);
+    }
+
+    /* Category pill */
+    .AppCard-category {
+      position: absolute; top: 12px; left: 12px; z-index: 10;
+    }
+    .AppCard-pill {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px; font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1.2px; line-height: 14px;
+      color: #fff;
+      background: rgba(255,255,255,0.3);
+      border-radius: 8px;
+      padding: 5px 8px;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Card frame glow (SVG gradient border) */
+    .AppCard-frame {
+      position: absolute; top: -16px; left: -16px;
+      pointer-events: none;
+      width: calc(100% + 32px); height: calc(100% + 32px);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .AppCard-frame svg {
+      width: 100%; height: 100%;
+      display: block;
+    }
+    .AppCard:hover .AppCard-frame { opacity: 1; }
+
+    /* Card content */
+    .AppCard-content {
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+    }
+    .AppCard-content-inner {
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .AppCard-name {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 24px; line-height: 1.3;
+      letter-spacing: 0.02em;
+      color: #fff;
+    }
+    @media (min-width: 768px) {
+      .AppCard-name { font-size: 28px; line-height: 1.35; }
+    }
+    .AppCard-desc {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px; line-height: 1.4;
+      letter-spacing: 0.02em;
+      color: rgba(255,255,255,0.75);
+    }
+
+    /* ===== Footer ===== */
+    .Footer {
+      position: relative; color: #fff;
+      padding: 80px 0 0;
+    }
+    .Footer-bg {
+      position: absolute; inset: 0; z-index: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .Footer-inner {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; gap: 24px;
+      padding: 48px 24px 32px;
+    }
+    @media (min-width: 768px) {
+      .Footer-inner {
+        flex-direction: row; gap: 24px;
+        padding: 80px 32px 18px;
+        justify-content: flex-end;
+      }
+    }
+
+    .Footer-col {
+      min-width: 0;
+    }
+    @media (min-width: 768px) {
+      .Footer-col { width: calc(100% / 6 * 2); }
+    }
+    .Footer-col h4 {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-size: 26px; font-weight: 400;
+      text-transform: uppercase; line-height: 1;
+      color: #fff; margin-bottom: 22px;
+    }
+    .Footer-col ul { display: flex; flex-direction: column; gap: 8px; }
+    @media (min-width: 768px) {
+      .Footer-col ul { gap: 16px; }
+    }
+    .Footer-col a {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px; line-height: 14px;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      color: #fff; display: inline-block;
+      transition: opacity 0.2s;
+    }
+    .Footer-col a:hover { opacity: 0.7; }
+
+    .Footer-bottom {
+      position: relative; z-index: 1;
+      padding: 32px 24px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .Footer-bottom-inner {
+      display: flex; flex-direction: column; gap: 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px; color: rgba(255,255,255,0.5);
+    }
+    .Footer-bottom-inner a { color: rgba(255,255,255,0.5); }
+    .Footer-bottom-inner a:hover { color: #fff; }
+    @media (min-width: 768px) {
+      .Footer-bottom-inner { flex-direction: row; gap: 24px; }
+    }
+
+    /* ===== Animations ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .anim-fade-up {
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards;
+    }
+    .anim-delay-1 { animation-delay: 0.1s; }
+    .anim-delay-2 { animation-delay: 0.2s; }
+    .anim-delay-3 { animation-delay: 0.3s; }
+    .anim-delay-4 { animation-delay: 0.4s; }
+    .anim-delay-5 { animation-delay: 0.5s; }
+    .anim-delay-6 { animation-delay: 0.6s; }
+
+    /* Card stagger on scroll */
+    .AppCard {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .AppCard.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+  <link rel="stylesheet" href="/site-shell.css" />
+  <meta property="og:url" content="https://chein.ink/capabilities.html" />
+</head>
+<body>
+  <h1 class="cy-sr-only">城瘾产品能力与城市探索生态</h1>
+
+<div class="page-wrap">
+
+  <!-- (重复的静态 Header 已移除,统一用下方 #mainHeader) -->
+
+  <style>
+  /* ===== Header ===== */
+  .Header {
+    position: fixed; left: 0; top: 0; z-index: 99;
+    display: flex; width: 100%; height: 96px;
+    align-items: center; justify-content: center;
+    padding: 0 24px;
+    background: transparent;
+    transition: transform 0.3s ease-in-out;
+  }
+  @media (min-width: 768px) {
+    .Header { height: 100px; }
+  }
+  .Header::before {
+    content: "";
+    pointer-events: none;
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    background-color: #000;
+    transition: transform 0.3s ease-in-out;
+    transform: translateY(-100%);
+  }
+  .Header.scrolled::before {
+    transform: translateY(0);
+  }
+  .Header.hidden-header {
+    transform: translateY(-100%);
+  }
+  .Header.hidden-header::before {
+    transform: translateY(0);
+  }
+  .Header.show-header {
+    transform: translateY(0);
+  }
+
+  .Header-bg-gradient {
+    pointer-events: none;
+    position: absolute; left: 0; right: 0; top: 0;
+    height: 11.25rem;
+    background: linear-gradient(to bottom, #000, transparent);
+    transition: opacity 0.3s ease-in-out;
+    opacity: 1;
+  }
+  .Header.hidden-header .Header-bg-gradient,
+  .Header.scrolled .Header-bg-gradient {
+    opacity: 0;
+  }
+
+  .Header-inner {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; position: relative; max-width: 1440px;
+  }
+  .Header-logo {
+    position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  }
+  .Header-logo svg { display: block; }
+  .Header-nav {
+    display: flex; align-items: center; justify-content: center;
+    gap: 48px;
+  }
+  .Header-nav button, .Header-nav a {
+    background: none; border: none; color: #fff; cursor: pointer;
+    text-decoration: none;
+    opacity: 0.6; transition: opacity 0.3s;
+    font-family: 'Bebas Neue', 'Oswald', sans-serif;
+    font-size: 26px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.02em;
+    line-height: 0.785;
+  }
+  .Header-nav button:hover,
+  .Header-nav button.active { opacity: 1; }
+
+  /* Hamburger */
+  .hamburger-btn {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    left: 0; z-index: 20;
+    padding: 6px; transition: all 0.3s;
+    background: none; border: none; color: #fff;
+  }
+  .hamburger-btn:hover { background: #fff; color: #000; }
+  @media (min-width: 768px) { .hamburger-btn { display: none; } }
+
+  .mobile-hidden {
+    display: none;
+  }
+  @media (min-width: 768px) {
+    .mobile-hidden { display: block; }
+    .mobile-logo { display: none !important; }
+  }
+</style>
+
+<script>
+(function() {
+  const header = document.getElementById('mainHeader');
+  if (!header) return;
+
+  let lastScrollY = 0;
+  let ticking = false;
+
+  window.addEventListener('scroll', function() {
+    if (!ticking) {
+      window.requestAnimationFrame(function() {
+        const currentScrollY = window.scrollY;
+
+        if (currentScrollY > 100) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+
+        if (currentScrollY > lastScrollY && currentScrollY > 200) {
+          header.classList.add('hidden-header');
+          header.classList.remove('show-header');
+        } else if (currentScrollY < lastScrollY && currentScrollY > 200) {
+          header.classList.remove('hidden-header');
+          header.classList.add('show-header');
+        } else if (currentScrollY <= 200) {
+          header.classList.remove('hidden-header');
+          header.classList.remove('show-header');
+        }
+
+        lastScrollY = currentScrollY;
+        ticking = false;
+      });
+      ticking = true;
+    }
+  });
+
+  // Nav button click handlers
+  const navButtons = document.querySelectorAll('.Header-nav button');
+  navButtons.forEach(btn => {
+    btn.addEventListener('click', function() {
+      const nav = this.dataset.nav;
+      navButtons.forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+
+      // Navigate based on button
+      switch(nav) {
+        case 'explore':
+          window.location.href = '/index.html';
+          break;
+        case 'build':
+          window.location.href = '/capabilities.html';
+          break;
+        case 'learn':
+        case 'bridge':
+          // Placeholder for future pages
+          console.log('Navigate to:', nav);
+          break;
+      }
+    });
+  });
+})();
+</script>
+
+  <!-- ===== Main Content ===== -->
+  <main class="main-content">
+
+    <!-- Hero removed - cleaner layout -->
+
+    <!-- Layout Row -->
+    <div class="layout-row">
+
+      <!-- Sidebar -->
+      <aside class="Sidebar anim-fade-up anim-delay-1">
+        <!-- Search -->
+        <div class="SearchBox">
+          <input type="search" placeholder="搜索产品能力" aria-label="按名称筛选产品能力" />
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <g clip-path="url(#search-clip)">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M7.9304 9.00619C7.10698 9.59976 6.09456 9.9497 5 9.9497C2.23858 9.9497 0 7.72239 0 4.97485C0 2.22732 2.23858 0 5 0C7.76142 0 10 2.22732 10 4.97485C10 6.09489 9.62799 7.12848 9.00021 7.95997L12 10.9447L10.9393 12L7.9304 9.00619ZM8.5 4.97485C8.5 6.89813 6.933 8.45725 5 8.45725C3.067 8.45725 1.5 6.89813 1.5 4.97485C1.5 3.05158 3.067 1.49246 5 1.49246C6.933 1.49246 8.5 3.05158 8.5 4.97485Z" fill="white"/>
+            </g>
+            <defs><clipPath id="search-clip"><rect width="12" height="12" fill="white"/></clipPath></defs>
+          </svg>
+        </div>
+
+        <!-- Filters -->
+        <div class="FilterList" id="filterList"></div>
+
+        <!-- Sort -->
+        <div class="SortSection">
+          <p class="SortLabel">排序:</p>
+          <div class="SortSelect">
+            <select id="sortSelect">
+              <option value="alpha-asc">名称升序</option>
+              <option value="alpha-desc">名称降序</option>
+            </select>
+            <span class="SortSelect-display" id="sortDisplay">名称升序</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- App Grid -->
+      <div class="AppGrid" id="appGrid"></div>
+
+    </div>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  </div>
+
+<script>
+// ─── App Data ────────────────────────────────────────────────
+const APPS = [
+  { title: "城市主题探索", category: "探索", desc: "围绕真实地点组织主题、章节与任务", img: "/assets/case-detective/shanghai-native-quarter.jpg" },
+  { title: "实时漫游", category: "探索", desc: "查看附近地点、路线进度和当前任务", img: "/assets/case-citywalk/nanjing-road-pedestrians.jpg" },
+  { title: "地点打卡", category: "探索", desc: "到达地点后完成打卡与内容解锁", img: "/assets/chengyin-illustrations/route-core.svg" },
+  { title: "彩蛋与线索", category: "探索", desc: "在路线中发现隐藏内容并获得提示", img: "/assets/case-detective/detective-diary-page.jpg" },
+  { title: "俱乐部", category: "组织", desc: "加入或创建俱乐部并组织主题活动", link: "build.html#club", img: "/assets/case-citywalk/shanghai-crosswalk-people.jpg" },
+  { title: "组队协作", category: "组织", desc: "邀请伙伴共同参与城市探索", link: "build.html#club", img: "/assets/case-citywalk/nanjing-pedestrian-evening.jpg" },
+  { title: "商家合作", category: "组织", desc: "让真实商家成为城市主题中的合作节点", link: "build.html#merchant", img: "/assets/case-citywalk/nanjing-side-street.jpg" },
+  { title: "社区内容", category: "内容", desc: "围绕城市、主题与活动发现和发布内容", img: "/assets/chengyin-illustrations/ip-club-world.svg" },
+  { title: "AI 辅助", category: "内容", desc: "部分创作或漫游功能提供辅助，实际以页面开放为准", img: "/assets/chengyin-illustrations/ai-core.svg" },
+  { title: "成长等级", category: "成长", desc: "持续记录参与和成长进度", img: "/assets/chengyin-illustrations/b12.webp" },
+  { title: "徽章", category: "成长", desc: "完成探索后获得对应的成就记录", img: "/assets/chengyin-illustrations/b11.webp" },
+  { title: "优惠与奖励", category: "成长", desc: "查看并使用活动或商家提供的权益", link: "build.html#merchant", img: "/assets/chengyin-illustrations/b07.webp" },
+  { title: "d20 判定", category: "网页试玩", desc: "体验城市剧情中的掷骰判定", link: "d20.html", img: "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='608'%20height='336'%3E%3Crect%20width='608'%20height='336'%20fill='%23120608'/%3E%3Cpolygon%20points='304%2C84%20402%2C152%20366%2C246%20242%2C246%20206%2C152'%20fill='none'%20stroke='%23ff2233'%20stroke-width='6'/%3E%3Ctext%20x='304'%20y='292'%20font-family='Arial'%20font-size='58'%20font-weight='bold'%20fill='%23ff2233'%20text-anchor='middle'%3Ed20%3C/text%3E%3C/svg%3E" }
+];
+
+// ─── Category counts ───
+const CATEGORIES = [
+  { name: "全部", key: null },
+  { name: "探索", key: "探索" },
+  { name: "组织", key: "组织" },
+  { name: "内容", key: "内容" },
+  { name: "成长", key: "成长" },
+  { name: "网页试玩", key: "网页试玩" }
+];
+
+function countCategory(key) {
+  if (!key) return APPS.length;
+  return APPS.filter(a => a.category.includes(key)).length;
+}
+
+// ─── Render filters ───
+function renderFilters() {
+  const el = document.getElementById('filterList');
+  el.innerHTML = CATEGORIES.map((cat, i) => {
+    const count = countCategory(cat.key);
+    const active = i === 0 ? 'active' : '';
+    return `
+      <label class="FilterItem ${active}" data-filter="${cat.key || 'all'}">
+        <input type="checkbox" ${i === 0 ? 'checked' : ''} />
+        <span class="FilterItem-name">${cat.name}</span>
+        <span class="FilterItem-count">${count}</span>
+      </label>
+    `;
+  }).join('');
+
+  el.addEventListener('click', (e) => {
+    // Ignore clicks on the checkbox itself to prevent double-fire from <label> default behavior
+    if (e.target.tagName === 'INPUT') return;
+    const label = e.target.closest('.FilterItem');
+    if (!label) return;
+
+    // Toggle
+    if (label.dataset.filter === 'all') {
+      // "All" activates only itself
+      el.querySelectorAll('.FilterItem').forEach(l => l.classList.remove('active'));
+      label.classList.add('active');
+      label.querySelector('input[type="checkbox"]').checked = true;
+    } else {
+      // Toggle this filter
+      label.classList.toggle('active');
+      const cb = label.querySelector('input[type="checkbox"]');
+      cb.checked = label.classList.contains('active');
+
+      // If no category filter is active, activate "All"
+      const anyActive = el.querySelectorAll('.FilterItem[data-filter]:not([data-filter="all"]).active').length > 0;
+      const allItem = el.querySelector('[data-filter="all"]');
+      allItem.classList.toggle('active', !anyActive);
+      allItem.querySelector('input[type="checkbox"]').checked = !anyActive;
+    }
+    renderGrid();
+  });
+}
+
+// ─── Render grid ───
+function renderGrid() {
+  const grid = document.getElementById('appGrid');
+
+  // Get active filters
+  const activeFilters = [];
+  document.querySelectorAll('.FilterItem.active[data-filter]:not([data-filter="all"])').forEach(l => {
+    activeFilters.push(l.dataset.filter);
+  });
+  const showAll = activeFilters.length === 0;
+
+  // Get sort
+  const sortVal = document.getElementById('sortSelect').value;
+
+  // Filter
+  let filtered = showAll
+    ? [...APPS]
+    : APPS.filter(a => activeFilters.some(f => a.category.includes(f)));
+
+  // Sort
+  if (sortVal === 'alpha-asc') {
+    filtered.sort((a, b) => a.title.localeCompare(b.title));
+  } else {
+    filtered.sort((a, b) => b.title.localeCompare(a.title));
+  }
+
+  // Render
+  grid.innerHTML = filtered.map((app, i) => {
+    const tag = app.link ? 'a' : 'article';
+    const href = app.link ? ` href="${app.link}"` : '';
+    return `
+    <div class="AppCard-wrapper"><${tag}${href} class="AppCard" style="transition-delay: ${i * 30}ms">
+      <div class="AppCard-preview">
+        <img src="${app.img}" alt="${app.title}" loading="lazy" />
+        <div class="AppCard-category">
+          <span class="AppCard-pill">${app.category.split(',')[0]}</span>
+        </div>
+        <!-- frame glow -->
+        <div class="AppCard-frame">
+          <svg viewBox="0 0 373 220" fill="none">
+            <defs>
+              <linearGradient id="g${i}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="10%" stop-color="#ff5a36"/>
+                <stop offset="33%" stop-color="#EB8280"/>
+                <stop offset="66%" stop-color="#EBBF9A"/>
+                <stop offset="90%" stop-color="#89D0FF"/>
+              </linearGradient>
+            </defs>
+            <rect x="16" y="16" width="341" height="188" rx="8" stroke="url(#g${i})" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+      </div>
+      <div class="AppCard-content">
+        <div class="AppCard-content-inner">
+          <div class="AppCard-name">${app.title}</div>
+          ${app.desc ? `<div class="AppCard-desc">${app.desc}</div>` : ''}
+        </div>
+      </div>
+    </${tag}></div>
+  `;
+  }).join('');
+
+  // Trigger scroll reveal
+  observeCards();
+}
+
+// ─── Scroll reveal ───
+function observeCards() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px 60px 0px' });
+
+  document.querySelectorAll('.AppCard:not(.visible)').forEach(el => observer.observe(el));
+}
+
+// ─── Sort init ───
+document.getElementById('sortSelect').addEventListener('change', function() {
+  const txt = this.options[this.selectedIndex].text;
+  document.getElementById('sortDisplay').textContent = txt;
+  renderGrid();
+});
+
+// ─── Search ───
+document.querySelector('.SearchBox input').addEventListener('input', function() {
+  const q = this.value.toLowerCase().trim();
+  document.querySelectorAll('.AppCard').forEach(card => {
+    const name = card.querySelector('.AppCard-name').textContent.toLowerCase();
+    card.style.display = name.includes(q) ? '' : 'none';
+  });
+});
+
+// ─── Init ───
+renderFilters();
+renderGrid();
+</script>
+
+  <script src="/site-shell.js" defer></script>
+</body>
+</html>

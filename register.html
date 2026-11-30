@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>注册账号 · 城瘾</title>
+  <meta name="description" content="创建城瘾账号，解锁城市探索主题、30 天通行证、创作者地图工作台、商家入驻与俱乐部主理人后台。" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#05070b" />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/site-shell.css" />
+  <link rel="stylesheet" href="/portal.css" />
+  <style>
+    .cy-os-dock { display: none !important; }
+    .auth-split {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      background: #05070b;
+    }
+    .auth-visual {
+      position: relative;
+      overflow: hidden;
+      background: #07090f;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 120px 5vw 56px;
+    }
+    .auth-visual img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.6) contrast(1.06);
+    }
+    .auth-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(5, 7, 11, 0.32) 0%, rgba(5, 7, 11, 0.16) 45%, rgba(5, 7, 11, 0.94) 100%);
+    }
+    .auth-visual-copy { position: relative; z-index: 2; max-width: 460px; }
+    .auth-visual-copy p { font-family: var(--cy-mono); font-size: 11px; letter-spacing: 0.14em; color: #d8b482; margin: 0 0 14px; }
+    .auth-visual-copy h2 { font-size: clamp(28px, 3.2vw, 44px); font-weight: 400; line-height: 1.18; color: #fff; margin: 0 0 14px; }
+    .auth-visual-copy span { display: block; font-size: 14px; line-height: 1.7; color: rgba(255, 255, 255, 0.64); }
+
+    .auth-panel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 6vw 56px;
+    }
+    .auth-box { width: 100%; max-width: 420px; }
+    .auth-box h1 { font-size: clamp(30px, 3.4vw, 44px); font-weight: 400; line-height: 1.12; color: #fff; margin: 0 0 10px; letter-spacing: -0.02em; }
+    .auth-sub { font-size: 14px; color: rgba(255, 255, 255, 0.5); margin: 0 0 30px; line-height: 1.6; }
+    @media (max-width: 900px) {
+      .auth-split { grid-template-columns: 1fr; }
+      .auth-visual { display: none; }
+      .auth-panel { min-height: 100vh; padding: 96px 24px 48px; }
+    }
+  </style>
+</head>
+<body class="cy-portal" data-cy-shell="header">
+  <main class="auth-split">
+    <section class="auth-visual" aria-hidden="true">
+      <img src="/assets/editorial/row-02-merchant-space.webp" alt="" fetchpriority="high" />
+      <div class="auth-visual-copy">
+        <p>JOIN CHEIN · CREATE IDENTITY</p>
+        <h2>创建一个现实世界探索代号</h2>
+        <span>一次注册即可在官网、微信小程序与 iOS App 同步足迹、订单、主题创作与商家合作权限。</span>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-box">
+        <p class="cy-eyebrow" style="margin-bottom:10px;">REGISTER · 创建账号</p>
+        <h1>创建城瘾账号</h1>
+        <p class="auth-sub">填写手机号与验证码，30 秒完成注册并自动进入控制台。</p>
+
+        <form class="cy-form" id="regForm" novalidate>
+          <div class="cy-field-group">
+            <label class="cy-label" for="phone">手机号</label>
+            <input class="cy-input" id="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="请输入 11 位手机号" required />
+          </div>
+
+          <div class="cy-field-group">
+            <label class="cy-label" for="code">短信验证码</label>
+            <div class="cy-input-row">
+              <input class="cy-input" id="code" type="text" inputmode="numeric" maxlength="6" placeholder="6 位验证码" required />
+              <button class="cy-btn cy-btn--ghost cy-btn--sm" id="sendSmsBtn" type="button" style="flex:none;">获取验证码</button>
+            </div>
+          </div>
+
+          <div class="cy-field-group">
+            <label class="cy-label" for="nickname">昵称（2–20 字）</label>
+            <input class="cy-input" id="nickname" type="text" maxlength="20" placeholder="给自己起个探索代号" required />
+          </div>
+
+          <div class="cy-field-group">
+            <label class="cy-label" for="password">设置密码（≥8 位，含字母与数字）</label>
+            <input class="cy-input" id="password" type="password" minlength="8" maxlength="32" placeholder="至少 8 位字母和数字组合" autocomplete="new-password" required />
+          </div>
+
+          <label class="cy-check">
+            <input id="agreeBox" type="checkbox" />
+            <span>我已阅读并同意 <a href="/terms.html">《服务条款》</a> 与 <a href="/privacy.html">《隐私政策》</a></span>
+          </label>
+
+          <div class="cy-msg" id="formMsg" role="alert"></div>
+
+          <button class="cy-btn cy-btn--primary cy-btn--block" id="submitBtn" type="submit" disabled>同意协议并注册 →</button>
+
+          <p style="margin:0;text-align:center;font-size:13px;">
+            <a class="cy-link" href="/login.html">已有账号？前往登录 →</a>
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="/site-shell.js" defer></script>
+  <script type="module">
+    import { sendSms, registerWeb } from './src/web/api.js';
+
+    const params = new URLSearchParams(location.search);
+    const phoneInput = document.getElementById('phone');
+    if (params.get('phone')) phoneInput.value = params.get('phone');
+    const codeInput = document.getElementById('code');
+    const nickInput = document.getElementById('nickname');
+    const passInput = document.getElementById('password');
+    const agreeBox = document.getElementById('agreeBox');
+    const sendBtn = document.getElementById('sendSmsBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const msgEl = document.getElementById('formMsg');
+
+    function showMsg(text, type = 'err') {
+      msgEl.textContent = text;
+      msgEl.className = `cy-msg is-visible cy-msg--${type}`;
+    }
+    agreeBox.addEventListener('change', () => { submitBtn.disabled = !agreeBox.checked; });
+
+    sendBtn.addEventListener('click', async () => {
+      const phone = phoneInput.value.trim();
+      if (!/^1\d{10}$/.test(phone)) return showMsg('请输入正确的 11 位手机号');
+      sendBtn.disabled = true;
+      try {
+        await sendSms(phone);
+        showMsg('短信验证码已发送', 'ok');
+        let sec = 60;
+        sendBtn.textContent = `${sec}s`;
+        const t = setInterval(() => {
+          sec -= 1;
+          if (sec <= 0) { clearInterval(t); sendBtn.disabled = false; sendBtn.textContent = '获取验证码'; }
+          else sendBtn.textContent = `${sec}s`;
+        }, 1000);
+      } catch (err) {
+        sendBtn.disabled = false;
+        showMsg(err.message || '发送失败');
+      }
+    });
+
+    document.getElementById('regForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!agreeBox.checked) return showMsg('请先阅读并勾选协议');
+      const phone = phoneInput.value.trim();
+      const code = codeInput.value.trim();
+      const nickname = nickInput.value.trim();
+      const password = passInput.value;
+      if (!/^1\d{10}$/.test(phone)) return showMsg('请输入正确的 11 位手机号');
+      if (!/^\d{4,6}$/.test(code)) return showMsg('请输入 6 位短信验证码');
+      if (nickname.length < 2) return showMsg('昵称至少 2 个字');
+      if (!/(?=.*[A-Za-z])(?=.*\d).{8,}/.test(password)) return showMsg('密码需至少 8 位且同时包含字母与数字');
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = '正在注册...';
+      try {
+        await registerWeb(phone, code, password, nickname);
+        showMsg('注册成功，正在进入控制台...', 'ok');
+        location.href = params.get('redirect') || '/workspace.html';
+      } catch (err) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '同意协议并注册 →';
+        showMsg(err.message || '注册失败，请稍后重试');
+      }
+    });
+  </script>
+  <script type="module" src="/src/site/auth-bg.js"></script>
+</body>
+</html>

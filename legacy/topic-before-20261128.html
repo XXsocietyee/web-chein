@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>主题详情 · 城瘾</title>
+  <meta name="description" content="查看城瘾城市探索主题详情、人数时长、主办方、退款规则并在线购买。" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#05070e" />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/site-shell.css" />
+  <link rel="stylesheet" href="/portal.css" />
+  <link rel="stylesheet" href="/shop.css" />
+</head>
+<body class="cy-portal" data-theme="explore">
+  <div class="cy-cosmos"></div>
+  <main class="cy-main">
+    <nav class="cy-breadcrumb" aria-label="面包屑导航">
+      <a href="/topics.html">← 全部主题</a><span id="crumbTitle" hidden></span>
+    </nav>
+
+    <div id="topicWrap" class="td"><p class="sh-empty">正在打开这个主题…</p></div>
+  </main>
+
+  <script src="/site-shell.js" defer></script>
+  <script type="module">
+    import { fetchTemplateInfo, REAL_THEME_FALLBACK, getToken } from './src/web/api.js';
+    import STOP_PHOTOS from './src/topicmap/photos.json';
+    import STOP_ROUTES from './src/topicmap/routes.json';
+
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id') || '990051';
+    const wrap = document.getElementById('topicWrap');
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function renderTopic(item) {
+      document.title = `${item.title} · 城瘾`;
+      const crumb = document.getElementById('crumbTitle');
+      if (crumb) crumb.textContent = item.title;
+      const cover = item.imgUrl || '/assets/case-citywalk/bund-walk.jpg';
+      const priceText = item.priceText || '¥29.9';
+      const dur = item.duration ? `${item.duration} 分钟` : '约 60-180 分钟';
+      const players = item.players || '1-4人';
+      const buyHref = getToken()
+        ? `/checkout.html?id=${encodeURIComponent(item.id)}`
+        : `/login.html?redirect=${encodeURIComponent('/checkout.html?id=' + item.id)}`;
+
+      // 沿途的照片：这个主题公开写明的那几处（没有照片的主题不显示这一排）
+      const ph = STOP_PHOTOS[String(item.id)] || {}, rt = STOP_ROUTES[String(item.id)];
+      const shots = rt ? Object.keys(ph).sort((a, b) => a - b).map((i) => {
+        const st = rt.stops[i] || {}, tag = typeof st.tag === 'number' ? `第 ${st.tag} 站` : (st.tag || '');
+        return `<figure><img src="${esc(ph[i].src)}" alt="${esc(st.zh || '')}" loading="lazy" decoding="async" /><figcaption><b>${esc(tag)}</b><span>${esc(st.zh || '')}</span><a href="${esc(ph[i].page)}" target="_blank" rel="noopener">${esc(ph[i].credit)}</a></figcaption></figure>`;
+      }).join('') : '';
+      // 简介分两截：故事放在前面；“出发前”那一大段注意事项收起来，点开再看
+      const desc = String(item.description || '围绕真实城市地点设计的主题路线，含线上剧情线索、实景打卡与商家联动节点。');
+      const cut = desc.indexOf('出发前：');
+      const story = cut > 40 ? desc.slice(0, cut).trim() : desc, notes = cut > 40 ? desc.slice(cut + 4).trim() : '';
+      wrap.innerHTML = `
+        <header class="td-hero">
+          <img src="${esc(cover)}" alt="" fetchpriority="high" style="view-transition-name:cy-topic-hero;" />
+          <div class="td-hero__txt">
+            <p class="td-meta">${esc(item.city || '城市主题')} · ${esc(dur)} · ${esc(players)}</p>
+            <h1>${esc(item.title)}</h1>
+          </div>
+        </header>
+
+        <div class="td-body">
+          <div class="td-story">
+            <p class="td-lead">${esc(story)}</p>
+            ${notes ? `<details class="td-notes"><summary><span>出发前须知</span><i aria-hidden="true">+</i></summary><p>${esc(notes)}</p></details>` : ''}
+            <div class="td-listen" id="briefingBar">
+              <button class="cy-btn cy-btn--ghost cy-btn--sm" id="briefingBtn" type="button">▶ 试听任务简报</button>
+              <span>用语音听一遍这个故事的开场</span>
+            </div>
+
+            <a class="td-map" href="/topic-map.html?id=${encodeURIComponent(item.id)}">
+              <span>这条线在哪里</span>
+              <b>在真实的地图上看：起点、途经和各站</b>
+              <i aria-hidden="true">→</i>
+            </a>
+            ${shots ? `<div class="td-shots" aria-label="沿途">${shots}</div>` : ''}
+
+            <h2>怎么玩</h2>
+            <ol class="td-steps">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><h3>在线下单</h3><p>微信扫码支付，订单同步到小程序与 App。</p></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-10.5a6.5 6.5 0 0 0-13 0C5.500 15.400 12 21 12 21z"/><circle cx="12" cy="10.500" r="2.300"/></svg><h3>走到那条街</h3><p>人到了，线索才解锁。</p></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/><path d="M8 12h8"/></svg><h3>到店核销</h3><p><a class="cy-link" href="/merchant.html">合作商家</a>核销权益与徽章。</p></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V6.500l7-2.500 7 2.500V19l-7-2.500z"/><path d="M12 4v12.500"/></svg><h3>留下记录</h3><p>足迹收进“我的家”；没核销可在<a class="cy-link" href="/orders.html">订单</a>里全额退款。</p></li>
+            </ol>
+          </div>
+
+          <aside class="td-buy">
+            <p class="td-price">${esc(priceText)}<small>单个主题</small></p>
+            <a class="cy-btn cy-btn--primary cy-btn--block" href="${buyHref}">购买这个主题</a>
+            <a class="cy-btn cy-btn--ghost cy-btn--block" href="/pass.html">30 天通行证 ¥39，全部主题都能玩</a>
+            <dl>
+              <div><dt>怎么玩</dt><dd>随时出发，可以中途暂停，一个人或组队</dd></div>
+              <div><dt>退款</dt><dd>没核销可以全额退。<a class="cy-link" href="/help.html#refund">退款规则</a></dd></div>
+              <div><dt>运营</dt><dd>上海城瘾科技有限公司（自营）</dd></div>
+            </dl>
+            <button class="td-share" id="shareMissionBtn" type="button">分享给队友</button>
+          </aside>
+        </div>
+      `;
+
+      // 绑定任务语音简报试听（Web SpeechSynthesis）
+      const bBar = document.getElementById('briefingBar');
+      const bBtn = document.getElementById('briefingBtn');
+      if (bBtn && bBar) {
+        bBtn.addEventListener('click', () => {
+          if (!('speechSynthesis' in window)) {
+            window.cyToast?.('当前浏览器暂不支持语音合成试听');
+            return;
+          }
+          if (bBar.classList.contains('is-playing')) {
+            window.speechSynthesis.cancel();
+            bBar.classList.remove('is-playing');
+            bBtn.textContent = '▶ 试听任务简报';
+            return;
+          }
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(
+            `欢迎接入城瘾现实游戏系统。当前任务：${item.title}。${item.description || ''}。建议人数${players}，参考时长${dur}。准备好后即可出发。`
+          );
+          utter.lang = 'zh-CN';
+          utter.rate = 1.02;
+          utter.onend = () => { bBar.classList.remove('is-playing'); bBtn.textContent = '▶ 试听任务简报'; };
+          bBar.classList.add('is-playing');
+          bBtn.textContent = '■ 停止简报';
+          window.speechSynthesis.speak(utter);
+        });
+      }
+
+      // 绑定 10 秒试玩解密小机关（刮开涂黑词 + 粒子爆发 + 容错抖动）
+      wrap.querySelectorAll('.cy-redact').forEach((el) => {
+        el.addEventListener('click', () => el.classList.toggle('is-revealed'));
+      });
+      const trialForm = document.getElementById('trialForm');
+      const trialInput = document.getElementById('trialInput');
+      const trialStatus = document.getElementById('trialStatus');
+      const trialFeedback = document.getElementById('trialFeedback');
+      if (trialForm) {
+        trialForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = trialInput.value.trim();
+          if (val === '0404') {
+            trialStatus.textContent = '已破译 ✓';
+            trialStatus.className = 'cy-badge cy-badge--violet';
+            const codename = `AGENT-${String(item.id).padStart(2, '0')}X`;
+            trialFeedback.innerHTML = `<span style="color:#fff;">校验通过！你的本次任务代号：<code>${codename}</code>，已准备好接入真实街区。</span>`;
+            const rect = trialForm.getBoundingClientRect();
+            window.cyBurst?.(rect.left + rect.width * 0.75, rect.top + 16);
+            window.cyPlayTick?.('success');
+            window.cyHaptic?.([12, 30, 18]);
+            window.cyToast?.(`任务代号 ${codename} 已激活`);
+          } else {
+            trialInput.classList.remove('cy-shake');
+            void trialInput.offsetWidth;
+            trialInput.classList.add('cy-shake');
+            trialFeedback.textContent = '频率不匹配，提示：悬停或点击上方白色涂黑方块即可看到 4 位数字。';
+            window.cyPlayTick?.('error');
+          }
+        });
+      }
+
+      document.getElementById('shareMissionBtn')?.addEventListener('click', (e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        window.cyBurst?.(r.left + r.width / 2, r.top);
+        window.cyShare?.({
+          title: `${item.title} · 城瘾城市探索任务`,
+          text: `和我一起加入「${item.title}」现实城市解谜路线（${priceText}）`,
+          url: location.href,
+        });
+      });
+
+      // 移动端吸底购票栏
+      let sticky = document.getElementById('mobileStickyCta');
+      if (!sticky) {
+        sticky = document.createElement('div');
+        sticky.id = 'mobileStickyCta';
+        sticky.className = 'cy-sticky-cta';
+        document.body.appendChild(sticky);
+      }
+      sticky.innerHTML = `
+        <div>
+          <div class="cy-price">${esc(priceText)}</div>
+          <div class="cy-muted" style="font-size:11px;">未核销支持全额退款</div>
+        </div>
+        <a class="cy-btn cy-btn--primary cy-btn--sm" href="${buyHref}" style="min-width:140px;">立即购买</a>`;
+    }
+
+    async function init() {
+      try {
+        const res = await fetchTemplateInfo(id);
+        const data = res.data || res;
+        if (!data || !data.id) throw new Error('未找到该主题');
+        renderTopic(data);
+      } catch {
+        const fallback = REAL_THEME_FALLBACK.find((x) => String(x.id) === String(id)) || {
+          ...REAL_THEME_FALLBACK[0],
+          id,
+        };
+        renderTopic(fallback);
+      }
+    }
+    init();
+  </script>
+</body>
+</html>

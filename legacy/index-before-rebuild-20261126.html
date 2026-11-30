@@ -1,0 +1,3007 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href="https://chein.ink/" />
+  <title>城瘾 · 把城市变成一场真人解谜游戏</title>
+  <meta name="description" content="城瘾——把城市变成一场真人解谜游戏。了解城市探索、地点打卡、俱乐部与商家合作等产品能力。" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0b0b0f" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="城瘾" />
+  <meta property="og:title" content="城瘾 · 把城市变成一场真人解谜游戏" />
+  <meta property="og:image" content="https://chein.ink/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://chein.ink/og.jpg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+
+  <!-- Fonts -->
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <script src="/content.js"></script>
+  <style>
+    html:not(.cy-content-ready) .SectionSpotlight,
+    html:not(.cy-content-ready) .SectionGridCarousel,
+    html:not(.cy-content-ready) .SectionDiscoverApps { display: none; }
+  </style>
+
+  <style>
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      font-size: 16px; line-height: 1.5;
+      background: #000; color: #fff;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    img { display: block; max-width: 100%; }
+    button { cursor: pointer; font-family: inherit; }
+    canvas { display: block; }
+
+    /* ===== Font Utilities ===== */
+    .font-mono { font-family: 'DM Mono', monospace !important; }
+    .font-sans  { font-family: 'DM Sans', system-ui, sans-serif !important; }
+    .font-manuka { font-family: 'Bebas Neue', 'Oswald', sans-serif !important; text-transform: uppercase; }
+    .uppercase { text-transform: uppercase; }
+    .text-12 { font-size: 12px; }
+    .text-14 { font-size: 14px; }
+    .text-16 { font-size: 16px; }
+    .text-26 { font-size: 26px; }
+    .text-32 { font-size: 32px; }
+    .text-48 { font-size: 48px; }
+    .text-56 { font-size: 56px; }
+    .text-120 { font-size: 120px; }
+    .leading-none { line-height: 1; }
+    .leading-tighter { line-height: 0.785; }
+    .leading-snug { line-height: 1.3; }
+    .leading-tight { line-height: 1.12; }
+    .tracking-wide { letter-spacing: 0.05em; }
+    .tracking-widest { letter-spacing: 0.1em; }
+
+    /* ===== CSS Variables ===== */
+    :root {
+      --container-margin: 2.2222222222222223vw;
+      --container-max-width: 95.55555555555556vw;
+      --container-gutter-width: 1.5rem;
+      --container-nb-columns: 12;
+      --container-column-width: calc(((100 * 1vw) - (2 * var(--container-margin)) - (var(--container-gutter-width) * (var(--container-nb-columns) - 1))) / var(--container-nb-columns));
+      --container-column-max-width: 5.791666666666667rem;
+
+      --color-ape-blue: #0054FA;
+      --color-ape-blue-light: #89D0FF;
+      --color-white: #fff;
+      --color-black: #000;
+
+      --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='8' fill='white' fill-opacity='0.8'/%3E%3C/svg%3E") 16 16, auto;
+      --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='8' fill='white' fill-opacity='1'/%3E%3C/svg%3E") 16 16, pointer;
+      --cursor-move: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 4L20 10H12L16 4Z' fill='white'/%3E%3Cpath d='M16 28L20 22H12L16 28Z' fill='white'/%3E%3Cpath d='M4 16L10 12V20L4 16Z' fill='white'/%3E%3Cpath d='M28 16L22 12V20L28 16Z' fill='white'/%3E%3C/svg%3E") 16 16, move;
+    }
+
+    /* ===== Grid System ===== */
+    .grid { display: grid; }
+    .grid-cols-6  { grid-template-columns: repeat(6, 1fr); }
+    .grid-cols-12 { grid-template-columns: repeat(12, 1fr); }
+    .grid-cols-8  { grid-template-columns: repeat(8, 1fr); }
+    .grid-cols-2  { grid-template-columns: repeat(2, 1fr); }
+    .gap-x-8  { column-gap: 8px; }
+    .gap-x-12 { column-gap: 12px; }
+    .gap-x-16 { column-gap: 16px; }
+    .gap-x-24 { column-gap: 24px; }
+    .gap-x-48 { column-gap: 48px; }
+    .gap-y-16 { row-gap: 16px; }
+    .gap-y-32 { row-gap: 32px; }
+    .gap-y-60 { row-gap: 60px; }
+    .gap-y-64 { row-gap: 64px; }
+    .gap-8  { gap: 8px; }
+    .gap-12 { gap: 12px; }
+    .gap-16 { gap: 16px; }
+    .gap-24 { gap: 24px; }
+    .gap-64 { gap: 64px; }
+
+    .col-span-1  { grid-column: span 1; }
+    .col-span-2  { grid-column: span 2; }
+    .col-span-3  { grid-column: span 3; }
+    .col-span-4  { grid-column: span 4; }
+    .col-span-5  { grid-column: span 5; }
+    .col-span-6  { grid-column: span 6; }
+    .col-span-7  { grid-column: span 7; }
+    .col-span-8  { grid-column: span 8; }
+    .col-span-9  { grid-column: span 9; }
+    .col-span-10 { grid-column: span 10; }
+    .col-span-12 { grid-column: span 12; }
+    .col-start-1 { grid-column-start: 1; }
+    .col-start-2 { grid-column-start: 2; }
+    .col-start-3 { grid-column-start: 3; }
+
+    .px-container { padding-left: 24px; padding-right: 24px; }
+
+    @media (min-width: 768px) {
+      .md\:grid-cols-12 { grid-template-columns: repeat(12, 1fr); }
+      .md\:grid-cols-8  { grid-template-columns: repeat(8, 1fr); }
+      .md\:col-span-3   { grid-column: span 3; }
+      .md\:col-span-4   { grid-column: span 4; }
+      .md\:col-span-5   { grid-column: span 5; }
+      .md\:col-span-6   { grid-column: span 6; }
+      .md\:col-span-7   { grid-column: span 7; }
+      .md\:col-span-8   { grid-column: span 8; }
+      .md\:col-span-9   { grid-column: span 9; }
+      .md\:col-span-10  { grid-column: span 10; }
+      .md\:col-start-2  { grid-column-start: 2; }
+      .md\:col-start-8  { grid-column-start: 8; }
+      .md\:col-start-9  { grid-column-start: 9; }
+      .md\:gap-x-12     { column-gap: 12px; }
+      .md\:gap-x-24     { column-gap: 24px; }
+      .md\:gap-x-48     { column-gap: 48px; }
+      .md\:gap-y-60     { row-gap: 60px; }
+      .md\:px-33        { padding-left: 33.6px; padding-right: 33.6px; }
+      .md\:px-container  { padding-left: 33.6px; padding-right: 33.6px; }
+      .md\:text-120     { font-size: 120px; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:col-span-3   { grid-column: span 3; }
+      .lg\:col-span-6   { grid-column: span 6; }
+      .lg\:col-span-9   { grid-column: span 9; }
+      .lg\:col-start-2  { grid-column-start: 2; }
+      .lg\:col-start-9  { grid-column-start: 9; }
+    }
+
+    /* ===== Utility ===== */
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .fixed { position: fixed; }
+    .inset-0 { inset: 0; }
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+    .min-h-svh { min-height: 100svh; }
+    .size-full { width: 100%; height: 100%; }
+    .object-cover { object-fit: cover; }
+    .overflow-hidden { overflow: hidden; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-row { flex-direction: row; }
+    .flex-none { flex: none; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-end { align-items: flex-end; }
+    .items-baseline { align-items: baseline; }
+    .items-start { align-items: flex-start; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .justify-between { justify-content: space-between; }
+    .self-start { align-self: flex-start; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .my-auto { margin-top: auto; margin-bottom: auto; }
+    .my-4 { margin-top: 4px; margin-bottom: 4px; }
+    .mb-22 { margin-bottom: 22px; }
+    .mb-24 { margin-bottom: 24px; }
+    .mt-48 { margin-top: 48px; }
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+    .text-white { color: #fff; }
+    .text-black { color: #000; }
+    .text-ape-blue { color: var(--color-ape-blue); }
+    .bg-black { background-color: #000; }
+    .z-10 { z-index: 10; }
+    .z-20 { z-index: 20; }
+    .z-\[99\] { z-index: 99; }
+    .pointer-events-none { pointer-events: none; }
+    .pointer-events-auto { pointer-events: auto; }
+    .select-none { user-select: none; }
+    .touch-none { touch-action: none; }
+    .touch-pan-y { touch-action: pan-y; }
+    .hidden { display: none; }
+    .block { display: block; }
+    .aspect-square { aspect-ratio: 1 / 1; }
+    .rounded-8 { border-radius: 8px; }
+    .rounded-16 { border-radius: 16px; }
+    .p-24 { padding: 24px; }
+    .py-96 { padding-top: 96px; padding-bottom: 96px; }
+    .py-32 { padding-top: 32px; padding-bottom: 32px; }
+    .py-88 { padding-top: 88px; padding-bottom: 88px; }
+    .pt-48 { padding-top: 48px; }
+    .pt-88 { padding-top: 88px; }
+    .pb-44 { padding-bottom: 44px; }
+    .pb-22 { padding-bottom: 22px; }
+    .pb-18 { padding-bottom: 18px; }
+    .px-24 { padding-left: 24px; padding-right: 24px; }
+    .px-32 { padding-left: 32px; padding-right: 32px; }
+    .space-y-8 > * + * { margin-top: 8px; }
+    .space-y-16 > * + * { margin-top: 16px; }
+    .overflow-visible { overflow: visible; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .transition { transition-property: all; transition-timing-function: ease; transition-duration: 0.3s; }
+    .transition-colors { transition-property: color, background-color, border-color; transition-timing-function: ease; transition-duration: 0.3s; }
+    .transition-opacity { transition-property: opacity; transition-timing-function: ease; transition-duration: 0.3s; }
+    .transition-transform { transition-property: transform; transition-timing-function: ease; transition-duration: 0.3s; }
+    .duration-300 { transition-duration: 0.3s; }
+    .ease-in-out { transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+    .opacity-0 { opacity: 0; }
+    .opacity-20 { opacity: 0.2; }
+    .opacity-50 { opacity: 0.5; }
+    .opacity-60 { opacity: 0.6; }
+
+    @media (min-width: 768px) {
+      .md\:flex { display: flex; }
+      .md\:hidden { display: none; }
+      .md\:w-cols-2 { width: calc(2 * var(--container-column-width) + 1 * var(--container-gutter-width)); }
+      .md\:w-cols-5 { width: calc(5 * var(--container-column-width) + 4 * var(--container-gutter-width)); }
+      .md\:h-\[100px\] { height: 100px; }
+      .md\:gap-24 { gap: 24px; }
+      .md\:gap-0 { gap: 0; }
+      .md\:gap-y-60 { row-gap: 60px; }
+      .md\:mt-0 { margin-top: 0; }
+      .md\:mb-0 { margin-bottom: 0; }
+      .md\:justify-end { justify-content: flex-end; }
+      .md\:justify-start { justify-content: flex-start; }
+      .md\:items-end { align-items: flex-end; }
+      .md\:items-baseline { align-items: baseline; }
+      .md\:text-right { text-align: right; }
+      .md\:text-16 { font-size: 16px; }
+      .md\:py-0 { padding-top: 0; padding-bottom: 0; }
+      .md\:pb-0 { padding-bottom: 0; }
+      .md\:pt-80 { padding-top: 80px; }
+      .md\:pb-18 { padding-bottom: 18px; }
+      .md\:px-32 { padding-left: 32px; padding-right: 32px; }
+      .md\:max-w-none { max-width: none; }
+      .md\:w-auto { width: auto; }
+      .md\:flex-row { flex-direction: row; }
+      .md\:gap-x-24 { column-gap: 24px; }
+      .md\:static { position: static; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:min-h-\[80svh\] { min-height: 80svh; }
+      .lg\:gap-96 { gap: 96px; }
+      .lg\:my-16 { margin-top: 16px; margin-bottom: 16px; }
+      .lg\:mr-48 { margin-right: 48px; }
+      .lg\:flex-row { flex-direction: row; }
+      .lg\:gap-0 { gap: 0; }
+      .lg\:items-baseline { align-items: baseline; }
+      .lg\:justify-start { justify-content: flex-start; }
+    }
+
+    /* ===== Animations ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .anim-fade-up {
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards;
+    }
+    .anim-delay-1 { animation-delay: 0.1s; }
+    .anim-delay-2 { animation-delay: 0.2s; }
+    .anim-delay-3 { animation-delay: 0.3s; }
+    .anim-delay-4 { animation-delay: 0.4s; }
+    .anim-delay-5 { animation-delay: 0.5s; }
+
+    @keyframes blur-out {
+      0% { filter: blur(18px); }
+      100% { filter: blur(0px); }
+    }
+    .animate-blur-out {
+      animation: blur-out 1s ease-in-out forwards;
+    }
+
+    /* ===== Brand opening ===== */
+    /* ApeChain 风格首屏直出：3D 舞台景深推进 + 首屏元素卡点浮现（无黑幕遮挡） */
+    @media (prefers-reduced-motion: no-preference) {
+      .Hero-canvas-bg {
+        animation: cyHeroStageIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .Hero-hot-badge {
+        animation: cyHeroItemIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+      }
+      .Hero-app-name {
+        animation: cyHeroItemIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+      }
+      .Hero-description {
+        animation: cyHeroItemIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+      }
+      @keyframes cyHeroStageIn {
+        from { opacity: 0; transform: scale(0.965); }
+        to { opacity: 1; transform: scale(1); }
+      }
+      @keyframes cyHeroItemIn {
+        from { opacity: 0; transform: translateY(14px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+    /* 仅在 3D 画布层底部加柔暗遮罩，确保前景纯白标题与按钮 100% 明亮不发暗 */
+    .Hero-canvas-bg::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 46%;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.75) 52%, rgba(0,0,0,0.98) 100%);
+      pointer-events: none;
+      z-index: 4;
+      transition: opacity 0.35s ease;
+    }
+    .Hero-canvas-bg.is-scroll-floating::after { opacity: 0; }
+
+    /* Scroll-reveal for cards */
+    .reveal {
+      --scroll-float: 0px;
+      opacity: 0;
+      transform: translateY(calc(30px + var(--scroll-float)));
+      transition: opacity 0.7s ease, transform 0.7s ease;
+      will-change: transform, opacity;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(var(--scroll-float));
+    }
+
+    /* ===== Header ===== */
+    .Header {
+      position: fixed; left: 0; top: 0; z-index: 99;
+      display: flex; width: 100%; height: 96px;
+      align-items: center; justify-content: center;
+      padding: 0 24px;
+      background: transparent;
+      transition: transform 0.3s ease-in-out;
+    }
+    @media (min-width: 768px) {
+      .Header { height: 100px; }
+    }
+    .Header::before {
+      content: "";
+      pointer-events: none;
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      background-color: #000;
+      transition: transform 0.3s ease-in-out;
+      transform: translateY(-100%);
+    }
+    .Header.scrolled::before {
+      transform: translateY(0);
+    }
+    .Header.hidden-header {
+      transform: translateY(-100%);
+    }
+    .Header.hidden-header::before {
+      transform: translateY(0);
+    }
+    .Header.show-header {
+      transform: translateY(0);
+    }
+
+    .Header-bg-gradient {
+      pointer-events: none;
+      position: absolute; left: 0; right: 0; top: 0;
+      height: 11.25rem;
+      background: linear-gradient(to bottom, #000, transparent);
+      transition: opacity 0.3s ease-in-out;
+      opacity: 1;
+    }
+    .Header.hidden-header .Header-bg-gradient,
+    .Header.scrolled .Header-bg-gradient {
+      opacity: 0;
+    }
+
+    .Header-inner {
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; position: relative; max-width: 1440px;
+    }
+    .Header-logo {
+      position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+    }
+    .Header-logo svg { display: block; }
+    .Header-nav {
+      display: flex; align-items: center; justify-content: center;
+      gap: 48px;
+    }
+    .Header-nav button, .Header-nav a {
+      background: none; border: none; color: #fff; cursor: pointer;
+      opacity: 0.6; transition: opacity 0.3s;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-size: 16px; font-weight: 400;
+      text-transform: uppercase; letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+    .Header-nav button:hover,
+    .Header-nav a:hover,
+    .Header-nav button.active,
+    .Header-nav a[aria-current="page"] { opacity: 1; }
+
+    /* Hamburger */
+    .hamburger-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      left: 0; z-index: 20;
+      padding: 6px; transition: all 0.3s;
+      background: none; border: none; color: #fff;
+    }
+    .hamburger-btn:hover { background: #fff; color: #000; }
+    @media (min-width: 768px) { .hamburger-btn { display: none; } }
+
+    /* ===== Hero ===== */
+    .SectionHomepageHero {
+      position: relative;
+      min-height: 100svh;
+      color: #fff;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0 12px;
+      padding: 0 24px 44px;
+      align-items: flex-end;
+      overflow: visible;
+      background: #000;
+    }
+    @media (min-width: 768px) {
+      .SectionHomepageHero {
+        grid-template-columns: repeat(12, 1fr);
+        gap: 0 48px;
+        padding: 0 33.6px 44px;
+      }
+    }
+
+    .Hero-canvas-bg {
+      position: absolute; width: 100%; height: 100%; inset: 0;
+    }
+    .Hero-canvas-bg.is-scroll-floating {
+      position: fixed;
+      width: 100vw;
+      height: 100svh;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .Hero-canvas-bg canvas {
+      position: absolute; width: 100%; height: 100%;
+    }
+    .Hero-canvas-bg canvas:first-child {
+      pointer-events: none; touch-action: none;
+    }
+    .Hero-canvas-bg canvas:last-child {
+      cursor: var(--cursor-move);
+      touch-action: pan-y;
+    }
+
+    .Hero-side-buttons {
+      display: none;
+    }
+    @media (min-width: 768px) {
+      .Hero-side-buttons {
+        display: flex; position: absolute;
+        top: 50%; right: 32px;
+        transform: translateY(-50%);
+        flex-direction: column;
+        gap: 16px;
+        align-items: center;
+        justify-content: center;
+        z-index: 5;
+      }
+    }
+
+    .Hero-content-grid {
+      position: relative;
+      pointer-events: none;
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      z-index: 2;
+    }
+    @media (min-width: 768px) {
+      .Hero-content-grid {
+        grid-template-columns: repeat(12, 1fr);
+        gap: 24px;
+        align-items: baseline;
+      }
+    }
+
+    .Hero-hot-badge {
+      pointer-events: auto;
+      grid-column: 1 / 7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+    @media (min-width: 768px) {
+      .Hero-hot-badge {
+        grid-column: 2 / 8;
+        justify-content: flex-start;
+      }
+    }
+
+    .Hero-app-name {
+      pointer-events: auto;
+      grid-column: 1 / 7;
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      text-align: center;
+    }
+    @media (min-width: 768px) {
+      .Hero-app-name {
+        grid-column: 2 / 8;
+        justify-content: flex-start;
+        text-align: left;
+      }
+    }
+    .Hero-app-name { position: relative; }
+    .Hero-app-name h2 { overflow: visible; }
+    .Hero-app-name h2 span {
+      display: block;
+      font-family: "HarmonyOS Sans SC", "PingFang SC", sans-serif;
+      font-weight: 600;
+      text-transform: none;
+      line-height: 1.15;
+      font-size: 40px;
+    }
+    @media (min-width: 768px) {
+      .Hero-app-name h2 span { font-size: 72px; }
+    }
+
+    .Hero-description {
+      pointer-events: auto;
+      grid-column: 1 / 7;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+      text-align: center;
+    }
+    @media (min-width: 768px) {
+      .Hero-description {
+        grid-column: 2 / 8;
+        align-items: flex-start;
+        text-align: left;
+      }
+    }
+    .Hero-description p {
+      overflow: hidden;
+    }
+    .Hero-description p span {
+      display: block;
+      text-transform: uppercase;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-size: 12px;
+      line-height: 1.3;
+      letter-spacing: 0.24px;
+    }
+    @media (min-width: 768px) {
+      .Hero-description p span {
+        max-width: 300px;
+        min-height: 32px;
+      }
+    }
+
+    .Hero-see-all {
+      pointer-events: auto;
+      grid-column: 1 / 9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      text-align: right;
+      padding-bottom: 4px;
+    }
+    @media (min-width: 768px) {
+      .Hero-see-all {
+        grid-column: 8 / 12;
+        align-items: flex-end;
+        margin-top: 0;
+      }
+    }
+
+    /* ===== Right Column (See All + Thumbnails) ===== */
+    .Hero-right-col {
+      pointer-events: auto;
+      grid-column: 1 / 9;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+      justify-content: flex-end;
+      text-align: right;
+      padding-bottom: 4px;
+      margin-top: 48px;
+    }
+    @media (min-width: 768px) {
+      .Hero-right-col {
+        grid-column: 8 / 12;
+        align-items: flex-end;
+        margin-top: 0;
+        padding-bottom: 0;
+      }
+    }
+
+    /* ===== UILink ===== */
+    .UILink {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      line-height: 1.12;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+    .UILink-inner {
+      position: relative;
+      display: inline-block;
+      overflow: hidden;
+    }
+    .UILink-inner::after {
+      content: "";
+      position: absolute; top: 100%; left: 0;
+      margin-top: -1px;
+      height: 1px; width: 100%;
+      background-color: currentColor;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s;
+    }
+    .UILink:hover .UILink-inner::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* ===== UIBtn ===== */
+    .UIBtn {
+      --_border-color: transparent;
+      --_color: currentColor;
+      --_hover-color: #fff;
+      display: inline-block;
+      border-radius: 1rem;
+      vertical-align: middle;
+      color: var(--_color);
+      font-family: 'DM Mono', monospace;
+      font-weight: 500;
+      font-size: 12px;
+      text-transform: uppercase;
+      line-height: 1;
+      letter-spacing: 0.1em;
+      position: relative;
+      min-width: 156px;
+      flex: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .UIBtn:focus-visible { outline: 2px solid #c7a1ff; outline-offset: 4px; }
+    .UIBtn:hover { color: var(--_hover-color); }
+    .UIBtn.primary { color: #000; }
+    .UIBtn.secondary { color: #fff; }
+    .UIBtn.big { --_icon-size: 1.333em; }
+    .UIBtn-inner {
+      pointer-events: none;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      overflow: hidden;
+      padding: 0.9375rem 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+      text-align: center;
+      vertical-align: middle;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .UIBtn.primary:hover .UIBtn-inner {
+      background-color: #0054FA !important;
+      color: #fff !important;
+    }
+
+    /* Button glow frame */
+    .UIBtn-glow {
+      position: absolute;
+      pointer-events: none;
+      inset: 0;
+      z-index: 2;
+      border-radius: 16px;
+      padding: 4px;
+      background: linear-gradient(135deg, #A281FF 10%, #EB8280 33%, #EBBF9A 66%, #89D0FF 90%);
+      filter: drop-shadow(0 0 10px rgba(162,129,255,0.9)) drop-shadow(0 0 24px rgba(137,208,255,0.48));
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+    .UIBtn-glow svg { display: none; }
+    .UIBtn:hover .UIBtn-glow { opacity: 1; }
+
+    /* Button label hover (slide up) */
+    .label-wrapper {
+      display: inline-block;
+      position: relative;
+      overflow: hidden;
+    }
+    .label-inner {
+      display: block;
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+    .label-inner--clone {
+      position: absolute;
+      top: 100%; left: 0;
+      width: 100%;
+    }
+    .label-wrapper:hover .label-inner--main,
+    .UIBtn:hover .label-inner--main {
+      transform: translateY(-100%);
+    }
+    .label-wrapper:hover .label-inner--clone,
+    .UIBtn:hover .label-inner--clone {
+      transform: translateY(-100%);
+    }
+
+    /* ===== UIBtnIcon ===== */
+    .UIBtnIcon {
+      display: inline-block;
+      border-radius: 1rem;
+      color: #fff;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'DM Mono', monospace;
+      font-weight: 500;
+      font-size: 12px;
+      text-transform: uppercase;
+      line-height: 1;
+      letter-spacing: 0.1em;
+      position: relative;
+    }
+    .UIBtnIcon:hover { color: #fff; }
+    .UIBtnIcon-inner {
+      pointer-events: none;
+      position: relative;
+      aspect-ratio: 1;
+      width: 4rem;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    /* ===== Spotlight（上下柔雾过渡衔接纯黑画布，彻底消除硬切线） ===== */
+    .SectionSpotlight {
+      position: relative;
+      min-height: 100svh;
+      padding: 136px 0;
+      overflow: hidden;
+      background: #eef2f7;
+      color: #0b0c10;
+    }
+    .SectionSpotlight::before,
+    .SectionSpotlight::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 180px;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .SectionSpotlight::before {
+      top: 0;
+      background: linear-gradient(180deg, #000000 0%, rgba(8, 10, 14, 0.58) 38%, rgba(238, 242, 247, 0) 100%);
+    }
+    .SectionSpotlight::after {
+      bottom: 0;
+      background: linear-gradient(180deg, rgba(238, 242, 247, 0) 0%, #f4f6fa 100%);
+    }
+
+    /* Background 3D card grid */
+    .Spotlight-bg-grid {
+      position: absolute; inset: 0;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      --grid-width: 150%;
+      --grid-height: auto;
+      --grid-gap: calc(3 * var(--container-column-width) + (3 - 1) * var(--container-gutter-width));
+      --grid-columns: 2;
+      --grid-inner-scale: 1;
+      --perspective: 1000px;
+      perspective: var(--perspective);
+    }
+    @media (min-width: 768px) {
+      .Spotlight-bg-grid {
+        --grid-width: 75%;
+        --grid-height: 100svh;
+      }
+    }
+    .Spotlight-bg-grid .grid-wrap {
+      height: var(--grid-height);
+      width: var(--grid-width);
+      display: grid;
+      grid-template-columns: repeat(var(--grid-columns), 1fr);
+      gap: calc(var(--grid-gap) * 0.75) var(--grid-gap);
+      transform-style: preserve-3d;
+    }
+    .Spotlight-bg-card {
+      width: 100%;
+      position: relative;
+      border-radius: 8px;
+      aspect-ratio: 608 / 336;
+      overflow: hidden;
+      background: rgba(0,84,250,0.08);
+      box-shadow: 0 28px 80px rgba(0, 36, 124, 0.22);
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .Spotlight-bg-card img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .Spotlight-bg-card .card-inner-wrap {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+    }
+    .Spotlight-bg-card .card-inner {
+      position: relative;
+      width: 100%; height: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .Spotlight-content {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+      padding: 0 24px;
+      align-items: center;
+      min-height: 100svh;
+      position: relative;
+      z-index: 2;
+    }
+    @media (min-width: 768px) {
+      .Spotlight-content {
+        grid-template-columns: repeat(12, 1fr);
+        gap: 16px;
+        padding: 0 33.6px;
+      }
+    }
+
+    .Spotlight-text {
+      grid-column: 1 / 7;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 800px;
+    }
+    @media (min-width: 768px) {
+      .Spotlight-text {
+        grid-column: 2 / 8;
+        gap: 24px;
+      }
+      .lg\:col-start-2 { grid-column-start: 2; }
+      .lg\:col-span-6 { grid-column: span 6; }
+    }
+    .Spotlight-text img {
+      width: 213px;
+      height: 38px;
+    }
+    .Spotlight-text h2 {
+      font-family: "HarmonyOS Sans SC", -apple-system, sans-serif;
+      font-weight: 400;
+      line-height: 1.38 !important;
+      letter-spacing: -0.015em;
+      font-size: clamp(34px, 4.6vw, 64px);
+      color: #0b0c10;
+    }
+    .Spotlight-text .desc {
+      font-family: "HarmonyOS Sans SC", system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      letter-spacing: 0;
+      color: rgba(11, 12, 16, 0.78);
+    }
+    @media (min-width: 768px) {
+      .Spotlight-text .desc { width: 83.333%; font-size: 16px; line-height: 1.72; }
+    }
+    .Spotlight-text .desc p { margin-bottom: 1em; }
+    .Spotlight-text .desc b { color: #0054FA; }
+
+    .Spotlight-featured-card {
+      position: relative;
+      grid-column: 3 / 7;
+      padding: 32px 0;
+    }
+    @media (min-width: 768px) {
+      .Spotlight-featured-card {
+        grid-column: 9 / 13;
+        padding: 0;
+      }
+    }
+    .Spotlight-featured-card .card-wrap {
+      max-width: 600px;
+      position: relative;
+      border-radius: 8px;
+      transform: perspective(800px) scale(1.35) rotateX(7.5deg) rotateY(-15deg) rotateZ(7.27deg);
+      padding: 2px;
+      overflow: visible;
+      box-shadow: 0 34px 80px rgba(0, 84, 250, 0.22);
+    }
+    .Spotlight-featured-card .card-glow {
+      position: absolute; inset: 0;
+      border-radius: 8px;
+      background: linear-gradient(45deg, #A281FF 10%, #EB8280 33%, #EBBF9A 66%, #89D0FF 90%);
+      filter: blur(10px);
+      opacity: 0.9;
+    }
+    .Spotlight-featured-card .card-bg {
+      position: absolute; inset: 1px;
+      border-radius: 8px;
+      z-index: 1;
+      background: linear-gradient(182deg, rgba(24,83,117,0) 39.56%, rgba(24,83,117,0.8) 93.99%), #000;
+    }
+    .Spotlight-featured-card img {
+      position: relative;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      z-index: 2;
+    }
+    @media (min-width: 768px) {
+      .Spotlight-featured-card .card-wrap {
+        scale: 1;
+      }
+    }
+
+    /* ===== Apps Section ===== */
+    .SectionGridCarousel {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 32px 8px;
+      padding: 96px 24px;
+      overflow: hidden;
+    }
+    @media (min-width: 768px) {
+      .SectionGridCarousel {
+        grid-template-columns: repeat(12, 1fr);
+        gap: 32px 24px;
+        padding: 96px 33.6px;
+        align-items: baseline;
+      }
+    }
+
+    .SectionGridCarousel .section-title {
+      grid-column: 1 / 4;
+      display: flex;
+      flex-direction: row;
+      align-items: baseline;
+      gap: 8px;
+    }
+    @media (min-width: 768px) {
+      .SectionGridCarousel .section-title {
+        grid-column: 2 / 10;
+      }
+    }
+    .SectionGridCarousel .section-title h2 {
+      font-family: 'Bebas Neue', 'Oswald', sans-serif;
+      font-weight: 400;
+      font-size: 56px;
+      line-height: 0.785;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    @media (min-width: 768px) {
+      .SectionGridCarousel .section-title h2 { font-size: 120px; }
+    }
+
+    .SectionGridCarousel .section-see-all {
+      grid-column: 4 / 7;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      text-align: right;
+      padding-bottom: 4px;
+    }
+    @media (min-width: 768px) {
+      .SectionGridCarousel .section-see-all {
+        grid-column: 10 / 13;
+      }
+    }
+
+    /* SimpleSlider */
+    .SimpleSlider {
+      width: 100%;
+      grid-column: 1 / 7;
+      overflow: hidden;
+      cursor: var(--cursor-move);
+      user-select: none;
+    }
+    @media (min-width: 768px) {
+      .SimpleSlider {
+        grid-column: 2 / 12;
+      }
+    }
+    .SimpleSlider-track {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: 8px;
+      width: max-content;
+      will-change: transform;
+    }
+    @media (min-width: 768px) {
+      .SimpleSlider-track { gap: 24px; }
+    }
+    .SimpleSlider-group {
+      flex: none;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      gap: 8px;
+    }
+    @media (min-width: 768px) {
+      .SimpleSlider-group {
+        width: auto;
+        max-width: none;
+        display: grid;
+        grid-template-columns: repeat(2, 240px);
+        grid-template-rows: repeat(2, 240px);
+        gap: 16px;
+        align-content: stretch;
+      }
+    }
+
+    /* App Card — 锐角建筑感画廊卡片（统一去紫光圆角，契合浅色编辑画廊） */
+    .AppCard {
+      position: relative;
+      border-radius: 0;
+      overflow: hidden;
+      flex: none;
+      color: #fff;
+      width: 170px;
+      height: 170px;
+      border: 1px solid rgba(11, 12, 16, 0.08);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.25s ease;
+    }
+    .AppCard:hover {
+      transform: translateY(-4px);
+      border-color: rgba(11, 12, 16, 0.28);
+      box-shadow: 0 18px 42px rgba(11, 12, 16, 0.1);
+    }
+    @media (min-width: 768px) {
+      .AppCard {
+        width: 100%;
+        height: 100%;
+        min-height: 240px;
+      }
+    }
+    .AppCard-preview {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 0;
+      overflow: hidden;
+      background: rgba(0,0,0,0.3);
+    }
+    .AppCard-preview img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .AppCard:hover .AppCard-preview img {
+      transform: scale(1.12);
+    }
+
+    .AppCard-category {
+      display: block;
+      position: absolute; top: 12px; left: 12px; z-index: 10;
+    }
+
+    .AppCard-content {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 36px 14px 14px;
+      background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.5) 55%, transparent 100%);
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .AppCard-content-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .AppCard-name {
+      font-family: 'Bebas Neue', 'Oswald', sans-serif;
+      font-weight: 400;
+      font-size: 26px;
+      line-height: 1;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    @media (min-width: 1024px) {
+      .AppCard-name { font-size: 30px; }
+    }
+    .AppCard-desc {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      line-height: 14px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      max-width: 22em;
+    }
+
+    /* Category pill */
+    .pill {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px; font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1.2px; line-height: 14px;
+      color: #fff;
+      background: rgba(255,255,255,0.3);
+      border-radius: 8px;
+      padding: 5px 8px;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Card glow frame — suppressed; hover glow via box-shadow on .AppCard */
+    .AppCard-frame { display: none; }
+
+    /* 功能卡片：复用透明品牌配图，底色按内容配置。 */
+    .SimpleSlider .AppCard { width: 240px; height: 240px; color: #18252d; }
+    .SimpleSlider .AppCard-preview { background: var(--card-background); }
+    .SimpleSlider .AppCard-preview img[src*="/chengyin-illustrations/"] {
+      inset: 30px 24px 58px; width: calc(100% - 48px); height: calc(100% - 88px);
+      padding: 0; background: transparent; object-fit: contain;
+    }
+    .SimpleSlider .AppCard:hover .AppCard-preview img { transform: scale(1.05); }
+    .SimpleSlider .AppCard-content { padding: 0 14px 14px; background: none; }
+    .SimpleSlider .AppCard-name { color: #18252d; white-space: nowrap; }
+    .SimpleSlider .AppCard-desc { color: #293b46; white-space: nowrap; max-width: none; }
+    .SimpleSlider .pill { color: #18252d; background: rgba(255,255,255,0.35); }
+
+    /* ===== Discover Apps ===== */
+    .SectionGridCarousel {
+      background: #eef2f7 !important;
+      color: #0b0c10 !important;
+    }
+    .SectionGridCarousel .section-title,
+    .SectionGridCarousel .section-title h2,
+    .SectionGridCarousel .UILink { color: #0b0c10 !important; }
+    .SectionDiscoverApps {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+      padding: 96px 0 160px;
+      color: #0b0c10;
+      background: #f4f6fa;
+      overflow: hidden;
+    }
+    @media (min-width: 1024px) {
+      .SectionDiscoverApps {
+        min-height: 80svh;
+      }
+    }
+
+    .Discover-background {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+    }
+    .Discover-background::before,
+    .Discover-background::after {
+      content: "";
+      position: absolute;
+      width: calc(2530 / 1440 * 100vw);
+      height: 96px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      filter: blur(8px);
+    }
+    .Discover-background::before {
+      top: -48px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0) 100%);
+    }
+    .Discover-background::after {
+      display: none;
+    }
+
+    .Discover-inner {
+      grid-column: 1 / -1;
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+      position: relative;
+      z-index: 2;
+    }
+    @media (min-width: 1024px) {
+      .Discover-inner { gap: 96px; }
+    }
+
+    .Discover-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .Discover-group:nth-child(2n) .Discover-duplicated {
+      animation-direction: reverse;
+    }
+
+    .Discover-marquee {
+      display: flex;
+      overflow: hidden;
+      margin: 4px 0;
+    }
+    @media (min-width: 1024px) {
+      .Discover-marquee { margin: 16px 0; }
+    }
+
+    .Discover-duplicated {
+      flex: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: max-content;
+      will-change: transform;
+    }
+    @media (min-width: 1024px) {
+      .Discover-duplicated {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 0;
+        animation: marquee-scroll 48s linear infinite;
+      }
+    }
+
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .Discover-label {
+      flex: none;
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 16px;
+      font-family: "HarmonyOS Sans SC", "PingFang SC", sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      text-transform: none;
+      line-height: 1.15;
+      color: #000;
+      white-space: nowrap;
+    }
+    @media (min-width: 768px) {
+      .Discover-label { font-size: 88px; }
+    }
+    @media (min-width: 1024px) {
+      .Discover-label {
+        font-size: clamp(72px, 8vw, 120px);
+        margin-right: 48px;
+      }
+    }
+
+    .Discover-label .label {
+      position: relative;
+      overflow: hidden;
+      line-height: 1.15;
+    }
+    .Discover-label .label .label__inner {
+      display: block;
+      position: relative;
+    }
+    .Discover-label .label .label__inner--clone {
+      display: none;
+    }
+
+    .Discover-thumb {
+      position: relative;
+      display: none;
+      aspect-ratio: 1;
+      border-radius: 16px;
+      overflow: hidden;
+      width: 0.785em;
+      height: 0.785em;
+    }
+    @media (min-width: 1024px) {
+      .Discover-thumb { display: block; }
+    }
+    .Discover-thumb img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    /* ===== Footer ===== */
+    .MainFooter {
+      position: relative;
+      color: #fff;
+      background: #000;
+      overflow: hidden;
+      min-height: 100svh;
+    }
+    .Footer-canvas {
+      position: absolute;
+      width: 100%; height: 100%;
+      inset: 0;
+      pointer-events: none;
+      user-select: none;
+    }
+    .Footer-canvas canvas {
+      pointer-events: none;
+      position: absolute;
+      width: 100%; height: 100%;
+    }
+    .Footer-bg {
+      position: absolute;
+      width: 100%; bottom: 0;
+      z-index: 0;
+    }
+    .Footer-bg picture,
+    .Footer-bg img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .Footer-content {
+      position: relative;
+      z-index: 2;
+      padding-top: 48px;
+    }
+    .Footer-columns {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding: 88px 24px 22px;
+    }
+    @media (min-width: 768px) {
+      .Footer-columns {
+        flex-direction: row;
+        gap: 24px;
+        justify-content: flex-end;
+        padding: 80px 32px 18px;
+      }
+    }
+    .Footer-col {
+      min-width: 0;
+    }
+    @media (min-width: 768px) {
+      .Footer-col { width: calc(100% / 6 * 2); }
+    }
+    .Footer-col h4 {
+      font-family: 'Bebas Neue', 'Oswald', sans-serif;
+      font-size: 26px;
+      font-weight: 400;
+      text-transform: uppercase;
+      line-height: 1;
+      color: #fff;
+      margin-bottom: 22px;
+    }
+    .Footer-col ul {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    @media (min-width: 768px) {
+      .Footer-col ul { gap: 16px; }
+    }
+    .Footer-col li a {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      line-height: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #fff;
+      display: inline-block;
+      transition: opacity 0.2s;
+    }
+    .Footer-col li a:hover { opacity: 0.7; }
+
+    .Footer-bottom {
+      position: relative;
+      z-index: 2;
+      padding: 24px 24px 22px;
+      border-top: 0;
+    }
+    .Footer-bottom-inner {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: #fff;
+    }
+    .Footer-bottom-inner a { color: #fff; }
+    .Footer-bottom-inner a:hover { color: #fff; }
+    @media (min-width: 768px) {
+      .Footer-bottom-inner { flex-direction: row; gap: 24px; }
+    }
+
+    .Footer-brand-stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      aspect-ratio: 3.8 / 1;
+      min-height: 240px;
+      display: grid;
+      place-items: center;
+      overflow: visible;
+    }
+    .Footer-big-word {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -45%);
+      font-family: 'Bebas Neue', 'Oswald', sans-serif;
+      font-size: clamp(120px, 26vw, 420px);
+      line-height: 0.78;
+      text-transform: uppercase;
+      color: #fff;
+      opacity: 0.96;
+      white-space: nowrap;
+      animation: footer-float 7s ease-in-out infinite;
+      text-shadow: 0 0 34px rgba(137, 208, 255, 0.32), 0 0 80px rgba(137, 208, 255, 0.12);
+    }
+    .Footer-orbit {
+      position: absolute;
+      width: 56vw;
+      max-width: 760px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 50%;
+      transform: rotateX(66deg) rotateZ(0deg);
+      animation: footer-orbit 12s linear infinite;
+    }
+    .Footer-orbit::before,
+    .Footer-orbit::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 28px rgba(137,208,255,0.95), 0 0 60px rgba(137,208,255,0.4);
+    }
+    .Footer-orbit::before { top: 8%; left: 22%; }
+    .Footer-orbit::after { bottom: 12%; right: 18%; }
+
+    /* Second orbit ring (outer) */
+    .Footer-orbit-outer {
+      position: absolute;
+      width: 72vw;
+      max-width: 980px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 50%;
+      transform: rotateX(66deg) rotateZ(45deg);
+      animation: footer-orbit 18s linear infinite reverse;
+    }
+    .Footer-orbit-outer::before {
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(137,208,255,0.6);
+      box-shadow: 0 0 20px rgba(137,208,255,0.6);
+      top: 65%;
+      left: 10%;
+    }
+    @keyframes footer-float {
+      0%, 100% { transform: translate(-50%, -45%) scale(1); }
+      50% { transform: translate(-50%, -49%) scale(1.015); }
+    }
+    @keyframes footer-orbit {
+      from { transform: rotateX(66deg) rotateZ(0deg); }
+      to { transform: rotateX(66deg) rotateZ(360deg); }
+    }
+
+    /* ===== Carousel Thumbnails ===== */
+    .Hero-thumb {
+      width: 48px; height: 48px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      overflow: hidden;
+      padding: 0;
+      background: none;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s ease-in-out;
+      flex: none;
+      box-shadow: 0 0 0 0 rgba(255,255,255,0.70);
+    }
+    .Hero-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .Hero-thumb.active {
+      border-color: #fff;
+      box-shadow: 0 0 24px 0 rgba(255,255,255,0.70);
+    }
+    #heroThumbnails {
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    /* ===== Prism Card (3D name background) ===== */
+    .Hero-prism {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+      perspective: 1000px;
+    }
+    .Hero-prism-inner {
+      width: 100%; height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+    }
+    .Hero-prism-face {
+      position: absolute;
+      inset: -4px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+      backdrop-filter: blur(4px);
+      transform: translateZ(-8px);
+    }
+    .Hero-prism-face:nth-child(2) {
+      transform: translateZ(-16px);
+      background: rgba(255,255,255,0.03);
+    }
+    .Hero-prism-face:nth-child(3) {
+      transform: translateZ(-24px);
+      background: rgba(255,255,255,0.01);
+    }
+
+    /* ===== Section Transitions（优化为高工艺快启缓停曲线与克制位移） ===== */
+    .section-reveal {
+      --scroll-float: 0px;
+      opacity: 0;
+      transform: translateY(calc(24px + var(--scroll-float)));
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .section-reveal.visible {
+      opacity: 1;
+      transform: translateY(var(--scroll-float));
+    }
+    .section-reveal-left {
+      opacity: 0;
+      transform: translateX(-28px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .section-reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .section-reveal-right {
+      opacity: 0;
+      transform: translateX(28px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .section-reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .section-reveal-scale {
+      opacity: 0;
+      transform: scale(0.96);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .section-reveal-scale.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Footer gradient overlay fix */
+    .Footer-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #000 0%, transparent 30%, transparent 70%, #000 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 767px) {
+      .mobile-hidden { display: none !important; }
+      .Header-nav { display: none; }
+      .Header-logo { position: relative; transform: none; left: auto; }
+      .Header-inner { justify-content: space-between; }
+
+      .Hero-side-buttons { display: none; }
+      .Hero-see-all { grid-column: 1 / 7; }
+      .Hero-right-col { grid-column: 1 / 7; }
+
+      .Spotlight-featured-card { grid-column: 1 / 7; }
+      .Spotlight-featured-card .card-wrap { transform: none; scale: 0.8; }
+
+      .SectionGridCarousel .section-title { grid-column: 1 / 7; }
+      .SectionGridCarousel .section-see-all { display: none; }
+
+      .AppCard {
+        display: flex;
+        flex-direction: row;
+        gap: 14px;
+        max-width: none;
+        width: auto;
+      }
+    }
+    @media (min-width: 768px) {
+      .desktop-only { display: block; }
+    }
+  </style>
+  <link rel="stylesheet" href="/site-shell.css" />
+  <script src="/webgl-check.js"></script>
+  <meta property="og:url" content="https://chein.ink/" />
+</head>
+<body>
+  <div class="cy-cosmos" style="position:fixed;inset:0;pointer-events:none;z-index:3;"></div>
+
+<main class="page-wrap">
+
+  <h1 class="cy-sr-only">城瘾 · 把城市变成一场真人解谜游戏</h1>
+
+  <!-- ===== HEADER ===== -->
+  <!-- ===== HERO SECTION ===== -->
+  <div class="SectionHomepageHero" id="heroSection">
+    <!-- Canvas backgrounds -->
+    <div class="Hero-canvas-bg" id="heroCanvas">
+      <canvas id="heroCanvasRender" width="3024" height="1724"></canvas>
+      <canvas id="heroCanvasInteraction" width="3024" height="1724"></canvas>
+    </div>
+
+    <!-- Content Grid -->
+    <div class="Hero-content-grid">
+      <!-- HOT Badge -->
+      <div class="Hero-hot-badge">
+        <svg width="21" height="28" viewBox="0 0 21 28" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="width:auto;height:calc(25/32*1em);" aria-hidden="true">
+          <path d="M19.7555 17.4308L19.5958 16.3127L18.8754 17.1826C18.3672 17.7962 17.9075 18.2364 17.2756 18.3954C16.5205 18.594 15.9116 18.46 15.4278 17.9334C14.9387 17.4011 14.8756 16.7935 15.2049 16.2037C15.571 15.5722 16.0253 14.9956 16.554 14.4913L16.5578 14.4876L16.5895 14.4567C17.322 13.7432 18.144 12.9425 18.5393 11.8229C19.1695 10.0364 18.6416 8.45118 17.5978 7.08141C17.4115 6.83701 17.1896 6.59854 16.9752 6.368C16.8805 6.26624 16.7873 6.16602 16.6992 6.06752L16.1689 5.47458L15.8646 6.20954C15.5922 6.86724 15.249 7.1949 14.7349 7.32342C13.75 7.573 12.6026 6.91755 12.0591 5.72381C11.5066 4.50978 11.5556 3.44253 12.0607 2.54333L12.448 1.84149L11.7887 2.29036C11.4439 2.52824 10.2918 3.33152 9.39866 4.50978C7.9682 6.45372 7.20791 9.03748 7.18639 11.9342L7.18561 12.5286L7.44317 12.0261C7.67898 11.5674 7.94116 11.2078 8.23686 10.9387L8.23687 10.9387L8.24454 10.9319C9.20825 10.0755 10.6395 10.5762 10.9001 11.8714C11.1173 12.8882 10.8605 13.9083 10.1389 14.723C9.76531 15.1358 9.31806 15.3969 8.89519 15.6005C8.94186 15.7039 9.00967 15.8018 9.10571 15.8883C9.61083 16.3392 9.81837 16.8713 9.74402 17.4692C9.63737 18.3551 8.87347 19.0078 7.91644 19.0031C6.83412 18.9978 5.97518 18.2155 5.86124 17.1211C5.78513 16.4006 6.02725 15.8625 6.68477 15.2742C6.06242 15.1049 5.28543 15.1687 4.54855 15.6266C2.88613 16.6632 2.24485 18.8755 2.21142 21.1526C2.17828 23.4136 2.74261 25.4594 3.89335 26.8472C4.46866 27.541 5.17134 28 6.02054 28H14.9779C16.4447 28 17.5375 27.4542 18.4229 26.5451C19.3096 25.6347 19.9514 24.3351 20.018 22.8335C20.086 21.2989 19.8739 19.6524 19.7555 17.4308Z"/>
+        </svg>
+        <span class="font-manuka text-32 leading-tighter" style="letter-spacing:0.02em;">HOT</span>
+      <span class="uppercase font-sans text-16 tracking-wide">城市主题 · ¥29.9 起</span>
+      </div>
+
+      <!-- App Name with Prism Background -->
+      <div class="Hero-app-name">
+        <div class="Hero-prism" aria-hidden="true">
+          <div class="Hero-prism-inner">
+            <div class="Hero-prism-face"></div>
+            <div class="Hero-prism-face"></div>
+            <div class="Hero-prism-face"></div>
+          </div>
+        </div>
+        <h2><span id="heroAppName">上海像一部旧电影</span></h2>
+      </div>
+
+      <!-- Description + CTA -->
+      <div class="Hero-description">
+        <p><span>老屠宰场、邮政大楼、仓库和纺织厂房组成四个镜头。不是历史考试，只需要认真看一眼城市留下的结构。</span></p>
+
+        <!-- Launch Button -->
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;">
+        <a class="UIBtn primary big self-start m-auto md:m-0" href="/topics.html">
+          <span class="UIBtn-glow">
+            <svg viewBox="0 0 188 74" width="188" height="74">
+              <defs>
+                <filter id="btn-glow-blur"><feGaussianBlur stdDeviation="4"/></filter>
+                <filter id="btn-glow-shadow">
+                  <feGaussianBlur in="SourceAlpha" stdDeviation="20"/>
+                  <feOffset dx="0" dy="0"/>
+                  <feComponentTransfer><feFuncA type="linear" slope="1"/></feComponentTransfer>
+                  <feFlood flood-color="white" flood-opacity="0.5"/>
+                  <feComposite operator="in" in2="SourceAlpha"/>
+                  <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <linearGradient id="btn-glow-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="10%"  stop-color="#A281FF"/>
+                  <stop offset="33%"  stop-color="#EB8280"/>
+                  <stop offset="66%"  stop-color="#EBBF9A"/>
+                  <stop offset="90%"  stop-color="#89D0FF"/>
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="188" height="74" rx="16" fill="none" stroke="url(#btn-glow-gradient)" stroke-width="1" filter="url(#btn-glow-blur)"/>
+              <rect x="0" y="0" width="188" height="74" rx="16" fill="none" stroke="url(#btn-glow-gradient)" stroke-width="1" filter="url(#btn-glow-shadow)"/>
+              <rect x="0" y="0" width="188" height="74" rx="16" fill="none" stroke="url(#btn-glow-gradient)" stroke-width="1.5"/>
+            </svg>
+          </span>
+          <span class="UIBtn-inner" style="background:#fff;border-radius:16px;color:#000;">
+            <span class="flex items-center gap-1.5">
+              <span class="label-wrapper">
+                <span class="label-inner label-inner--main">探索主题</span>
+                <span class="label-inner label-inner--clone" aria-hidden="true">探索主题</span>
+              </span>
+            </span>
+          </span>
+        </a>
+        <a href="/labs.html" style="display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;border:1px solid rgba(255,255,255,0.28);background:rgba(0,0,0,0.35);backdrop-filter:blur(10px);color:#fff;font-size:14px;font-weight:500;text-decoration:none;transition:border-color 0.2s,background 0.2s;" onmouseover="this.style.borderColor='#fff';this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.28)';this.style.background='rgba(0,0,0,0.35)'">3D 互动实验场 →</a>
+        </div>
+      </div>
+
+      <!-- Right Column: See All + Thumbnails -->
+      <div class="Hero-right-col">
+        <a class="UILink" href="/topics.html">
+          <span class="flex items-center gap-1.5">
+            <span class="UILink-inner"><span>浏览全部主题</span></span>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 12 12" style="width:1em;height:1em;" aria-hidden="true">
+              <path fill="currentColor" d="M10.5 5.134a1 1 0 0 1 0 1.732l-6 3.464A1 1 0 0 1 3 9.464V2.536a1 1 0 0 1 1.5-.866l6 3.464Z"/>
+            </svg>
+          </span>
+        </a>
+        <!-- Thumbnail Buttons (Carousel) -->
+        <div class="flex gap-8" id="heroThumbnails">
+          <button class="Hero-thumb active" data-index="0">
+            <img decoding="async" loading="lazy" src="/assets/preset-life/00-prologue.thumb.webp" width="44" height="44" alt="预制人生" />
+          </button>
+          <button class="Hero-thumb" data-index="1">
+            <img decoding="async" loading="lazy" src="/assets/city-stories/night-walk.thumb.webp" width="44" height="44" alt="那一夜，我们一起当警察" />
+          </button>
+          <button class="Hero-thumb" data-index="2">
+            <img decoding="async" loading="lazy" src="/assets/chengyin-illustrations/b09.thumb.webp" width="44" height="44" alt="暗长安" />
+          </button>
+          <button class="Hero-thumb" data-index="3">
+            <img decoding="async" loading="lazy" src="/assets/preset-life/05-fate.thumb.webp" width="44" height="44" alt="浮生若梦" />
+          </button>
+          <button class="Hero-thumb" data-index="4">
+            <img decoding="async" loading="lazy" src="/assets/case-detective/shanghai-native-quarter.thumb.webp" width="44" height="44" alt="百年老店" />
+          </button>
+          <button class="Hero-thumb" data-index="5">
+            <img decoding="async" loading="lazy" src="/assets/chengyin-illustrations/b02.thumb.webp" width="44" height="44" alt="人间技艺课" />
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SPOTLIGHT SECTION ===== -->
+  <section class="SectionSpotlight" id="spotlightSection">
+    <!-- Background 3D card grid -->
+    <div class="Spotlight-bg-grid">
+      <div class="grid-wrap">
+        <div class="Spotlight-bg-card" style="translate:none;rotate:none;scale:none;opacity:0.2;transform-origin:50% 50%;transform:translate(-100%,-100%) translate3d(0px,0px,-500px) rotateY(20deg);">
+          <div class="card-inner-wrap">
+            <div class="card-inner" style="transform:perspective(800px) rotateX(7.5deg) rotateY(-15deg) rotateZ(2.5deg);">
+              <img decoding="async" src="/assets/case-detective/shanghai-native-quarter.jpg" alt="" loading="lazy" />
+            </div>
+          </div>
+        </div>
+        <div class="Spotlight-bg-card" style="translate:none;rotate:none;scale:none;opacity:0.4;transform-origin:50% 50%;transform:translate(0%,-40%) translate3d(0px,0px,-350px) rotateY(-25deg);">
+          <div class="card-inner-wrap">
+            <div class="card-inner" style="transform:perspective(800px) rotateX(7.5deg) rotateY(-15deg) rotateZ(2.5deg);">
+              <img decoding="async" src="/assets/case-citywalk/nanjing-road-pedestrians.jpg" alt="" loading="lazy" />
+            </div>
+          </div>
+        </div>
+        <div class="Spotlight-bg-card" style="translate:none;rotate:none;scale:none;opacity:0.2;transform-origin:50% 50%;transform:translate(-60%,20%) translate3d(0px,0px,-250px) rotateY(15deg);">
+          <div class="card-inner-wrap">
+            <div class="card-inner" style="transform:perspective(800px) rotateX(7.5deg) rotateY(-15deg) rotateZ(2.5deg);">
+              <img decoding="async" src="/assets/case-game/chapter-02-photo-check.jpg" alt="" loading="lazy" />
+            </div>
+          </div>
+        </div>
+        <div class="Spotlight-bg-card" style="translate:none;rotate:none;scale:none;opacity:0.3;transform-origin:50% 50%;transform:translate(20%,-60%) translate3d(0px,0px,-450px) rotateY(-20deg);">
+          <div class="card-inner-wrap">
+            <div class="card-inner" style="transform:perspective(800px) rotateX(7.5deg) rotateY(-15deg) rotateZ(2.5deg);">
+              <img decoding="async" src="/assets/case-citywalk/nanjing-side-street.jpg" alt="" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="Spotlight-content">
+      <div class="Spotlight-text section-reveal-left">
+        <img decoding="async" loading="lazy" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='213' height='38' viewBox='0 0 213 38'%3E%3Ctext x='0' y='30' font-family='Bebas Neue' font-size='28' fill='%23000' text-transform='uppercase'%3E城瘾 SPOTLIGHT%3C/text%3E%3C/svg%3E" alt="城瘾 Spotlight" style="width:213px;height:38px;" />
+        <h2>城瘾聚光灯</h2>
+        <div class="desc">
+          <p>选择城市主题，沿真实地点推进章节、任务和打卡；可以独自探索，也可以与俱乐部成员共同参与。</p>
+          <p>支持网页端在线选购主题、开通 30 天通行证（¥39），并与城瘾微信小程序、App 实时同步订单与探索足迹。</p>
+        </div>
+      </div>
+      <div class="Spotlight-featured-card section-reveal-right">
+        <div class="card-wrap">
+          <div class="card-glow"></div>
+          <div class="card-bg"></div>
+          <img decoding="async" loading="lazy" src="/assets/case-detective/shanghai-native-quarter.jpg" alt="真实城市主题探索" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REALITY vs GAME LAYER INTERACTIVE SLIDER (浅色编辑画廊衔接) ===== -->
+  <section id="realityLayerSection" style="position:relative;z-index:5;background:#f4f6fa;color:#0b0c10;padding:88px 24px 96px;border-top:1px solid rgba(11,12,16,.08);">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:28px;">
+        <div>
+          <p style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.14em;color:rgba(11,12,16,.48);margin:0 0 10px;">REALITY OS · 虚实融合图层</p>
+          <h2 style="font-family:'HarmonyOS Sans SC',sans-serif;font-size:clamp(28px,4vw,46px);font-weight:400;line-height:1.22;margin:0;color:#0b0c10;">同一条街道，开启城瘾后的另一个世界</h2>
+        </div>
+        <p style="max-width:420px;color:rgba(11,12,16,.62);font-size:14px;line-height:1.7;margin:0;">拖动下方滑块：左侧是日常实景街区，右侧是接入城瘾现实游戏主板后的任务点位、空间扫描线与商家核销节点。</p>
+      </div>
+
+      <div id="realityStage" style="position:relative;width:100%;aspect-ratio:16/9;max-height:540px;border-radius:0;overflow:hidden;user-select:none;background:#09090d;color:#fff;">
+        <!-- 底层：普通现实街景 -->
+        <img decoding="async" loading="lazy" src="/assets/case-citywalk/shanghai-night-street.jpg" alt="现实城市街景" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(0.75) brightness(0.85);" />
+        <span style="position:absolute;left:18px;top:18px;z-index:2;padding:5px 10px;border-radius:6px;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.2);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.08em;">REALITY · 普通街景</span>
+
+        <!-- 上层：城瘾游戏 HUD 图层（按 --split 裁切） -->
+        <div id="gameLayerOverlay" style="position:absolute;inset:0;clip-path:inset(0 0 0 50%);">
+          <img decoding="async" loading="lazy" src="/assets/case-citywalk/shanghai-night-street.jpg" alt="城瘾游戏图层" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.18) saturate(1.35) hue-rotate(-8deg);" />
+          <!-- 空间扫描网格 -->
+          <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(162,129,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(137,208,255,.16) 1px,transparent 1px);background-size:48px 48px;"></div>
+          <span style="position:absolute;right:18px;top:18px;padding:5px 10px;border-radius:6px;background:#fff;color:#000;font-family:'DM Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.08em;">CHEIN GAME LAYER · ONLINE</span>
+
+          <!-- AR 空间节点标记 -->
+          <div style="position:absolute;left:58%;top:32%;padding:10px 14px;border-radius:8px;background:rgba(0,0,0,.78);border:1px solid rgba(162,129,255,.85);backdrop-filter:blur(8px);max-width:220px;">
+            <div style="font-family:'DM Mono',monospace;font-size:10px;color:#A281FF;letter-spacing:.1em;">NODE #02 · 50M CHECK-IN</div>
+            <div style="font-size:14px;font-weight:600;margin-top:2px;">街头暗号 · 解锁隐藏章节</div>
+            <div style="font-size:11px;color:rgba(255,255,255,.6);margin-top:2px;">到达门店出示核销码领取限定徽章</div>
+          </div>
+          <div style="position:absolute;left:72%;top:64%;padding:8px 12px;border-radius:8px;background:rgba(0,0,0,.78);border:1px solid rgba(137,208,255,.85);backdrop-filter:blur(8px);">
+            <div style="font-family:'DM Mono',monospace;font-size:10px;color:#89D0FF;">MERCHANT PERK · 合作据点</div>
+            <div style="font-size:13px;font-weight:600;">特调饮品 8 折核销</div>
+          </div>
+          <!-- 底部 HUD 遥测条 -->
+          <div style="position:absolute;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-radius:6px;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.16);font-family:'DM Mono',monospace;font-size:11px;color:rgba(255,255,255,.8);">
+            <span>MISSION: NIGHT WALK SHANGHAI</span>
+            <span>31.2304°N · 121.4737°E · +120 XP</span>
+          </div>
+        </div>
+
+        <!-- 分割线与拖动控制 -->
+        <div id="realityDivider" style="position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;box-shadow:0 0 16px rgba(162,129,255,.9);pointer-events:none;z-index:4;">
+          <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:12px;font-weight:700;box-shadow:0 4px 18px rgba(0,0,0,.6);">↔</div>
+        </div>
+        <input id="realitySlider" type="range" min="5" max="95" value="50" aria-label="拖动对比现实街景与城瘾游戏图层" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:5;margin:0;" />
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;">
+        <a href="/topics.html" style="padding:12px 24px;border-radius:999px;background:#0b0c10;color:#fff;font-weight:500;font-size:14px;text-decoration:none;">探索全部游戏与主题 →</a>
+        <a href="/labs.html" style="padding:12px 24px;border-radius:999px;border:1px solid rgba(11,12,16,.24);color:#0b0c10;font-weight:500;font-size:14px;text-decoration:none;">全屏体验 8 款 3D 游戏</a>
+        <a href="/pass.html" style="padding:12px 24px;border-radius:999px;border:1px solid rgba(11,12,16,.24);color:#0b0c10;font-weight:500;font-size:14px;text-decoration:none;">查看 30 天通行证 ¥39</a>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var slider = document.getElementById('realitySlider');
+        var overlay = document.getElementById('gameLayerOverlay');
+        var divider = document.getElementById('realityDivider');
+        if (!slider || !overlay || !divider) return;
+        function sync() {
+          var v = slider.value + '%';
+          overlay.style.clipPath = 'inset(0 0 0 ' + v + ')';
+          divider.style.left = v;
+        }
+        slider.addEventListener('input', sync);
+        sync();
+      })();
+    </script>
+  </section>
+
+  <!-- ===== APPS SECTION (Grid Carousel) ===== -->
+  <section class="SectionGridCarousel" id="appsSection">
+    <div class="section-title">
+      <svg viewBox="0 0 24 25" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="width:auto;height:calc(25/32*1em);font-size:32px;" aria-hidden="true">
+        <path d="M5.60516 11.5815L3.12005 10.5547L4.6107 9.06924C4.61104 9.0689 4.61139 9.06856 4.61173 9.06822C4.86186 8.82201 5.16099 8.63049 5.48999 8.50606C5.81945 8.38146 6.17149 8.32693 6.52346 8.34601L6.52504 8.34609L7.71739 8.40729L8.00946 8.42228L8.18392 8.18756C10.6405 4.88261 14.97 1.48831 22.5986 0.553409L22.6037 0.552739C22.7159 0.537923 22.83 0.549131 22.937 0.585451C23.0441 0.621769 23.1411 0.682174 23.2206 0.76181C23.3001 0.841438 23.3599 0.93814 23.3955 1.04431C23.4312 1.15047 23.4417 1.26334 23.4264 1.37416L23.4263 1.37415L23.4252 1.38271C22.4948 8.98507 19.0921 13.2958 15.7655 15.7438L15.5273 15.9191L15.5438 16.2143L15.6102 17.4022C15.6102 17.4027 15.6102 17.4031 15.6102 17.4036C15.6278 17.7538 15.5715 18.1038 15.445 18.4311C15.3184 18.7589 15.1241 19.0567 14.8747 19.3052L14.8746 19.3052L13.3871 20.7875L12.3591 18.3171L12.153 17.8219L11.6541 18.0188C10.8366 18.3415 9.99473 18.5989 9.13634 18.7887C9.13575 18.7888 9.13517 18.7889 9.13459 18.789L8.91641 18.8358L5.08382 15.0144L5.13154 14.7982C5.13157 14.7981 5.1316 14.7979 5.13163 14.7978C5.32203 13.9422 5.58038 13.1031 5.90425 12.2883L6.10338 11.7874L5.60516 11.5815ZM13.5907 21.2768L13.5899 21.2748L13.5907 21.2768ZM2.21422 20.1982L2.98597 19.5816L2.05353 19.2556C1.63113 19.1078 1.1861 19.0412 0.741753 19.0574C1.00843 18.5801 1.3789 18.0672 1.85218 17.757C2.14914 17.5624 2.47849 17.4529 2.85612 17.4738C3.13891 17.4894 3.47645 17.5799 3.87271 17.7996C3.64868 18.048 3.46206 18.329 3.31981 18.634C3.09545 19.1149 2.98778 19.6419 3.00559 20.1721L3.00565 20.1737C3.01262 20.3644 3.09175 20.5186 3.22958 20.6537C3.03442 20.7259 2.83303 20.8033 2.67833 20.886C2.2591 21.1082 1.90578 21.5684 1.7165 22.2452C1.52921 22.9148 1.52344 23.7434 1.70739 24.5607C1.89133 25.3781 2.25464 26.1358 2.75597 26.659C3.24794 27.173 3.86893 27.4469 4.55374 27.4633C4.62913 27.4649 4.70459 27.4637 4.77998 27.4595L4.78057 27.5718V18.7051L4.77998 18.7034L3.09386 17.9627L2.21422 20.1982ZM5.29427 27.4577L5.83522 27.4179C6.64204 27.3551 7.1467 26.5001 7.32405 25.2477C7.50281 23.986 7.35222 22.4028 6.88855 20.9734L6.88716 20.9694C6.64204 20.2154 6.30506 19.2376 5.85708 18.431L5.29427 18.7228V27.4577ZM4.64519 3.90364C5.88854 3.90364 6.89678 2.89539 6.89678 1.65205C6.89678 0.408707 5.88854 -0.599539 4.64519 -0.599539C3.40185 -0.599539 2.3936 0.408707 2.3936 1.65205C2.3936 2.89539 3.40185 3.90364 4.64519 3.90364Z"/>
+      </svg>
+      <h2>城瘾应用</h2>
+    </div>
+    <div class="section-see-all">
+      <a class="UILink" href="/topics.html">
+        <span class="flex items-center gap-1.5">
+          <span class="UILink-inner"><span>浏览全部主题</span></span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 12 12" style="width:1em;height:1em;" aria-hidden="true">
+            <path fill="currentColor" d="M10.5 5.134a1 1 0 0 1 0 1.732l-6 3.464A1 1 0 0 1 3 9.464V2.536a1 1 0 0 1 1.5-.866l6 3.464Z"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+
+    <!-- Simple Slider (Draggable Carousel) -->
+    <div class="SimpleSlider" id="appsSlider">
+      <div class="SimpleSlider-track" id="appsSliderTrack">
+        <svg width="0" height="0" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="appCardGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="10%" stop-color="#A281FF"/>
+              <stop offset="33%" stop-color="#EB8280"/>
+              <stop offset="66%" stop-color="#EBBF9A"/>
+              <stop offset="90%" stop-color="#89D0FF"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="SimpleSlider-group" data-group="0">
+          <a class="AppCard reveal" href="/topics.html">
+            <div class="AppCard-preview">
+              <img decoding="async" src="/assets/chengyin-illustrations/ip-city-world.svg" alt="城市主题探索" loading="lazy" />
+              <span class="AppCard-category"><span class="pill">主题与章节</span></span>
+              <div class="AppCard-frame"><svg viewBox="0 0 330 206"><rect x="1" y="1" width="328" height="204" rx="8" fill="none" stroke="url(#appCardGradient)" stroke-width="2" opacity="0.95"/></svg></div>
+            </div>
+            <div class="AppCard-content">
+              <div class="AppCard-content-inner">
+                <div class="AppCard-name">城市主题探索</div>
+                <div class="AppCard-desc">沿真实地点推进主题、章节与任务。</div>
+              </div>
+            </div>
+          </a>
+          <a class="AppCard reveal" href="/topics.html">
+            <div class="AppCard-preview">
+              <img decoding="async" src="/assets/chengyin-illustrations/happy-bike.webp" alt="实时漫游" loading="lazy" />
+              <span class="AppCard-category"><span class="pill">路线与位置</span></span>
+              <div class="AppCard-frame"><svg viewBox="0 0 330 206"><rect x="1" y="1" width="328" height="204" rx="8" fill="none" stroke="url(#appCardGradient)" stroke-width="2" opacity="0.95"/></svg></div>
+            </div>
+            <div class="AppCard-content">
+              <div class="AppCard-content-inner">
+                <div class="AppCard-name">实时漫游</div>
+                <div class="AppCard-desc">查看附近地点、路线进度和当前任务。</div>
+              </div>
+            </div>
+          </a>
+          <a class="AppCard reveal" href="/apechain.html">
+            <div class="AppCard-preview">
+              <img decoding="async" src="/assets/chengyin-illustrations/route-core.svg" alt="地点打卡" loading="lazy" />
+              <span class="AppCard-category"><span class="pill">到点确认</span></span>
+              <div class="AppCard-frame"><svg viewBox="0 0 330 206"><rect x="1" y="1" width="328" height="204" rx="8" fill="none" stroke="url(#appCardGradient)" stroke-width="2" opacity="0.95"/></svg></div>
+            </div>
+            <div class="AppCard-content">
+              <div class="AppCard-content-inner">
+                <div class="AppCard-name">地点打卡</div>
+                <div class="AppCard-desc">到达地点后完成打卡与内容解锁。</div>
+              </div>
+            </div>
+          </a>
+          <a class="AppCard reveal" href="/apechain.html">
+            <div class="AppCard-preview">
+              <img decoding="async" src="/assets/chengyin-illustrations/b05.webp" alt="彩蛋收集" loading="lazy" />
+              <span class="AppCard-category"><span class="pill">探索反馈</span></span>
+              <div class="AppCard-frame"><svg viewBox="0 0 330 206"><rect x="1" y="1" width="328" height="204" rx="8" fill="none" stroke="url(#appCardGradient)" stroke-width="2" opacity="0.95"/></svg></div>
+            </div>
+            <div class="AppCard-content">
+              <div class="AppCard-content-inner">
+                <div class="AppCard-name">彩蛋收集</div>
+                <div class="AppCard-desc">在路线中发现并收集隐藏内容。</div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="SimpleSlider-group" data-group="1">
+          <a class="AppCard reveal" href="/apechain.html">
+            <div class="AppCard-preview">
+              <img decoding="async" src="/assets/chengyin-illustrations/b09.webp" alt="线索与提示" loading="lazy" />
+              <span class="AppCard-category"><span class="pill">任务辅助</span></span>
+              <div class="AppCard-frame"><svg viewBox="0 0 330 206"><rect x="1" y="1" width="328" height="204" rx="8" fill="none" stroke="url(#appCardGradient)" stroke-width="2" opacity="0.95"/></svg></div>
+            </div>
+            <div class="AppCard-content">
+              <div class="AppCard-content-inner">
+                <div class="AppCard-name">线索与提示</div>
+                <div class="AppCard-desc">围绕当前进度获得线索与提示。</div>
+              </div>
+            </div>
+          </a>
+          <a class="AppCard reveal" href="/build.html#club">
+            <div class="AppCard-preview">
+              <img decoding="async" src="/assets/chengyin-illustrations/ip-club-world.svg" alt="俱乐部" loading="lazy" />
+              <span class="AppCard-category"><span class="pill">同好组织</span></span>
+              <div class="AppCard-frame"><svg viewBox="0 0 330 206"><rect x="1" y="1" width="328" height="204" rx="8" fill="none" stroke="url(#appCardGradient)" stroke-width="2" opacity="0.95"/></svg></div>
+            </div>
+            <div class="AppCard-content">
+              <div class="AppCard-content-inner">
+                <div class="AppCard-name">俱乐部</div>
+                <div class="AppCard-desc">加入或创建俱乐部并组织主题活动。</div>
+              </div>
+            </div>
+          </a>
+          <a class="AppCard reveal" href="/build.html#club">
+            <div class="AppCard-preview">
+              <img decoding="async" src="/assets/chengyin-illustrations/b11.webp" alt="组队协作" loading="lazy" />
+              <span class="AppCard-category"><span class="pill">多人参与</span></span>
+              <div class="AppCard-frame"><svg viewBox="0 0 330 206"><rect x="1" y="1" width="328" height="204" rx="8" fill="none" stroke="url(#appCardGradient)" stroke-width="2" opacity="0.95"/></svg></div>
+            </div>
+            <div class="AppCard-content">
+              <div class="AppCard-content-inner">
+                <div class="AppCard-name">组队协作</div>
+                <div class="AppCard-desc">邀请伙伴共同参与城市探索。</div>
+              </div>
+            </div>
+          </a>
+          <a class="AppCard reveal" href="/merchant.html">
+            <div class="AppCard-preview">
+              <img decoding="async" src="/assets/chengyin-illustrations/b03.webp" alt="商家合作" loading="lazy" />
+              <span class="AppCard-category"><span class="pill">城市节点</span></span>
+              <div class="AppCard-frame"><svg viewBox="0 0 330 206"><rect x="1" y="1" width="328" height="204" rx="8" fill="none" stroke="url(#appCardGradient)" stroke-width="2" opacity="0.95"/></svg></div>
+            </div>
+            <div class="AppCard-content">
+              <div class="AppCard-content-inner">
+                <div class="AppCard-name">商家合作</div>
+                <div class="AppCard-desc">让真实商家成为主题与路线的一部分。</div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="SimpleSlider-group" data-group="2">
+          <a class="AppCard reveal" href="/apechain.html">
+            <div class="AppCard-preview">
+              <img decoding="async" src="/assets/chengyin-illustrations/b10.webp" alt="社区内容" loading="lazy" />
+              <span class="AppCard-category"><span class="pill">发现与分享</span></span>
+              <div class="AppCard-frame"><svg viewBox="0 0 330 206"><rect x="1" y="1" width="328" height="204" rx="8" fill="none" stroke="url(#appCardGradient)" stroke-width="2" opacity="0.95"/></svg></div>
+            </div>
+            <div class="AppCard-content">
+              <div class="AppCard-content-inner">
+                <div class="AppCard-name">社区内容</div>
+                <div class="AppCard-desc">围绕城市、主题与活动发布内容。</div>
+              </div>
+            </div>
+          </a>
+          <a class="AppCard reveal" href="/account.html">
+            <div class="AppCard-preview">
+              <img decoding="async" src="/assets/chengyin-illustrations/b12.webp" alt="成长等级" loading="lazy" />
+              <span class="AppCard-category"><span class="pill">探索记录</span></span>
+              <div class="AppCard-frame"><svg viewBox="0 0 330 206"><rect x="1" y="1" width="328" height="204" rx="8" fill="none" stroke="url(#appCardGradient)" stroke-width="2" opacity="0.95"/></svg></div>
+            </div>
+            <div class="AppCard-content">
+              <div class="AppCard-content-inner">
+                <div class="AppCard-name">成长等级</div>
+                <div class="AppCard-desc">持续记录参与和成长进度。</div>
+              </div>
+            </div>
+          </a>
+          <a class="AppCard reveal" href="/account.html">
+            <div class="AppCard-preview">
+              <img decoding="async" src="/assets/chengyin-illustrations/happy-star.webp" alt="徽章" loading="lazy" />
+              <span class="AppCard-category"><span class="pill">成就激励</span></span>
+              <div class="AppCard-frame"><svg viewBox="0 0 330 206"><rect x="1" y="1" width="328" height="204" rx="8" fill="none" stroke="url(#appCardGradient)" stroke-width="2" opacity="0.95"/></svg></div>
+            </div>
+            <div class="AppCard-content">
+              <div class="AppCard-content-inner">
+                <div class="AppCard-name">徽章</div>
+                <div class="AppCard-desc">完成探索后获得对应的成就记录。</div>
+              </div>
+            </div>
+          </a>
+          <a class="AppCard reveal" href="/pass.html">
+            <div class="AppCard-preview">
+              <img decoding="async" src="/assets/chengyin-illustrations/b07.webp" alt="优惠与奖励" loading="lazy" />
+              <span class="AppCard-category"><span class="pill">参与权益</span></span>
+              <div class="AppCard-frame"><svg viewBox="0 0 330 206"><rect x="1" y="1" width="328" height="204" rx="8" fill="none" stroke="url(#appCardGradient)" stroke-width="2" opacity="0.95"/></svg></div>
+            </div>
+            <div class="AppCard-content">
+              <div class="AppCard-content-inner">
+                <div class="AppCard-name">优惠与奖励</div>
+                <div class="AppCard-desc">查看并使用活动或商家提供的权益。</div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="SimpleSlider-group" data-group="3">
+          <a class="AppCard reveal" href="/topics.html">
+            <div class="AppCard-preview">
+              <img decoding="async" src="/assets/chengyin-illustrations/ip-city-world.svg" alt="城市主题探索" loading="lazy" />
+              <span class="AppCard-category"><span class="pill">主题与章节</span></span>
+              <div class="AppCard-frame"><svg viewBox="0 0 330 206"><rect x="1" y="1" width="328" height="204" rx="8" fill="none" stroke="url(#appCardGradient)" stroke-width="2" opacity="0.95"/></svg></div>
+            </div>
+            <div class="AppCard-content">
+              <div class="AppCard-content-inner">
+                <div class="AppCard-name">城市主题探索</div>
+                <div class="AppCard-desc">沿真实地点推进主题、章节与任务。</div>
+              </div>
+            </div>
+          </a>
+          <a class="AppCard reveal" href="/topics.html">
+            <div class="AppCard-preview">
+              <img decoding="async" src="/assets/chengyin-illustrations/happy-bike.webp" alt="实时漫游" loading="lazy" />
+              <span class="AppCard-category"><span class="pill">路线与位置</span></span>
+              <div class="AppCard-frame"><svg viewBox="0 0 330 206"><rect x="1" y="1" width="328" height="204" rx="8" fill="none" stroke="url(#appCardGradient)" stroke-width="2" opacity="0.95"/></svg></div>
+            </div>
+            <div class="AppCard-content">
+              <div class="AppCard-content-inner">
+                <div class="AppCard-name">实时漫游</div>
+                <div class="AppCard-desc">查看附近地点、路线进度和当前任务。</div>
+              </div>
+            </div>
+          </a>
+          <a class="AppCard reveal" href="/apechain.html">
+            <div class="AppCard-preview">
+              <img decoding="async" src="/assets/chengyin-illustrations/route-core.svg" alt="地点打卡" loading="lazy" />
+              <span class="AppCard-category"><span class="pill">到点确认</span></span>
+              <div class="AppCard-frame"><svg viewBox="0 0 330 206"><rect x="1" y="1" width="328" height="204" rx="8" fill="none" stroke="url(#appCardGradient)" stroke-width="2" opacity="0.95"/></svg></div>
+            </div>
+            <div class="AppCard-content">
+              <div class="AppCard-content-inner">
+                <div class="AppCard-name">地点打卡</div>
+                <div class="AppCard-desc">到达地点后完成打卡与内容解锁。</div>
+              </div>
+            </div>
+          </a>
+          <a class="AppCard reveal" href="/apechain.html">
+            <div class="AppCard-preview">
+              <img decoding="async" src="/assets/chengyin-illustrations/b05.webp" alt="彩蛋收集" loading="lazy" />
+              <span class="AppCard-category"><span class="pill">探索反馈</span></span>
+              <div class="AppCard-frame"><svg viewBox="0 0 330 206"><rect x="1" y="1" width="328" height="204" rx="8" fill="none" stroke="url(#appCardGradient)" stroke-width="2" opacity="0.95"/></svg></div>
+            </div>
+            <div class="AppCard-content">
+              <div class="AppCard-content-inner">
+                <div class="AppCard-name">彩蛋收集</div>
+                <div class="AppCard-desc">在路线中发现并收集隐藏内容。</div>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DISCOVER APPS SECTION (Marquee) ===== -->
+  <section class="SectionDiscoverApps" id="discoverSection">
+    <div class="Discover-background"></div>
+    <div class="px-container" style="position:relative;z-index:2;">
+      <div class="Discover-inner">
+        <!-- Row 1 -->
+        <div class="Discover-group">
+          <div class="Discover-marquee">
+            <div class="Discover-duplicated">
+              <a class="Discover-label" href="./apechain.html?f=intellectual-property">
+                <span class="label">
+                  <span class="label__inner label__inner--main" style="transform:translate(0px,0px);">Intellectual Property</span>
+                  <span aria-hidden="true" class="label__inner label__inner--clone" style="transform:translate(0px,0px);">Intellectual Property</span>
+                </span>
+                <span class="Discover-thumb">
+                  <img decoding="async" src="/assets/placeholder-app.svg" alt="" loading="lazy" />
+                </span>
+              </a>
+              <a class="Discover-label" href="./apechain.html?f=collectibles">
+                <span class="label">
+                  <span class="label__inner label__inner--main">Collectibles</span>
+                  <span aria-hidden="true" class="label__inner label__inner--clone">Collectibles</span>
+                </span>
+                <span class="Discover-thumb">
+                  <img decoding="async" src="/assets/placeholder-app.svg" alt="" loading="lazy" />
+                </span>
+              </a>
+              <a class="Discover-label" href="./apechain.html?f=finance">
+                <span class="label">
+                  <span class="label__inner label__inner--main">Finance</span>
+                  <span aria-hidden="true" class="label__inner label__inner--clone">Finance</span>
+                </span>
+                <span class="Discover-thumb">
+                  <img decoding="async" src="/assets/placeholder-app.svg" alt="" loading="lazy" />
+                </span>
+              </a>
+              <a class="Discover-label" href="./apechain.html?f=intellectual-property">
+                <span class="label">
+                  <span class="label__inner label__inner--main">Intellectual Property</span>
+                  <span aria-hidden="true" class="label__inner label__inner--clone">Intellectual Property</span>
+                </span>
+                <span class="Discover-thumb">
+                  <img decoding="async" src="/assets/placeholder-app.svg" alt="" loading="lazy" />
+                </span>
+              </a>
+              <a class="Discover-label" href="./apechain.html?f=collectibles">
+                <span class="label">
+                  <span class="label__inner label__inner--main">Collectibles</span>
+                  <span aria-hidden="true" class="label__inner label__inner--clone">Collectibles</span>
+                </span>
+                <span class="Discover-thumb">
+                  <img decoding="async" src="/assets/placeholder-app.svg" alt="" loading="lazy" />
+                </span>
+              </a>
+              <a class="Discover-label" href="./apechain.html?f=finance">
+                <span class="label">
+                  <span class="label__inner label__inner--main">Finance</span>
+                  <span aria-hidden="true" class="label__inner label__inner--clone">Finance</span>
+                </span>
+                <span class="Discover-thumb">
+                  <img decoding="async" src="/assets/placeholder-app.svg" alt="" loading="lazy" />
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <!-- Row 2 -->
+        <div class="Discover-group">
+          <div class="Discover-marquee">
+            <div class="Discover-duplicated">
+              <a class="Discover-label" href="./apechain.html?f=gaming">
+                <span class="label">
+                  <span class="label__inner label__inner--main">Gaming</span>
+                  <span aria-hidden="true" class="label__inner label__inner--clone">Gaming</span>
+                </span>
+                <span class="Discover-thumb">
+                  <img decoding="async" src="/assets/placeholder-app.svg" alt="" loading="lazy" />
+                </span>
+              </a>
+              <a class="Discover-label" href="./apechain.html?f=infrastructure">
+                <span class="label">
+                  <span class="label__inner label__inner--main">Infrastructure</span>
+                  <span aria-hidden="true" class="label__inner label__inner--clone">Infrastructure</span>
+                </span>
+                <span class="Discover-thumb">
+                  <img decoding="async" src="/assets/placeholder-app.svg" alt="" loading="lazy" />
+                </span>
+              </a>
+              <a class="Discover-label" href="./apechain.html?f=social">
+                <span class="label">
+                  <span class="label__inner label__inner--main">Social</span>
+                  <span aria-hidden="true" class="label__inner label__inner--clone">Social</span>
+                </span>
+                <span class="Discover-thumb">
+                  <img decoding="async" src="/assets/placeholder-app.svg" alt="" loading="lazy" />
+                </span>
+              </a>
+              <a class="Discover-label" href="./apechain.html?f=gaming">
+                <span class="label">
+                  <span class="label__inner label__inner--main">Gaming</span>
+                  <span aria-hidden="true" class="label__inner label__inner--clone">Gaming</span>
+                </span>
+                <span class="Discover-thumb">
+                  <img decoding="async" src="/assets/placeholder-app.svg" alt="" loading="lazy" />
+                </span>
+              </a>
+              <a class="Discover-label" href="./apechain.html?f=infrastructure">
+                <span class="label">
+                  <span class="label__inner label__inner--main">Infrastructure</span>
+                  <span aria-hidden="true" class="label__inner label__inner--clone">Infrastructure</span>
+                </span>
+                <span class="Discover-thumb">
+                  <img decoding="async" src="/assets/placeholder-app.svg" alt="" loading="lazy" />
+                </span>
+              </a>
+              <a class="Discover-label" href="./apechain.html?f=social">
+                <span class="label">
+                  <span class="label__inner label__inner--main">Social</span>
+                  <span aria-hidden="true" class="label__inner label__inner--clone">Social</span>
+                </span>
+                <span class="Discover-thumb">
+                  <img decoding="async" src="/assets/placeholder-app.svg" alt="" loading="lazy" />
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  </main><!-- page-wrap end -->
+
+<script>
+// ==========================================
+// 城瘾 Homepage — Interactions
+// ==========================================
+
+// ===== 1. Header Scroll Behavior =====
+(function() {
+  const header = document.getElementById('mainHeader');
+  if (!header) return;
+  let lastScrollY = 0;
+  let ticking = false;
+
+  window.addEventListener('scroll', function() {
+    if (!ticking) {
+      window.requestAnimationFrame(function() {
+        const currentScrollY = window.scrollY;
+
+        if (currentScrollY > 100) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+
+        if (currentScrollY > lastScrollY && currentScrollY > 200) {
+          header.classList.add('hidden-header');
+          header.classList.remove('show-header');
+        } else if (currentScrollY < lastScrollY && currentScrollY > 200) {
+          header.classList.remove('hidden-header');
+          header.classList.add('show-header');
+        } else if (currentScrollY <= 200) {
+          header.classList.remove('hidden-header');
+          header.classList.remove('show-header');
+        }
+
+        lastScrollY = currentScrollY;
+        ticking = false;
+      });
+      ticking = true;
+    }
+  });
+})();
+
+
+// ===== 2. Hero Carousel (City Theme Rotation) =====
+(function() {
+  const appsData = (window.__siteContent && window.__siteContent.apechain && window.__siteContent.apechain.themes) || [];
+
+  const thumbs = document.querySelectorAll('.Hero-thumb');
+  const nameEl = document.getElementById('heroAppName');
+  const descEl = document.querySelector('.Hero-description p span');
+  const hotLabel = document.querySelector('.Hero-hot-badge .font-sans');
+  let currentIndex = 0;
+  let intervalId = null;
+
+  function updateCarousel(index) {
+    const app = appsData[index];
+    if (!app) return;
+
+    // Update name with animation
+    if (nameEl) {
+      nameEl.style.opacity = '0';
+      nameEl.style.transform = 'translateY(10px)';
+      setTimeout(function() {
+        nameEl.textContent = app.name;
+        nameEl.style.fontSize = app.name.length > 8 ? "clamp(28px, 4.2vw, 58px)" : "";
+        nameEl.style.lineHeight = "1.15";
+        nameEl.style.opacity = '1';
+        nameEl.style.transform = 'translateY(0)';
+      }, 150);
+    }
+
+    // Update description
+    if (descEl) {
+      descEl.style.opacity = '0';
+      setTimeout(function() {
+        descEl.textContent = app.description;
+        descEl.style.opacity = '1';
+      }, 150);
+    }
+
+    // Update category label
+    if (hotLabel) {
+      hotLabel.textContent = app.category;
+    }
+
+    // Update thumbnail active state
+    thumbs.forEach(function(btn, i) {
+      btn.classList.toggle('active', i === index);
+      btn.setAttribute('aria-pressed', String(i === index));
+    });
+
+    currentIndex = index;
+  }
+
+  function rotateCarousel() {
+    var next = (currentIndex + 1) % appsData.length;
+    updateCarousel(next);
+  }
+
+  // Thumbnail click handlers
+  thumbs.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var idx = parseInt(this.getAttribute('data-index'), 10);
+      updateCarousel(idx);
+      // Reset auto-rotation timer
+      if (intervalId) {
+        clearInterval(intervalId);
+      }
+      intervalId = setInterval(rotateCarousel, 3000);
+    });
+  });
+
+  // Start auto-rotation
+  intervalId = setInterval(rotateCarousel, 3000);
+
+  // Render the first activity immediately instead of showing static fallback copy.
+  updateCarousel(0);
+
+  // Store for 3D ring sync
+  window.__featuredApps = appsData;
+  window.__updateCarousel = updateCarousel;
+  window.__carouselCurrentIndex = 0;
+
+  // Patch updateCarousel to notify 3D ring on changes
+  var _origUpdateCarousel = updateCarousel;
+  updateCarousel = function(idx) {
+    _origUpdateCarousel(idx);
+    window.__carouselCurrentIndex = idx;
+    if (window.__onCarouselChange) {
+      window.__onCarouselChange(idx);
+    }
+  };
+
+  // Initial fade-in for name/desc
+  if (nameEl) { nameEl.style.transition = 'opacity 0.3s ease, transform 0.3s ease'; }
+  if (descEl) { descEl.style.transition = 'opacity 0.3s ease'; }
+  if (nameEl) { nameEl.style.opacity = '1'; nameEl.style.transform = 'translateY(0)'; }
+})();
+
+
+// ===== 3. Hero WebGL Canvas (Three.js Particle Field) =====
+function cyStartHeroWebGL() {
+(function() {
+  const renderCanvas = document.getElementById('heroCanvasRender');
+  const interactionCanvas = document.getElementById('heroCanvasInteraction');
+  const canvasWrap = document.getElementById('heroCanvas');
+  const heroSection = document.getElementById('heroSection');
+
+  if (!renderCanvas || !window.THREE) return;
+  // WebGL 不支持:跳过 3D 初始化,保留 hero 文案与 CTA(M2-24)
+  if (window.cyWebGLSupported && !window.cyWebGLSupported()) return;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.1, 1000);
+  const renderer = new THREE.WebGLRenderer({
+    canvas: renderCanvas,
+    alpha: true,
+    antialias: true
+  });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  // Create stars
+  const starsGeometry = new THREE.BufferGeometry();
+  const starsCount = 5000;
+  const positions = new Float32Array(starsCount * 3);
+  const colors = new Float32Array(starsCount * 3);
+  const baseColors = new Float32Array(starsCount * 3);
+  const sizes = new Float32Array(starsCount);
+
+  for (let i = 0; i < starsCount; i++) {
+    const i3 = i * 3;
+    const radius = 30 + Math.random() * 70;
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    positions[i3] = radius * Math.sin(phi) * Math.cos(theta);
+    positions[i3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+    positions[i3 + 2] = radius * Math.cos(phi);
+
+    const c = 0.3 + Math.random() * 0.7;
+    colors[i3] = c;
+    colors[i3 + 1] = c;
+    colors[i3 + 2] = c + Math.random() * 0.2;
+    baseColors[i3] = colors[i3];
+    baseColors[i3 + 1] = colors[i3 + 1];
+    baseColors[i3 + 2] = colors[i3 + 2];
+    sizes[i] = 0.5 + Math.random() * 2;
+  }
+
+  starsGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  starsGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  starsGeometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+
+  const starsMaterial = new THREE.PointsMaterial({
+    size: 0.35,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.8,
+    blending: THREE.AdditiveBlending,
+    sizeAttenuation: true
+  });
+  const stars = new THREE.Points(starsGeometry, starsMaterial);
+  scene.add(stars);
+
+  camera.position.z = 38;
+
+  // Mouse tracking for parallax
+  let mouseX = 0;
+  let mouseY = 0;
+  let targetRotX = 0;
+  let targetRotY = 0;
+  let scrollProgress = 0;
+  let previousScrollProgress = -1;
+
+  interactionCanvas.addEventListener('mousemove', function(e) {
+    const rect = interactionCanvas.getBoundingClientRect();
+    mouseX = (e.clientX - rect.left) / rect.width - 0.5;
+    mouseY = (e.clientY - rect.top) / rect.height - 0.5;
+  });
+
+  interactionCanvas.addEventListener('touchmove', function(e) {
+    if (e.touches.length > 0) {
+      const rect = interactionCanvas.getBoundingClientRect();
+      mouseX = (e.touches[0].clientX - rect.left) / rect.width - 0.5;
+      mouseY = (e.touches[0].clientY - rect.top) / rect.height - 0.5;
+    }
+  }, { passive: true });
+
+  // Resize handler
+  window.addEventListener('resize', function() {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    updateHeroScrollState();
+  });
+
+  function updateHeroScrollState() {
+    if (!heroSection || !canvasWrap) return;
+    var rect = heroSection.getBoundingClientRect();
+    var spot = document.querySelector('.SectionSpotlight');
+    var spotRect = spot ? spot.getBoundingClientRect() : null;
+    var vh = window.innerHeight || 1;
+    scrollProgress = Math.max(0, Math.min(1, -rect.top / vh));
+    var shouldFloat = rect.top <= 0 && ((spotRect && spotRect.bottom > 0) || rect.bottom > 0);
+    canvasWrap.classList.toggle('is-scroll-floating', shouldFloat);
+  }
+  window.addEventListener('scroll', updateHeroScrollState, { passive: true });
+  updateHeroScrollState();
+
+  // ---- 3D Card Ring (curved geometry, clockwise rotation) ----
+  const ringCards = [];
+  const apps = window.__featuredApps || [];
+  const CARD_ASPECT = 5 / 3;
+  const CARD_COUNT = apps.length;
+  const RING_RADIUS = 14;
+  const CARD_WIDTH = 14;
+  const CARD_HEIGHT = CARD_WIDTH / CARD_ASPECT;
+  const CURVE_SEGMENTS = 24;
+  const CURVE_RADIUS = 14;
+  const ringGroup = new THREE.Group();
+  let ringAngle = 0;
+
+  function createCurvedCard(w, h, segs, curveR) {
+    var positions = [];
+    var uvs = [];
+    var indices = [];
+    var halfH = h / 2;
+    var arcAngle = w / curveR;
+    var halfArc = arcAngle / 2;
+
+    for (var j = 0; j <= 1; j++) {
+      var v = j;
+      for (var i = 0; i <= segs; i++) {
+        var u = i / segs;
+        var theta = -halfArc + u * arcAngle;
+        positions.push(
+          curveR * Math.sin(theta),
+          -halfH + v * h,
+          curveR - curveR * Math.cos(theta)
+        );
+        // The ring is viewed from its outer face; keep theme captions readable.
+        uvs.push(1 - u, v);
+      }
+    }
+
+    for (var k = 0; k < segs; k++) {
+      var a = k;
+      var b = k + 1;
+      indices.push(a, a + segs + 1, b);
+      indices.push(b, a + segs + 1, b + segs + 1);
+    }
+
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+    return geo;
+  }
+
+  function createCardTexture(app, callback) {
+    var imageUrl = app.image;
+    var appName = app.name;
+    var c = document.createElement('canvas');
+    var texW = 1024;
+    var texH = Math.round(1024 * CARD_HEIGHT / CARD_WIDTH);
+    var radius = 28;
+    var borderW = 3;
+    c.width = texW;
+    c.height = texH;
+    var ctx = c.getContext('2d');
+
+    function roundRect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function drawCard(img) {
+      ctx.clearRect(0, 0, texW, texH);
+      var grad = ctx.createLinearGradient(0, 0, texW, texH);
+      grad.addColorStop(0, '#A281FF');
+      grad.addColorStop(0.33, '#EB8280');
+      grad.addColorStop(0.66, '#EBBF9A');
+      grad.addColorStop(1, '#89D0FF');
+      roundRect(borderW, borderW, texW - borderW * 2, texH - borderW * 2, radius);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      var inset = borderW + 3;
+      var iw = texW - 2 * inset;
+      var ih = texH - 2 * inset;
+      ctx.save();
+      roundRect(inset, inset, iw, ih, radius - borderW);
+      ctx.clip();
+
+      ctx.fillStyle = app.color;
+      ctx.fillRect(inset, inset, iw, ih);
+      if (img) {
+        var imgAspect = img.naturalWidth / img.naturalHeight;
+        var cardAspect = iw / ih;
+        var sx, sy, sw, sh;
+        if (imgAspect > cardAspect) {
+          sh = img.naturalHeight;
+          sw = sh * cardAspect;
+          sx = (img.naturalWidth - sw) / 2;
+          sy = 0;
+        } else {
+          sw = img.naturalWidth;
+          sh = sw / cardAspect;
+          sx = 0;
+          sy = (img.naturalHeight - sh) / 2;
+        }
+        if (app.contain) {
+          var fit = Math.min(iw * 0.82 / img.naturalWidth, ih * 0.76 / img.naturalHeight);
+          var fitW = img.naturalWidth * fit, fitH = img.naturalHeight * fit;
+          ctx.drawImage(img, (texW - fitW) / 2, inset + 12, fitW, fitH);
+        } else {
+          ctx.drawImage(img, sx, sy, sw, sh, inset, inset, iw, ih);
+        }
+      } else {
+        var bgGrad = ctx.createLinearGradient(inset, inset, texW - inset, texH - inset);
+        bgGrad.addColorStop(0, '#1a1a2e');
+        bgGrad.addColorStop(0.5, '#16213e');
+        bgGrad.addColorStop(1, '#0f3460');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(inset, inset, iw, ih);
+        ctx.fillStyle = 'rgba(255,255,255,0.7)';
+        ctx.font = 'bold 48px DM Sans, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(appName || '', texW / 2, texH / 2);
+      }
+      if (!app.contain) {
+        var captionShade = ctx.createLinearGradient(0, texH * 0.52, 0, texH);
+        captionShade.addColorStop(0, 'rgba(0,0,0,0)');
+        captionShade.addColorStop(1, 'rgba(0,0,0,0.76)');
+        ctx.fillStyle = captionShade;
+        ctx.fillRect(inset, inset, iw, ih);
+      }
+      ctx.fillStyle = app.contain ? '#24202d' : '#fff';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+      ctx.font = '500 20px "HarmonyOS Sans SC", sans-serif';
+      ctx.fillText(app.category, 44, texH - 110);
+      ctx.font = '600 ' + (appName.length > 8 ? 44 : 56) + 'px "HarmonyOS Sans SC", sans-serif';
+      ctx.fillText(appName, 42, texH - 40, texW - 84);
+      ctx.restore();
+      ctx.fillStyle = 'rgba(255,255,255,0.04)';
+      ctx.fillRect(inset, inset, iw, ih);
+      callback(new THREE.CanvasTexture(c));
+    }
+
+    function renderCard(img) {
+      Promise.all([
+        document.fonts.load('500 20px "HarmonyOS Sans SC"', app.category),
+        document.fonts.load('600 56px "HarmonyOS Sans SC"', appName)
+      ]).then(function() { drawCard(img); }, function() { drawCard(img); });
+    }
+
+    if (imageUrl) {
+      var img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = function() { renderCard(img); };
+      img.onerror = function() { renderCard(null); };
+      img.src = imageUrl;
+    } else {
+      renderCard(null);
+    }
+  }
+
+  apps.forEach(function(app, i) {
+    var geo = createCurvedCard(CARD_WIDTH, CARD_HEIGHT, CURVE_SEGMENTS, CURVE_RADIUS);
+    var mat = new THREE.MeshBasicMaterial({ side: THREE.FrontSide });
+    var mesh = new THREE.Mesh(geo, mat);
+    // A separate reverse face keeps captions readable on the far side of the ring.
+    var reverseGeo = geo.clone();
+    var reverseUV = reverseGeo.getAttribute('uv');
+    for (var uvIndex = 0; uvIndex < reverseUV.count; uvIndex++) {
+      reverseUV.setX(uvIndex, 1 - reverseUV.getX(uvIndex));
+    }
+    var reverseMat = new THREE.MeshBasicMaterial({ side: THREE.BackSide });
+    mesh.add(new THREE.Mesh(reverseGeo, reverseMat));
+    var angle = (i / CARD_COUNT) * Math.PI * 2;
+    mesh.position.x = RING_RADIUS * Math.sin(angle);
+    mesh.position.z = RING_RADIUS * Math.cos(angle);
+    mesh.rotation.y = angle + Math.PI;
+
+    createCardTexture(app, function(tex) {
+      mat.map = reverseMat.map = tex;
+      mat.needsUpdate = reverseMat.needsUpdate = true;
+    });
+
+    ringGroup.add(mesh);
+    ringCards.push({ mesh: mesh, angle: angle, app: app });
+  });
+
+  ringGroup.rotation.x = -0.15;
+  ringGroup.rotation.z = 0.1;
+  ringGroup.position.y = -0.15;
+  scene.add(ringGroup);
+
+  var baseSpeed = 0.0004;
+  var snapProgress = 1;
+  var snapTarget = 0;
+  var snapStartAngle = 0;
+  var snapDuration = 40;
+  var snapFrame = 0;
+
+  window.__onCarouselChange = function(idx) {
+    snapTarget = -idx * Math.PI / 3;
+    snapStartAngle = ringAngle;
+    snapProgress = 0;
+    snapFrame = 0;
+  };
+
+  // Animation loop
+  function animateHero() {
+    requestAnimationFrame(animateHero);
+    updateHeroScrollState();
+
+    // Smooth mouse tracking
+    targetRotX += (mouseY * 0.5 - targetRotX) * 0.03;
+    targetRotY += (mouseX * 0.5 - targetRotY) * 0.03;
+    if (Math.abs(scrollProgress - previousScrollProgress) > 0.002) {
+      var colorAttr = starsGeometry.getAttribute('color');
+      var colorArray = colorAttr.array;
+      var blacken = Math.max(0, Math.min(1, (scrollProgress - 0.2) / 0.65));
+      for (var ci = 0; ci < starsCount; ci++) {
+        var ci3 = ci * 3;
+        var dark = 0.015 + (ci % 7) * 0.004;
+        colorArray[ci3] = baseColors[ci3] * (1 - blacken) + dark * blacken;
+        colorArray[ci3 + 1] = baseColors[ci3 + 1] * (1 - blacken) + dark * blacken;
+        colorArray[ci3 + 2] = baseColors[ci3 + 2] * (1 - blacken) + dark * blacken;
+      }
+      colorAttr.needsUpdate = true;
+      previousScrollProgress = scrollProgress;
+    }
+    var particleProgress = Math.max(0, Math.min(1, (scrollProgress - 0.05) / 0.95));
+    starsMaterial.opacity = 0.8 - particleProgress * 0.25;
+    starsMaterial.blending = particleProgress > 0.45 ? THREE.NormalBlending : THREE.AdditiveBlending;
+    starsMaterial.needsUpdate = true;
+
+    stars.rotation.x += 0.0002 + targetRotX * 0.0005;
+    stars.rotation.y += 0.0003 + targetRotY * 0.0005;
+    if (snapProgress < 1) {
+      snapFrame++;
+      snapProgress = Math.min(snapFrame / snapDuration, 1);
+      var ease = 1 - Math.pow(1 - snapProgress, 3);
+      ringAngle = snapStartAngle + (snapTarget - snapStartAngle) * ease;
+    } else {
+      ringAngle -= baseSpeed;
+    }
+    ringGroup.rotation.y = ringAngle;
+    ringGroup.position.y = -0.15 + scrollProgress * 0.2;
+    ringGroup.scale.setScalar(1 - scrollProgress * 0.06);
+    ringGroup.traverse(function(obj) {
+      if (obj.material) {
+        obj.material.transparent = true;
+        obj.material.opacity = Math.max(0, 1 - scrollProgress * 1.45);
+      }
+    });
+
+    renderer.render(scene, camera);
+  }
+  animateHero();
+})();
+}
+
+(function loadHeroWebGL() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.cyWebGLSupported && !window.cyWebGLSupported()) return;
+  function boot() { cyStartHeroWebGL(); }
+  if (window.THREE) { boot(); return; }
+  var s = document.createElement('script');
+  s.src = '/assets/vendor/three.r128.min.js';
+  s.async = true;
+  s.onload = boot;
+  document.head.appendChild(s);
+})();
+
+
+// ===== 4. Apps Carousel (Draggable Slider) =====
+(function() {
+  const track = document.getElementById('appsSliderTrack');
+  if (!track) return;
+
+  let isDown = false;
+  let startX = 0;
+  let scrollLeft = 0;
+
+  track.addEventListener('mousedown', function(e) {
+    isDown = true;
+    track.classList.add('active');
+    startX = e.pageX - track.offsetLeft;
+    scrollLeft = track.style.transform
+      ? parseFloat(track.style.transform.replace(/[^\d.-]/g, '')) || 0
+      : 0;
+    track.style.cursor = 'grabbing';
+  });
+
+  track.addEventListener('mouseleave', function() {
+    isDown = false;
+    track.style.cursor = '';
+  });
+
+  track.addEventListener('mouseup', function() {
+    isDown = false;
+    track.style.cursor = '';
+  });
+
+  track.addEventListener('mousemove', function(e) {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - track.offsetLeft;
+    const walk = (x - startX) * 1.5;
+    const maxScroll = track.scrollWidth - track.parentElement.clientWidth;
+    let newPos = scrollLeft - walk;
+    newPos = Math.max(-maxScroll, Math.min(0, newPos));
+    track.style.transform = 'translate3d(' + newPos + 'px, 0px, 0px)';
+  });
+
+  // Touch support
+  let touchStartX = 0;
+  let touchScrollLeft = 0;
+
+  track.addEventListener('touchstart', function(e) {
+    touchStartX = e.touches[0].pageX - track.offsetLeft;
+    touchScrollLeft = track.style.transform
+      ? parseFloat(track.style.transform.replace(/[^\d.-]/g, '')) || 0
+      : 0;
+  }, { passive: true });
+
+  track.addEventListener('touchmove', function(e) {
+    const x = e.touches[0].pageX - track.offsetLeft;
+    const walk = (x - touchStartX) * 1.5;
+    const maxScroll = track.scrollWidth - track.parentElement.clientWidth;
+    let newPos = touchScrollLeft - walk;
+    newPos = Math.max(-maxScroll, Math.min(0, newPos));
+    track.style.transform = 'translate3d(' + newPos + 'px, 0px, 0px)';
+  }, { passive: true });
+})();
+
+
+// ===== 5. Scroll Reveal + Section Transitions =====
+(function() {
+  // Individual card reveals
+  const revealElements = document.querySelectorAll('.reveal');
+  // Section-level reveals
+  const sectionReveals = document.querySelectorAll('.section-reveal, .section-reveal-left, .section-reveal-right, .section-reveal-scale');
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        } else if (entry.boundingClientRect.top > window.innerHeight || entry.boundingClientRect.bottom < -120) {
+          entry.target.classList.remove('visible');
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -80px 0px' });
+
+    revealElements.forEach(function(el) { observer.observe(el); });
+    sectionReveals.forEach(function(el) { observer.observe(el); });
+  } else {
+    revealElements.forEach(function(el) { el.classList.add('visible'); });
+    sectionReveals.forEach(function(el) { el.classList.add('visible'); });
+  }
+
+  // Background color scroll-driven interpolation
+  var _cBlack = [0, 0, 0];
+  var _cLight = [0xe2, 0xf0, 0xff];
+  function lerpRgb(a, b, t) {
+    t = Math.max(0, Math.min(1, t));
+    return [Math.round(a[0]+(b[0]-a[0])*t), Math.round(a[1]+(b[1]-a[1])*t), Math.round(a[2]+(b[2]-a[2])*t)];
+  }
+  document.body.style.background = '#000000';
+  var motionItems = [];
+  function collectMotionItems() {
+    motionItems = [];
+    document.querySelectorAll('.Spotlight-bg-card, .Spotlight-featured-card, .SectionGridCarousel .AppCard').forEach(function(el, index) {
+      if (!el.dataset.motionBaseTransform) {
+        el.dataset.motionBaseTransform = el.style.transform || '';
+      }
+      var isSpotBg = el.classList.contains('Spotlight-bg-card');
+      var isFeatured = el.classList.contains('Spotlight-featured-card');
+      motionItems.push({
+        el: el,
+        enter: isSpotBg ? 34 : (isFeatured ? 24 : 22),
+        leave: isSpotBg ? 150 : (isFeatured ? 96 : 86),
+        stagger: index % 6
+      });
+    });
+  }
+  function updateScrollMotion() {
+    var vh = window.innerHeight || 1;
+    motionItems.forEach(function(item) {
+      var rect = item.el.getBoundingClientRect();
+      var progress = (vh - rect.top) / (vh + rect.height);
+      progress = Math.max(0, Math.min(1, progress));
+      var enterProgress = Math.max(0, Math.min(1, progress / 0.35));
+      var enterEase = 1 - Math.pow(1 - enterProgress, 3);
+      var leaveProgress = Math.max(0, Math.min(1, (progress - 0.62) / 0.38));
+      var leaveEase = leaveProgress * leaveProgress * (3 - 2 * leaveProgress);
+      var offset = item.enter * (1 - enterEase) - item.leave * leaveEase + item.stagger * 0.8;
+      if (item.el.classList.contains('AppCard')) {
+        item.el.style.setProperty('--scroll-float', offset.toFixed(2) + 'px');
+      } else {
+        var base = item.el.dataset.motionBaseTransform || '';
+        item.el.style.transform = (base ? base + ' ' : '') + 'translate3d(0,' + offset.toFixed(2) + 'px,0)';
+      }
+    });
+  }
+  collectMotionItems();
+  function updateBodyBg() {
+    var vh = window.innerHeight || 1;
+    var rgb = _cBlack;
+    var spotEl = document.querySelector('.SectionSpotlight');
+    if (spotEl) {
+      var sr = spotEl.getBoundingClientRect();
+      var t = sr.top <= vh * 0.6 ? 1 : Math.max(0, Math.min(1, (vh - sr.top) / (vh * 0.4)));
+      rgb = lerpRgb(_cBlack, _cLight, t);
+    }
+    document.body.style.background = 'rgb('+rgb[0]+','+rgb[1]+','+rgb[2]+')';
+    updateScrollMotion();
+  }
+  var ticking2 = false;
+  window.addEventListener('scroll', function() {
+    if (!ticking2) {
+      window.requestAnimationFrame(function() { updateBodyBg(); ticking2 = false; });
+      ticking2 = true;
+    }
+  });
+  updateBodyBg();
+  window.addEventListener('resize', function() {
+    collectMotionItems();
+    updateBodyBg();
+  });
+
+  // Wire each activity card to its configured theme page without changing layout.
+  document.querySelectorAll('.SimpleSlider .AppCard').forEach(function(card, index) {
+    var activityCards = window.__siteContent && window.__siteContent.apechain && window.__siteContent.apechain.appsSection && window.__siteContent.apechain.appsSection.cards;
+    var item = activityCards && activityCards[index];
+    if (item && item.link) card.href = item.link;
+  });
+
+  // Keep hero CTA in sync with the active theme activity.
+  var heroBtn = document.querySelector('.Hero-description .UIBtn.primary');
+  if (heroBtn) {
+    var featuredActivities = (window.__siteContent && window.__siteContent.apechain && window.__siteContent.apechain.themes) || [];
+    var currentActivityHref = (featuredActivities[0] && featuredActivities[0].link) || 'apechain.html';
+    if (heroBtn.tagName === 'A') {
+      heroBtn.href = currentActivityHref;
+    } else {
+      heroBtn.addEventListener('click', function() {
+        window.location.href = currentActivityHref;
+      });
+    }
+    var prevOnCarouselChange = window.__onCarouselChange;
+    window.__onCarouselChange = function(idx) {
+      currentActivityHref = (featuredActivities[idx] && featuredActivities[idx].link) || currentActivityHref;
+      if (heroBtn.tagName === 'A') {
+        heroBtn.href = currentActivityHref;
+      }
+      if (prevOnCarouselChange) prevOnCarouselChange(idx);
+    };
+  }
+})();
+</script>
+
+  <script src="/site-shell.js" defer></script>
+</body>
+</html>

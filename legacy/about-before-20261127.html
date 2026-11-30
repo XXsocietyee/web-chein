@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://chein.ink/about.html" />
+<title>合作与联系 · 城瘾</title>
+  <meta name="description" content="联系城瘾——合作、加入与咨询入口。城市是我们的游戏主板。" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0b0b0f" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="城瘾" />
+  <meta property="og:title" content="联系我们 · 城瘾" />
+  <meta property="og:description" content="联系城瘾——合作、加入与咨询入口。城市是我们的游戏主板。" />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --fg:#eef2f6; --mut:rgba(238,242,246,.55); --line:rgba(255,255,255,.14);
+    --glass:rgba(0,0,0,.55); --accent:#ffffff;
+    --display:"Bebas Neue",-apple-system,sans-serif;
+    --cn:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  html{scroll-behavior:smooth}
+  body{background:#020308;color:var(--fg);font-family:var(--cn);-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh}
+
+  /* cosmic background — 真实旋转晨昏线地球(bloomEnvironment.js);.cosmos 为无 WebGL 时兜底 */
+  .cosmos{position:fixed;inset:0;z-index:-1;background:
+    radial-gradient(60% 50% at 50% 64%,rgba(33,120,108,.5),transparent 60%),
+    radial-gradient(40% 30% at 78% 12%,rgba(40,80,160,.35),transparent 60%),
+    linear-gradient(180deg,#020308,#03060f 50%,#020308)}
+  .bloom-bg{position:fixed;inset:0;z-index:0;display:block;width:100%;height:100%;pointer-events:none;
+    filter:saturate(1.02) contrast(1.02)}
+  /* 可读性遮罩:压暗四周与顶底,保证 hero 文字和玻璃表单清晰 */
+  .bloom-veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:
+    radial-gradient(120% 80% at 50% 38%,transparent 42%,rgba(2,3,8,.55) 100%),
+    linear-gradient(180deg,rgba(2,3,8,.45),transparent 22%,transparent 68%,rgba(2,3,8,.6))}
+
+  /* header — pill nav (activetheory 味) */
+  .site-header{position:fixed;top:22px;left:0;width:100%;z-index:99;display:flex;align-items:center;justify-content:space-between;padding:0 32px}
+  .site-logo{font-family:var(--display);font-size:24px;letter-spacing:.18em;color:#fff;text-decoration:none}
+  .site-nav{display:flex;gap:4px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:100px;background:rgba(255,255,255,.04);backdrop-filter:blur(14px)}
+  .site-nav a{color:var(--mut);text-decoration:none;font-size:13px;letter-spacing:.12em;padding:6px 16px;border-radius:100px;transition:.2s}
+  .site-nav a:hover,.site-nav a[aria-current=page]{color:#02110f;background:var(--accent)}
+
+  /* layout */
+  .wrap{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:0 32px}
+  .hero{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .hero .eyebrow{font-family:var(--display);letter-spacing:.5em;font-size:15px;color:var(--accent);margin-bottom:18px}
+  .hero h1{font-weight:800;font-size:clamp(40px,7vw,92px);line-height:1.02}
+  .hero p{margin-top:22px;max-width:520px;color:var(--mut);font-size:17px;line-height:1.7}
+  .hero .scroll{margin-top:54px;font-family:var(--display);letter-spacing:.4em;font-size:13px;color:var(--mut)}
+
+  section.block{position:relative;z-index:2;padding:80px 0}
+  .glass{background:var(--glass);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(18px);padding:40px}
+  .sec-label{font-family:var(--display);letter-spacing:.34em;color:var(--accent);font-size:15px;margin-bottom:10px}
+  .sec-title{font-weight:800;font-size:clamp(26px,3.4vw,40px);margin-bottom:14px}
+  .sec-sub{color:var(--mut);font-size:16px;line-height:1.7;max-width:560px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:26px}
+  .card h4{font-size:19px;margin-bottom:8px}
+  .card p{color:var(--mut);font-size:14px;line-height:1.6}
+
+  /* contact form */
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+  .contact .full{grid-column:1/-1}
+  .field{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;color:var(--fg);font-family:var(--cn);font-size:15px;padding:14px 16px}
+  .field::placeholder{color:rgba(238,242,246,.35)}
+  select.field{appearance:none}
+  textarea.field{min-height:110px;resize:vertical}
+  .submit{grid-column:1/-1;justify-self:start;font-family:var(--display);letter-spacing:.2em;font-size:18px;color:#02110f;background:var(--accent);border:0;border-radius:100px;padding:14px 40px;cursor:pointer;transition:transform .2s}
+  .submit:hover{transform:translateY(-2px)}
+  .note{grid-column:1/-1;color:var(--mut);font-size:13px;margin-top:4px}
+  .field-label{display:block;color:var(--mut);font-size:13px;letter-spacing:.06em;margin-bottom:7px}
+  .field-cell.full{grid-column:1/-1}
+  .field.field--error{border-color:#ff5a5a}
+  .field-err{color:#ff7a7a;font-size:12px;margin-top:6px;min-height:14px}
+  .consent{grid-column:1/-1;display:flex;align-items:flex-start;gap:10px;color:var(--mut);font-size:13px;line-height:1.7;cursor:pointer}
+  .consent input{margin-top:3px;flex:none;width:16px;height:16px;accent-color:var(--accent)}
+  .consent a{color:var(--fg);text-decoration:underline}
+  .form-status{grid-column:1/-1;font-size:14px;min-height:20px;margin-top:4px}
+  .form-status.ok{color:var(--accent)}
+  .form-status.err{color:#ff7a7a}
+
+
+  /* 单屏联系页(P8):左品牌 / 右企业公示与渠道,桌面严格锁定单屏 100vh 不可上下滚动 */
+  @media(min-width:861px){
+    html,body{height:100vh;overflow:hidden}
+  }
+  .contact-screen{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:86px 32px 24px;height:100vh;display:grid;grid-template-columns:1fr 1.08fr;gap:44px;align-items:center}
+  .contact-screen .hero{min-height:0;display:block;text-align:left;align-items:flex-start}
+  .contact-screen .hero h1{font-weight:500;font-size:clamp(38px,5vw,68px);line-height:1.08;margin-top:6px;letter-spacing:-0.01em}
+  .contact-screen .hero .contact-lead{margin-top:16px;max-width:440px;font-size:15px;line-height:1.7}
+  .contact-screen .hero .contact-meta{margin-top:18px;font-size:12px;letter-spacing:.04em}
+  .contact-card{padding:24px 28px;border-radius:14px}
+  .contact-card .sec-label{font-size:12px;letter-spacing:.08em;margin-bottom:6px}
+  .contact-card .sec-title{font-size:24px;font-weight:500;margin-bottom:8px}
+  .contact-card .sec-sub{font-size:13px;line-height:1.6}
+  .contact-channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+  .contact-channel{display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:12px 14px;
+    color:var(--fg);text-decoration:none;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.035);transition:.18s}
+  .contact-channel:hover{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.08);transform:translateY(-2px)}
+  .contact-channel small{display:block;margin-bottom:3px;color:var(--mut);font-size:11px;letter-spacing:.04em}
+  .contact-channel strong{font-size:14px;font-weight:500;display:block}
+  .contact-channel span:last-child{color:var(--accent);font-size:14px;align-self:flex-end}
+  .miniprogram-qr{display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px 14px;
+    border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.035)}
+  .miniprogram-qr img{width:84px;height:84px;flex:none;border-radius:8px;background:#fff;padding:6px;box-sizing:border-box}
+  .miniprogram-qr p{margin:0;color:var(--mut);font-size:12px;line-height:1.6}
+  .miniprogram-qr strong{display:block;color:var(--fg);font-size:14px;font-weight:500;margin-bottom:3px}
+  .contact-operator{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);color:var(--mut);font-size:11.5px;line-height:1.7}
+  .contact-operator a{color:inherit;text-decoration:underline}
+
+  @media(max-width:860px){
+    .contact-screen{grid-template-columns:1fr;height:auto;min-height:100vh;padding:96px 20px 40px;gap:24px}
+    .contact-channels{grid-template-columns:1fr}
+    .contact-screen .hero h1{font-size:clamp(34px,10vw,54px)}
+  }
+  @media(max-width:720px){.contact{grid-template-columns:1fr}.site-logo{font-size:20px}}
+</style>
+  <link rel="stylesheet" href="/site-shell.css" />
+  <meta property="og:url" content="https://chein.ink/about.html" />
+</head>
+<body data-cy-shell="header">
+<div class="cosmos"></div>
+<canvas class="bloom-bg" id="bloom"></canvas>
+<div class="bloom-veil"></div>
+
+<main class="contact-screen">
+  <section class="hero contact-intro">
+    <p class="eyebrow">CONTACT · 联系我们</p>
+    <h1>联系我们</h1>
+    <p class="contact-lead">城瘾把真实城市变成可参与的探索体验。想加入俱乐部、与城市主题合作，或让你的门店成为路线节点——这里能找到我们。</p>
+    <p class="contact-meta">城市探索 · 主题活动 · 俱乐部 · 商家合作</p>
+
+    <!-- Radio Garden 风格：已接入城市信号节点 -->
+    <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;">
+      <a href="/topics.html?city=上海" style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.45);color:#fff;text-decoration:none;font-size:12px;font-family:'DM Mono',monospace;">
+        <span style="width:7px;height:7px;border-radius:50%;background:#5be0c8;box-shadow:0 0 8px #5be0c8;"></span>
+        SHANGHAI · 31.23°N
+      </a>
+      <a href="/topics.html?city=杭州" style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.45);color:#fff;text-decoration:none;font-size:12px;font-family:'DM Mono',monospace;">
+        <span style="width:7px;height:7px;border-radius:50%;background:#A281FF;box-shadow:0 0 8px #A281FF;"></span>
+        HANGZHOU · 30.27°N
+      </a>
+      <a href="/topics.html?city=西安" style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.45);color:#fff;text-decoration:none;font-size:12px;font-family:'DM Mono',monospace;">
+        <span style="width:7px;height:7px;border-radius:50%;background:#EBBF9A;box-shadow:0 0 8px #EBBF9A;"></span>
+        XI'AN · 34.34°N
+      </a>
+      <a href="/topics.html?city=三亚" style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.45);color:#fff;text-decoration:none;font-size:12px;font-family:'DM Mono',monospace;">
+        <span style="width:7px;height:7px;border-radius:50%;background:#89D0FF;box-shadow:0 0 8px #89D0FF;"></span>
+        SANYA · 18.25°N
+      </a>
+    </div>
+  </section>
+
+  <div class="glass contact-card" id="contact">
+    <p class="sec-label">COMPANY · 企业信息与官方渠道</p>
+    <h2 class="sec-title">企业公示 · 合作 · 咨询</h2>
+    <p class="sec-sub">上海城瘾科技有限公司依法公示主体资质与联系方式。如需购买主题、申请商家入驻或提交投诉举报，请使用下方快捷入口。</p>
+    <div class="contact-channels">
+      <a class="contact-channel" href="/merchant.html">
+        <span><small>登录后申请 · EDI 合作</small><strong>商家入驻与店铺后台</strong></span>
+        <span>→</span>
+      </a>
+      <a class="contact-channel" href="/clubs.html">
+        <span><small>登录后申请 · 主理人生态</small><strong>俱乐部与主理人合作</strong></span>
+        <span>→</span>
+      </a>
+      <a class="contact-channel" href="/support.html">
+        <span><small>在线受理</small><strong>客服 · 投诉 · 帮助中心</strong></span>
+        <span>→</span>
+      </a>
+    </div>
+    <div class="miniprogram-qr">
+      <img src="/assets/miniprogram-qr.png" width="112" height="112" alt="用微信扫描，打开城瘾小程序" />
+      <p><strong>三端同步体验（官网 · 小程序 · iOS App）</strong>手机请用微信扫描左侧二维码打开「城瘾」小程序；网页端已支持登录、购票与商家入驻；iOS App（Questify / 城瘾）上架同步中。</p>
+    </div>
+    <div class="contact-operator">
+      <strong>运营主体：</strong>上海城瘾科技有限公司<br>
+      <strong>网站域名：</strong>chein.ink<br>
+      <strong>注册地址：</strong>待企业营业执照核实后补充<br>
+      <strong>客服电话 / 邮箱：</strong>待企业官方客服专线接入后补充（服务时间 10:00–20:00）<br>
+      <strong>营业执照与主体公示：</strong>上海城瘾科技有限公司（已完成工商登记与基础合规报备）<br>
+      <strong>ICP 备案号：</strong><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">沪ICP备2026043558号-1</a><br>
+      <strong>增值电信业务许可：</strong>ICP / EDI 经营许可证（申报中）
+    </div>
+  </div>
+</main>
+
+<script type="module">
+  // 真实旋转晨昏线地球(复用落地页 bloomEnvironment):自动旋转 + 晨昏线 + 云层 + 城市夜光 + 大气层
+  import { setupBloomEnvironment } from './src/bloomEnvironment.js';
+  import { gsap } from 'gsap';
+
+  const canvas = document.getElementById('bloom');
+  const env = setupBloomEnvironment(canvas); // 无 WebGL 时静默返回,.cosmos 渐变兜底
+  env?.resume(); // 启动绘制循环(落地页由 scheduler 触发,本页直接启动)
+
+  // 进场动画(gsap):地球淡入推近 → hero 文案依次浮现;尊重 prefers-reduced-motion
+  const heroBits = ['.hero .eyebrow', '.hero h1', '.hero p', '.hero .scroll'];
+  gsap.matchMedia().add({
+    motion: '(prefers-reduced-motion: no-preference)',
+    reduce: '(prefers-reduced-motion: reduce)'
+  }, (ctx) => {
+    if (ctx.conditions.reduce) {
+      gsap.set([canvas, '.bloom-veil', ...heroBits], { autoAlpha: 1, clearProps: 'transform' });
+      return;
+    }
+    gsap.set(canvas, { autoAlpha: 0, scale: 1.06, transformOrigin: '50% 55%' });
+    gsap.set('.bloom-veil', { autoAlpha: 0 });
+    gsap.set(heroBits, { autoAlpha: 0, y: 24 });
+    gsap.timeline({ defaults: { ease: 'power3.out' } })
+      .to(canvas, { autoAlpha: 1, scale: 1, duration: 1.6, ease: 'power2.out' })
+      .to('.bloom-veil', { autoAlpha: 1, duration: 1.2 }, 0.1)
+      .to(heroBits, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.12 }, 0.5);
+  });
+</script>
+  <script src="/site-shell.js" defer></script>
+</body>
+</html>

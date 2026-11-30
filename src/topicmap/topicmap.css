@@ -1,0 +1,205 @@
+/* 主题地图（样页）。颜色只有三种：纸白、夜黑，和表示“走到这里”的琥珀色。 */
+body.tm { background: var(--void); overflow-x: hidden; }
+
+/* （地图库自己的样式会把容器改成 relative，这里用更高的优先级压回去） */
+.tm-map, .tm-map.maplibregl-map { position: fixed; inset: 0; z-index: 0; background: #0a0c0d; opacity: 0; transition: opacity 1.4s var(--ease); }
+.tm-ready .tm-map { opacity: 1; }
+.tm-map .maplibregl-canvas { outline: none; cursor: grab; }
+.tm-map .maplibregl-canvas:active { cursor: grabbing; }
+/* 左边压暗，文字读得清；上下各一条，让顶栏和路线条不压在楼上 */
+.tm-shade { position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(5, 6, 7, 0.94) 0%, rgba(5, 6, 7, 0.84) 26%, rgba(5, 6, 7, 0.36) 46%, rgba(5, 6, 7, 0) 60%),
+    linear-gradient(180deg, rgba(5, 6, 7, 0.7) 0%, rgba(5, 6, 7, 0) 16%, rgba(5, 6, 7, 0) 78%, rgba(5, 6, 7, 0.75) 100%); }
+
+#story { position: relative; z-index: 2; pointer-events: none; }
+.tm-sec { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 96px var(--pad) 120px; }
+.tm-col { width: min(440px, 100%); pointer-events: auto; }
+
+.tm-eyebrow { margin: 0 0 18px; font-size: 13px; letter-spacing: 0.14em; color: var(--fog); }
+.en .tm-eyebrow { text-transform: uppercase; letter-spacing: 0.16em; font-size: 12px; }
+.tm-title { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(48px, 6.4vw, 92px); line-height: 1.06; letter-spacing: 0.02em; }
+.en .tm-title { letter-spacing: -0.01em; font-size: clamp(40px, 5vw, 72px); }
+.tm-h2 { text-wrap: balance; margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(34px, 3.9vw, 56px); line-height: 1.14; letter-spacing: 0.01em; }
+.tm-lead { margin: 22px 0 0; font-size: 16px; line-height: 1.85; color: rgba(241, 237, 228, 0.82); max-width: 30em; }
+
+.tm-facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 0 34px; margin: 38px 0 0; padding-top: 22px; border-top: 1px solid var(--rule); }
+.tm-facts dt { font-size: 12px; color: var(--fog); letter-spacing: 0.06em; }
+.tm-facts dd { margin: 4px 0 0; display: flex; align-items: baseline; gap: 5px; }
+.tm-facts b { font-family: var(--font); font-weight: 300; font-size: 30px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tm-facts span { font-size: 12px; color: var(--fog); }
+
+.tm-cta { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 26px; margin-top: 40px; }
+.tm-link { display: inline-flex; align-items: center; gap: 8px; padding: 10px 0; border: 0; background: none; color: var(--paper); font: inherit; font-size: 15px; cursor: pointer; opacity: 0.86; transition: opacity 0.25s; }
+.tm-link:hover { opacity: 1; }
+.tm-link i { font-style: normal; transition: transform 0.35s var(--ease); }
+.tm-link:hover i { transform: translate(2px, 2px); }
+a.tm-link:hover i { transform: translateX(4px); }
+
+/* 每一处：文字放在一块深色的毛玻璃上（底下的楼是亮的，光靠压暗不够） */
+.tm-stop .tm-col { width: min(400px, 100%); padding: 28px 30px 16px; border-radius: 16px; border: 1px solid rgba(241, 237, 228, 0.12); background: rgba(9, 10, 11, 0.7); -webkit-backdrop-filter: blur(18px) saturate(1.15); backdrop-filter: blur(18px) saturate(1.15); }
+.tm-stop .tm-rows > div:last-child { border-bottom: 0; }
+.tm-no { margin: 0 0 16px; display: flex; align-items: baseline; gap: 8px; color: var(--fog); font-size: 13px; font-variant-numeric: tabular-nums; }
+.tm-no b { color: var(--signal); font-weight: 400; font-size: 15px; }
+.tm-kind { margin: 12px 0 0; font-size: 14px; color: var(--fog); letter-spacing: 0.08em; }
+.tm-rows { margin: 34px 0 0; border-top: 1px solid var(--rule); }
+.tm-rows > div { display: flex; align-items: baseline; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid var(--rule); }
+.tm-rows dt { font-size: 14px; color: rgba(241, 237, 228, 0.7); }
+.tm-rows dd { margin: 0; font-size: 22px; font-weight: 300; font-variant-numeric: tabular-nums; }
+.tm-rows dd span { margin-left: 5px; font-size: 12px; color: var(--fog); }
+/* 文字跟着这一屏进来：先标号，再名字，再数字 */
+.js .tm-stop .tm-col > * , .js .tm-end .tm-col > * { opacity: 0; transform: translateY(14px); transition: opacity 0.7s var(--ease), transform 0.9s var(--ease); }
+.js body[data-step="0"] .tm-stop[data-step="0"] .tm-col > *,
+.js body[data-step="1"] .tm-stop[data-step="1"] .tm-col > *,
+.js body[data-step="2"] .tm-stop[data-step="2"] .tm-col > *,
+.js body[data-step="3"] .tm-stop[data-step="3"] .tm-col > *,
+.js body[data-step="4"] .tm-stop[data-step="4"] .tm-col > *,
+.js body[data-step="5"] .tm-stop[data-step="5"] .tm-col > *,
+.js body[data-step="6"] .tm-stop[data-step="6"] .tm-col > *,
+.js body[data-step="7"] .tm-stop[data-step="7"] .tm-col > *,
+.js body[data-step="end"] .tm-end .tm-col > * { opacity: 1; transform: none; }
+.tm-col > *:nth-child(2) { transition-delay: 0.08s; }
+.tm-col > *:nth-child(3) { transition-delay: 0.16s; }
+.tm-col > *:nth-child(4) { transition-delay: 0.26s; }
+.tm-col > *:nth-child(5) { transition-delay: 0.34s; }
+
+/* 标记 */
+.tm-pin { display: flex; flex-direction: column; align-items: center; cursor: pointer; font-family: var(--font); color: var(--paper); will-change: transform; }
+.tm-pin__no { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1.2px solid rgba(241, 237, 228, 0.9); background: rgba(8, 9, 10, 0.78); font-size: 11.5px; line-height: 1; font-variant-numeric: tabular-nums; transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.35s, color 0.35s, border-color 0.35s; }
+.tm-pin__stem { width: 1px; height: 30px; background: linear-gradient(rgba(241, 237, 228, 0.85), rgba(241, 237, 228, 0.1)); transition: height 0.6s var(--ease); }
+.tm-pin__foot { width: 5px; height: 5px; border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 3px rgba(241, 237, 228, 0.16); }
+.tm-pin.is-passed .tm-pin__no { border-color: rgba(255, 200, 87, 0.75); color: var(--signal); }
+.tm-pin.is-active { z-index: 5; }
+.tm-pin.is-active .tm-pin__no { transform: scale(1.22); background: var(--signal); border-color: var(--signal); color: #14110a; }
+.tm-pin.is-active .tm-pin__stem { height: 46px; background: linear-gradient(#ffc857, rgba(255, 200, 87, 0.15)); }
+.tm-pin.is-active .tm-pin__foot { background: var(--signal); box-shadow: 0 0 0 4px rgba(255, 200, 87, 0.2); }
+/* 小卡片：只有当前这一处才展开；先放大一点再收住 */
+.tm-pin__card { margin-bottom: 9px; padding: 9px 13px 10px; border-radius: 10px; border: 1px solid rgba(241, 237, 228, 0.16); background: rgba(12, 13, 14, 0.74); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); white-space: nowrap; text-align: left;
+  opacity: 0; transform: translateY(8px) scale(0.92); transform-origin: 50% 100%; pointer-events: none; transition: opacity 0.3s, transform 0.5s cubic-bezier(0.34, 1.4, 0.64, 1); }
+.tm-pin__card b { display: block; font-weight: 500; font-size: 13.5px; line-height: 1.3; letter-spacing: 0.04em; }
+.tm-pin__card span { display: block; margin-top: 2px; font-size: 11.5px; color: var(--fog); letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+.tm-pin.is-active .tm-pin__card { opacity: 1; transform: none; transition-delay: 0.9s; }
+.tm-pin:hover .tm-pin__no { transform: scale(1.14); }
+
+/* 路线条 */
+.tm-strip { position: fixed; z-index: 3; right: var(--pad); bottom: 30px; width: min(420px, calc(100vw - 2 * var(--pad))); padding: 12px 16px 8px; border-radius: 12px; border: 1px solid rgba(241, 237, 228, 0.14); background: rgba(12, 13, 14, 0.66); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); opacity: 0; transform: translateY(10px); transition: opacity 0.8s var(--ease) 0.6s, transform 0.8s var(--ease) 0.6s; }
+.tm-ready .tm-strip { opacity: 1; transform: none; }
+.tm-strip__head { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; color: var(--fog); letter-spacing: 0.06em; }
+.tm-strip__head span:last-child { color: var(--paper); font-variant-numeric: tabular-nums; }
+.tm-strip svg { display: block; width: 100%; height: 34px; margin-top: 2px; overflow: visible; }
+.s-base { stroke: rgba(241, 237, 228, 0.3); stroke-width: 1; stroke-dasharray: 1 3; vector-effect: non-scaling-stroke; }
+.s-walk { stroke: #ffc857; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.s-tick line { stroke: rgba(241, 237, 228, 0.5); stroke-width: 1; vector-effect: non-scaling-stroke; transition: stroke 0.4s; }
+.s-tick text { fill: var(--fog); font-size: 8.5px; font-family: var(--font); transition: fill 0.4s; }
+.s-tick.is-on line { stroke: #ffc857; }
+.s-tick.is-on text { fill: #ffc857; }
+.s-dot { fill: #ffc857; }
+
+.tm-note { position: fixed; z-index: 3; left: var(--pad); bottom: 12px; margin: 0; font-size: 11px; color: rgba(154, 156, 158, 0.8); letter-spacing: 0.04em; pointer-events: none; }
+.tm-credit { z-index: 3; }
+.tm-nomap .tm-strip, .tm-nomap .tm-credit { display: none; }
+
+@media (max-width: 860px) {
+  .tm-shade { background: linear-gradient(180deg, rgba(5, 6, 7, 0.75) 0%, rgba(5, 6, 7, 0) 14%, rgba(5, 6, 7, 0) 40%, rgba(5, 6, 7, 0.86) 62%, rgba(5, 6, 7, 0.96) 100%); }
+  .tm-sec { align-items: flex-end; padding: 80px 20px 104px; }
+  .tm-col { width: 100%; }
+  .tm-stop .tm-col { padding: 18px 18px 6px; }
+  .tm-title { font-size: 44px; }
+  .tm-h2 { font-size: 30px; }
+  .tm-lead { font-size: 15px; margin-top: 14px; }
+  .tm-facts { grid-template-columns: repeat(4, 1fr); gap: 0 12px; margin-top: 22px; padding-top: 16px; }
+  .tm-facts b { font-size: 22px; }
+  .tm-cta { margin-top: 24px; }
+  .tm-rows { margin-top: 18px; }
+  .tm-strip { left: 20px; right: 20px; bottom: 34px; width: auto; padding: 8px 12px 4px; }
+  .tm-note { left: 20px; bottom: 10px; }
+  .tm-credit { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .tm-stop .tm-col > *, .js .tm-end .tm-col > * { transition: none; }
+  .tm-pin__card, .tm-pin__no, .tm-pin__stem { transition: none; }
+}
+
+/* ── 每个主题一张图：类型、照片、提示 ─────────────────────────────────────────── */
+.tm-genre { margin: 18px 0 0; display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--fog); letter-spacing: 0.1em; }
+.tm-genre b { padding: 5px 14px 6px; border: 1px solid rgba(241, 237, 228, 0.34); border-radius: 999px; color: var(--paper); font-weight: 400; font-size: 13px; letter-spacing: 0.12em; }
+.tm-h2--stop { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.3; }
+.tm-hint { margin: 18px 0 0; font-size: 12.5px; color: var(--fog); letter-spacing: 0.04em; }
+.tm-hint:empty { display: none; }
+.tm-photo { margin: -28px -30px 22px; border-radius: 16px 16px 0 0; overflow: hidden; position: relative; aspect-ratio: 16 / 10; background: #0d0f10; }
+.tm-photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(0.9) contrast(1.02); }
+.tm-photo figcaption { position: absolute; right: 8px; bottom: 6px; padding: 2px 7px; border-radius: 4px; background: rgba(5, 6, 7, 0.6); font-size: 10px; color: rgba(241, 237, 228, 0.78); letter-spacing: 0.02em; }
+.tm-pin--via .tm-pin__no { width: 14px; height: 14px; font-size: 0; }
+.tm-pin--via.is-active .tm-pin__no { width: 18px; height: 18px; }
+.tm-sight { display: flex; align-items: center; gap: 6px; font-family: var(--font); pointer-events: auto; cursor: default; }
+.tm-sight i { width: 5px; height: 5px; border-radius: 50%; background: rgba(241, 237, 228, 0.75); box-shadow: 0 0 0 3px rgba(241, 237, 228, 0.12); }
+.tm-sight span { font-size: 11px; color: rgba(241, 237, 228, 0.86); letter-spacing: 0.06em; white-space: nowrap; text-shadow: 0 1px 6px #000, 0 0 2px #000; opacity: 0; transform: translateX(-4px); transition: opacity 0.25s, transform 0.35s var(--ease); }
+.tm-sight:hover span { opacity: 1; transform: none; }
+.s-tick.is-off line { stroke-dasharray: 2 2; }
+@media (max-width: 860px) { .tm-photo { margin: -18px -18px 14px; } }
+.tm-photo figcaption a { color: inherit; text-decoration: none; }
+.tm-photo figcaption a:hover { text-decoration: underline; }
+.tm-title { text-wrap: balance; }
+.tm-title--long { font-size: clamp(36px, 4.2vw, 62px); line-height: 1.16; }
+.en .tm-title--long { font-size: clamp(32px, 3.6vw, 54px); }
+/* 文字不加框（2026-11-28）：每一站的文字和地图上的小卡片都去掉边线，只留一层压暗的底 */
+.tm-stop .tm-col { border: 0; }
+.tm-pin__card { border: 0; }
+.tm-strip { border: 0; }
+
+/* ── 2026-11-28 学自参考图的一套画法：城市退成白模，路线是一条朱红的宽带子，站是圆形的照片（黑白 → 轮到时变彩色）──── */
+.tm-pin__dot { position: relative; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--paper); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5); transition: width 0.6s cubic-bezier(0.34, 1.4, 0.64, 1), height 0.6s cubic-bezier(0.34, 1.4, 0.64, 1), background 0.35s; }
+.tm-pin__dot .tm-pin__no { width: auto; height: auto; border: 0; background: none; color: #14110a; font-size: 13px; font-weight: 500; transform: none !important; }
+.tm-pin--via:not(.tm-pin--pic) .tm-pin__dot { width: 16px; height: 16px; }
+.tm-pin--via .tm-pin__no { width: auto; height: auto; font-size: 0; }
+.tm-pin--pic .tm-pin__dot { width: 62px; height: 62px; padding: 3px; }
+.tm-pin--pic img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.08) brightness(0.92); transition: filter 0.6s; }
+.tm-pin--pic .tm-pin__no { position: absolute; left: -6px; top: -6px; display: grid; place-items: center; width: 24px !important; height: 24px !important; border-radius: 50%; background: var(--lamp) !important; color: #fff !important; font-size: 12px !important; box-shadow: 0 0 0 2.5px var(--paper); }
+.tm-pin__stem { background: var(--paper) !important; width: 2px; height: 22px; }
+.tm-pin__foot { background: var(--lamp); box-shadow: 0 0 0 3px var(--paper); width: 7px; height: 7px; }
+.tm-pin.is-passed .tm-pin__dot { background: #f6c9bd; }
+.tm-pin.is-active .tm-pin__dot { background: var(--lamp); width: 38px; height: 38px; }
+.tm-pin.is-active .tm-pin__dot .tm-pin__no { color: #fff; }
+.tm-pin--pic.is-active .tm-pin__dot { width: 118px; height: 118px; padding: 4px; background: var(--paper); }
+.tm-pin--pic.is-active img { filter: none; }
+.tm-pin.is-active .tm-pin__stem { height: 34px; }
+.tm-pin.is-active .tm-pin__foot { background: var(--lamp); box-shadow: 0 0 0 3px var(--paper), 0 0 0 9px rgba(255, 90, 54, 0.28); }
+.tm-pin:hover .tm-pin__dot { transform: scale(1.08); }
+.tm-pin__card { background: var(--paper); color: #14110a; border-radius: 6px; padding: 6px 11px 7px; }
+.tm-pin__card span { color: rgba(20, 17, 10, 0.6); }
+/* 和带子同一个颜色：编号、进度条 */
+.tm-no b { color: var(--lamp); }
+.s-walk { stroke: var(--lamp); stroke-width: 3; } .s-dot { fill: var(--lamp); } .s-tick.is-on line { stroke: var(--lamp); } .s-tick.is-on text { fill: var(--lamp); }
+.tm-photo img { filter: none; }
+
+/* ── 一个主题一页（2026-11-28）：封面不大，放在标题旁边；最后一屏是怎么玩、须知和购买 ─────────────── */
+.tm-head { display: grid; grid-template-columns: 104px 1fr; gap: 22px; align-items: end; }
+.tm-cover { margin: 0; aspect-ratio: 3 / 4; border-radius: 8px; overflow: hidden; background: #101214; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55); }
+.tm-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tm-head .tm-eyebrow { margin-bottom: 10px; }
+.tm-head .tm-title { font-size: clamp(34px, 3.9vw, 58px); }
+.tm-head .tm-title--long { font-size: clamp(27px, 2.9vw, 42px); line-height: 1.2; }
+.tm-genre { margin-top: 12px; }
+.tm-genre b { padding: 0; border: 0; border-radius: 0; color: var(--lamp); letter-spacing: 0.14em; }
+.tm-hero .tm-lead { font-size: 15px; margin-top: 20px; }
+.tm-hero .tm-facts { margin-top: 24px; padding-top: 18px; }
+.tm-hero .tm-cta { margin-top: 26px; }
+.tm-cta .btn b { font-weight: 500; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.tm-how { list-style: none; display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 0 26px; margin: 30px 0 0; padding: 0; }
+.tm-how li { display: grid; gap: 10px; font-size: 13px; color: rgba(241, 237, 228, 0.86); }
+.tm-how svg { width: 26px; height: 26px; fill: none; stroke: var(--lamp); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.tm-notes { margin-top: 26px; }
+.tm-notes summary { display: inline-flex; align-items: center; gap: 10px; padding: 6px 0; list-style: none; cursor: pointer; font-size: 14px; border-bottom: 1px solid rgba(241, 237, 228, 0.3); }
+.tm-notes summary::-webkit-details-marker { display: none; }
+.tm-notes summary i { font-style: normal; color: var(--lamp); transition: transform 0.4s; }
+.tm-notes[open] summary i { transform: rotate(45deg); }
+.tm-notes p { margin: 14px 0 0; font-size: 13.5px; line-height: 1.9; color: rgba(241, 237, 228, 0.72); max-height: 34vh; overflow: auto; }
+.tm-legal { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 34px 0 0; font-size: 12px; color: var(--fog); }
+.tm-legal a { color: inherit; text-decoration: none; } .tm-legal a:hover { color: var(--paper); }
+.tm-end .tm-col { width: min(520px, 100%); }
+@media (max-width: 860px) { .tm-head { grid-template-columns: 72px 1fr; gap: 14px; } .tm-how { grid-template-columns: repeat(2, auto); gap: 16px 26px; } }
+.tm-shade { background: linear-gradient(90deg, rgba(5, 6, 7, 0.96) 0%, rgba(5, 6, 7, 0.9) 34%, rgba(5, 6, 7, 0.4) 52%, rgba(5, 6, 7, 0) 64%), linear-gradient(180deg, rgba(5, 6, 7, 0.7) 0%, rgba(5, 6, 7, 0) 16%, rgba(5, 6, 7, 0) 78%, rgba(5, 6, 7, 0.75) 100%); }
+/* 手机：上面那条规则是给宽屏的（左边压暗），写在它后面再盖一次——上面露出地图，下半屏压暗好读字（2026-11-29 上线前检查时发现被盖掉了） */
+@media (max-width: 860px) {
+  .tm-shade { background: linear-gradient(180deg, rgba(5, 6, 7, 0.75) 0%, rgba(5, 6, 7, 0) 14%, rgba(5, 6, 7, 0.1) 30%, rgba(5, 6, 7, 0.88) 44%, rgba(5, 6, 7, 0.97) 100%); }
+}

@@ -1,0 +1,40 @@
+/* 模式页第三种地图画法“立体”（src/ip/sharp.js）：容器和地图上的标记 */
+.sharp, .sharp.maplibregl-map { position: fixed; inset: 0; z-index: 0; background: #0a0c0d; opacity: 0; visibility: hidden; transition: opacity 0.9s var(--ease), visibility 0s 0.9s; }
+.sharp.is-on.is-ready { opacity: 1; visibility: visible; transition: opacity 0.9s var(--ease); }
+.sharp .maplibregl-canvas { outline: none; }
+/* ── 地图上的标记 ── */
+.md-mk > div { transition: opacity 0.45s, transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1); }
+.md-mk.is-off > div { opacity: 0; transform: translateY(8px) scale(0.6); pointer-events: none; }
+/* 01 路线上的站 */
+.md-pin { display: flex; flex-direction: column; align-items: center; font-family: var(--font); color: var(--paper); }
+.md-pin__no { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1.2px solid rgba(241, 237, 228, 0.9); background: rgba(8, 9, 10, 0.78); font-size: 11.5px; line-height: 1; transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.35s, color 0.35s, border-color 0.35s; }
+.md-pin__stem { width: 1px; height: 30px; background: linear-gradient(rgba(241, 237, 228, 0.85), rgba(241, 237, 228, 0.1)); transition: height 0.6s var(--ease); }
+.md-pin__foot { width: 5px; height: 5px; border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 3px rgba(241, 237, 228, 0.16); }
+.md-pin__card { margin-bottom: 9px; padding: 8px 13px 9px; border-radius: 10px; border: 1px solid rgba(241, 237, 228, 0.16); background: rgba(12, 13, 14, 0.76); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); white-space: nowrap; opacity: 0; transform: translateY(8px) scale(0.92); transform-origin: 50% 100%; transition: opacity 0.3s, transform 0.5s cubic-bezier(0.34, 1.4, 0.64, 1); }
+.md-pin__card b { font-weight: 500; font-size: 13px; letter-spacing: 0.04em; }
+.md-mk.is-done .md-pin__no { border-color: rgba(255, 90, 54, 0.8); color: #ff8f73; }
+.md-mk.is-on { z-index: 5; }
+.md-mk.is-on .md-pin__no { transform: scale(1.22); background: #ff5a36; border-color: #ff5a36; color: #150805; }
+.md-mk.is-on .md-pin__stem { height: 46px; background: linear-gradient(#ff5a36, rgba(255, 90, 54, 0.15)); }
+.md-mk.is-on .md-pin__card { opacity: 1; transform: none; transition-delay: 0.8s; }
+/* 02 门店卡：一张小卡片，去过就亮 */
+.md-shop { width: 15px; height: 20px; border-radius: 3px; border: 1.2px solid rgba(241, 237, 228, 0.75); background: rgba(8, 9, 10, 0.7); position: relative; transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.35s, border-color 0.35s, box-shadow 0.6s; }
+.md-shop i { position: absolute; left: 3px; right: 3px; top: 4px; height: 1.2px; background: rgba(241, 237, 228, 0.6); box-shadow: 0 4px 0 rgba(241, 237, 228, 0.4); }
+.md-mk.is-on .md-shop { background: #ffc857; border-color: #ffc857; transform: scale(1.35) rotate(-6deg); box-shadow: 0 0 22px rgba(255, 200, 87, 0.65); }
+.md-mk.is-on .md-shop i { background: rgba(20, 16, 6, 0.75); box-shadow: 0 4px 0 rgba(20, 16, 6, 0.5); }
+/* 04 走着的人 */
+.md-you { width: 14px; height: 14px; border-radius: 50%; background: #f4f8fa; box-shadow: 0 0 0 5px rgba(223, 233, 238, 0.22), 0 0 26px rgba(223, 233, 238, 0.8); position: relative; }
+.md-you i { position: absolute; inset: -4px; border-radius: 50%; border: 1px solid rgba(223, 233, 238, 0.8); animation: md-ping 2s ease-out infinite; }
+@keyframes md-ping { 0% { transform: scale(0.6); opacity: 1; } 100% { transform: scale(4.6); opacity: 0; } }
+/* 05 地标上的入口：一束光、一个圈、一张标签 */
+.md-gate { display: flex; flex-direction: column; align-items: center; font-family: var(--font); color: var(--paper); }
+.md-gate__beam { width: 2px; height: 70px; background: linear-gradient(rgba(241, 237, 228, 0), rgba(241, 237, 228, 0.85)); transition: height 0.9s var(--ease), width 0.6s, box-shadow 0.6s; }
+.md-gate__ring { width: 26px; height: 10px; margin-top: -5px; border-radius: 50%; border: 1.2px solid rgba(241, 237, 228, 0.8); }
+.md-gate__chip { margin-bottom: 8px; padding: 8px 13px 9px; border-radius: 10px; border: 1px solid rgba(241, 237, 228, 0.18); background: rgba(12, 13, 14, 0.76); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); white-space: nowrap; text-align: left; opacity: 0; transform: translateY(8px) scale(0.92); transform-origin: 50% 100%; transition: opacity 0.3s, transform 0.5s cubic-bezier(0.34, 1.4, 0.64, 1); }
+.md-gate__chip b { display: block; font-weight: 500; font-size: 13.5px; letter-spacing: 0.1em; }
+.md-gate__chip span { display: block; margin-top: 2px; font-size: 11.5px; color: var(--fog); letter-spacing: 0.04em; }
+.md-mk.is-on .md-gate__beam { height: 150px; width: 3px; box-shadow: 0 0 18px 3px rgba(241, 237, 228, 0.5); }
+.md-mk.is-on .md-gate__ring { animation: md-gate 1.8s ease-out infinite; }
+.md-mk.is-on .md-gate__chip { opacity: 1; transform: none; transition-delay: 0.9s; }
+@keyframes md-gate { 0% { box-shadow: 0 0 0 0 rgba(241, 237, 228, 0.7); } 100% { box-shadow: 0 0 0 16px rgba(241, 237, 228, 0); } }
+

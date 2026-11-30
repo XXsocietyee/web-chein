@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>城市主题 · 城瘾</title>
+  <meta name="description" content="每个主题发生在哪座城市的哪条街：起点、途经和各站。" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#050607" />
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/src/home/home.css" />
+  <link rel="stylesheet" href="/src/topicmap/topicmap.css" />
+</head>
+<body class="tm">
+  <a class="skip" href="#story" data-en="Skip to the content">跳到正文</a>
+
+  <!-- 地图：真实的街道和楼，瓦片按镜头的远近现取，所以怎么拉近都是清楚的 -->
+  <div class="tm-map" id="map" aria-hidden="true"></div>
+  <div class="tm-shade" aria-hidden="true"></div>
+
+  <header class="hd" id="hd">
+    <a class="hd__logo" href="/" aria-label="城瘾首页" data-en-label="Chein home">
+      <img src="/assets/logo-header.png" width="41" height="36" alt="城瘾" />
+    </a>
+    <nav class="hd__nav" aria-label="主导航" data-en-label="Main">
+      <a href="/" data-en="Home">首页</a>
+      <a href="/ip.html" data-en="Modes">模式</a>
+      <a href="/build.html" data-en="Build">构建</a>
+      <a href="/about.html" data-en="Partner">合作</a>
+    </nav>
+    <div class="hd__side">
+      <button type="button" class="hd__lang" id="langBtn" aria-label="Switch language">EN</button>
+      <a class="hd__login" id="authLink" href="/login.html" data-en="Sign in">登录</a>
+    </div>
+  </header>
+
+  <main id="story">
+    <!-- 一个主题一页：封面（不大）、类型、几个数字、价格；往下滚就是这条线，一站一站 -->
+    <section class="tm-sec tm-hero" data-scene data-step="-1">
+      <div class="tm-col">
+        <div class="tm-head">
+          <figure class="tm-cover"><img id="heroCover" alt="" /></figure>
+          <div>
+            <p class="tm-eyebrow" id="heroEyebrow"></p>
+            <h1 class="tm-title" id="heroTitle"></h1>
+            <p class="tm-genre"><b id="heroGenre"></b></p>
+          </div>
+        </div>
+        <p class="tm-lead" id="heroLead"></p>
+        <dl class="tm-facts" id="heroFacts"></dl>
+        <div class="tm-cta">
+          <a class="btn btn--lamp" data-buy href="/topics.html"><span data-en="Buy">购买</span> <b id="heroPrice"></b></a>
+          <a class="tm-link" href="/pass.html"><span data-en="30-day pass ¥39">30 天通行证 ¥39</span><i aria-hidden="true">→</i></a>
+          <button type="button" class="tm-link" id="walkBtn"><span data-en="The route">看路线</span><i aria-hidden="true">↓</i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 每个地点一屏，由 main.js 按数据生成 -->
+    <div id="stops"></div>
+
+    <section class="tm-sec tm-end" data-scene data-step="end">
+      <div class="tm-col">
+        <h2 class="tm-h2" id="endTitle" data-en="The clues only show up on the street.">线索到了街上才出现。</h2>
+        <p class="tm-hint" id="endNote"></p>
+        <ol class="tm-how">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span data-en="Order online">在线下单</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-10.5a6.5 6.5 0 0 0-13 0C5.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg><span data-en="Walk there">走到那条街</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4M8 12h8"/></svg><span data-en="Solve on site">在现场解谜</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L5 11l4 4"/><path d="M5 11h9a5 5 0 0 1 0 10h-3"/></svg><span data-en="Full refund if unused">没核销全额退</span></li>
+        </ol>
+        <details class="tm-notes" id="notes" hidden><summary><span data-en="Before you go">出发前须知</span><i aria-hidden="true">+</i></summary><p id="notesText"></p></details>
+        <div class="tm-cta">
+          <a class="btn btn--lamp" data-buy href="/topics.html"><span data-en="Buy">购买</span> <b id="endPrice"></b></a>
+          <a class="tm-link" href="/topics.html"><span data-en="All themes">全部主题</span><i aria-hidden="true">→</i></a>
+        </div>
+        <p class="tm-legal"><a href="/help.html#refund" data-en="Refund rules">退款规则</a><a href="/terms.html" data-en="Terms">服务条款</a><span data-en="Operated by Shanghai Chengyin Technology">上海城瘾科技有限公司（自营）</span></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 路线条：整条街拉直了看，地点按真实的距离排开 -->
+  <div class="tm-strip" id="strip" aria-hidden="true">
+    <div class="tm-strip__head"><span id="stripName"></span><span id="stripAt"></span></div>
+    <svg viewBox="0 0 400 34" preserveAspectRatio="none" id="stripSvg"></svg>
+  </div>
+
+  <p class="mapcredit tm-credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a></p>
+
+<noscript><div style="position:relative;z-index:5;padding:120px 24px;max-width:640px"><p>这一页需要打开 JavaScript 才能看到地图。<a href="/topics.html">全部主题</a></p></div></noscript>
+
+  <script type="module" src="/src/topicmap/main.js"></script>
+</body>
+</html>

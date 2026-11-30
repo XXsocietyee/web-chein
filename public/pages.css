@@ -1,0 +1,51 @@
+/* 内容页（IP / 我的家）：拼贴感——纯色色块、大号数字、粗黑标题，压在夜色底上 */
+.pg-main { max-width: 1180px; }
+.pg-hero { padding: clamp(24px, 6vh, 72px) 0 clamp(28px, 6vh, 64px); }
+.pg-title { margin: 0; font-size: clamp(36px, 6vw, 84px); font-weight: 500; line-height: 1.08; letter-spacing: 0.01em; color: #f1ede4; }
+.pg-lead { max-width: 34em; margin: clamp(18px, 3vh, 32px) 0 0; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.85; color: rgba(241, 237, 228, 0.78); }
+.pg-jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.pg-jump a { padding: 9px 18px; border-radius: 999px; font-size: 14px; color: #0b0d14; font-weight: 500; text-decoration: none; transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+.pg-jump a:nth-child(1) { background: #ff5a36; } .pg-jump a:nth-child(2) { background: #ffd23f; }
+.pg-jump a:nth-child(3) { background: #ff7a2f; } .pg-jump a:nth-child(4) { background: #ffc857; }
+.pg-jump a:hover { transform: translateY(-3px) rotate(-2deg); }
+
+.pg-model { display: grid; grid-template-columns: minmax(100px, 0.24fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); padding: clamp(36px, 8vh, 88px) 0; border-top: 1px solid rgba(241, 237, 228, 0.14); scroll-margin-top: 80px; }
+.pg-model__no {
+  align-self: start; aspect-ratio: 1 / 1.12; display: flex; align-items: flex-end; justify-content: flex-start; padding: 0 0 6px 16px;
+  background: var(--tone); color: #0b0d14; font-size: clamp(64px, 9vw, 130px); font-weight: 500; line-height: 0.82;
+  transform: rotate(-2.5deg); box-shadow: 10px 10px 0 rgba(241, 237, 228, 0.08);
+}
+.pg-model:nth-of-type(even) .pg-model__no { transform: rotate(2deg); }
+.pg-model h2 { margin: 0; font-size: clamp(26px, 3.4vw, 48px); font-weight: 500; line-height: 1.12; color: #f1ede4; }
+.pg-model__one { margin: 10px 0 0; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.5; color: var(--tone); }
+.pg-model__body > p:not(.pg-model__one) { max-width: 36em; margin: 16px 0 0; line-height: 1.9; color: rgba(241, 237, 228, 0.8); }
+.pg-facts { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 0; max-width: 36em; }
+.pg-facts li { padding: 11px 0; border-top: 1px solid rgba(241, 237, 228, 0.14); font-size: 15px; color: rgba(241, 237, 228, 0.86); }
+.pg-facts b { font-weight: 500; color: var(--tone); font-size: 1.25em; font-variant-numeric: tabular-nums; }
+.pg-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.pg-band { margin: clamp(24px, 6vh, 64px) 0; padding: clamp(28px, 5vw, 56px); background: #1b2bd6; color: #f1ede4; }
+.pg-band h2 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 52px); font-weight: 500; line-height: 1.15; }
+.pg-band p { max-width: 36em; margin: 0; line-height: 1.85; color: rgba(241, 237, 228, 0.9); }
+
+/* 我的家 */
+.pg-home { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 26px 0 34px; }
+.pg-tile { padding: 20px; min-height: 148px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; color: #0b0d14; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+.pg-tile:hover { transform: translateY(-4px) rotate(-1deg); }
+.pg-tile span { font-size: 14px; }
+.pg-tile strong { font-size: clamp(22px, 2.4vw, 34px); font-weight: 500; line-height: 1.2; }
+.pg-tile small { font-size: 13px; opacity: 0.75; }
+.pg-tile:nth-child(1) { background: #ff5a36; } .pg-tile:nth-child(2) { background: #ffd23f; }
+.pg-tile:nth-child(3) { background: #ff7a2f; } .pg-tile:nth-child(4) { background: #ffc857; }
+@media (max-width: 760px) {
+  .pg-model { grid-template-columns: 1fr; }
+  .pg-model__no { width: 132px; }
+  .pg-home { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* IP 页：嵌入原来的 3D 立方体长廊；整页背景是和首页同一座城 */
+.pg-hero { padding-bottom: clamp(16px, 3vh, 28px); }
+.pg-cubes { position: relative; margin: -96px calc(50% - 50vw) 0; height: min(88vh, 820px); }
+body.pg .cy-main { padding-top: 96px; }
+.pg-cubes iframe { width: 100%; height: 100%; border: 0; display: block; background: #04060b; }
+.pg-model, .pg-band { backdrop-filter: none; }
+.pg-model__body { text-shadow: 0 1px 16px rgba(4, 6, 11, 0.9); }

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>服务条款（用户协议） · 城瘾</title>
+  <meta name="description" content="城瘾服务条款——账号规则、在线下单支付、退款取消、商家入驻与平台规范。" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0b0b0f" />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/site-shell.css" />
+  <link rel="stylesheet" href="/portal.css" />
+  <style>
+    .legal h2 { font-size:19px; font-weight:600; color:#fff; margin:32px 0 10px; }
+    .legal p, .legal li { font-size:15px; color:rgba(255,255,255,.78); margin:0 0 12px; line-height:1.9; }
+    .legal a { color:#fff; text-decoration:underline; text-underline-offset:4px; }
+  </style>
+  <link rel="canonical" href="https://chein.ink/terms.html" />
+  <meta property="og:url" content="https://chein.ink/terms.html" />
+</head>
+<body class="cy-portal">
+  <div class="cy-cosmos"></div>
+  <main class="cy-main cy-main--mid legal" id="termsRoot">
+    <p class="cy-eyebrow">LEGAL · 服务条款</p>
+    <h1 class="cy-h1">服务条款（用户协议）</h1>
+    <p class="cy-muted" id="termsMeta" style="margin-bottom:28px;">版本：2.0 · 更新于 2026年11月24日 · 适用主体：上海城瘾科技有限公司</p>
+
+    <div class="cy-card cy-hud-frame" id="termsBody">
+      <h2>1. 协议的接受与适用范围</h2>
+      <p>本服务条款（简称“本协议”）由您与<strong>上海城瘾科技有限公司</strong>（运营网站 <code>chein.ink</code> 及“城瘾”相关服务）共同缔结。您在注册账号、登录、购买主题或通行证、申请商家入驻前，应当仔细阅读并充分理解本协议全部内容。</p>
+
+      <h2>2. 账号注册与使用规范</h2>
+      <p>2.1 您应使用本人合法有效的手机号码及短信验证码进行注册与登录，不得冒用他人身份或恶意批量注册。</p>
+      <p>2.2 您有权通过官网 <a href="/account.html">用户中心</a> 发起账号注销申请。注销前系统将校验是否存在未完成订单，注销完成后个人数据将按《隐私政策》及法律法规要求删除或匿名化处理。</p>
+
+      <h2>3. 商品展示、订单与支付</h2>
+      <p>3.1 网站对平台自营城市探索主题、单次自玩票及 30 天通行证（¥39，一次性直购，不自动续费）实行明码标价。</p>
+      <p>3.2 您确认下单并完成微信支付后即形成有效服务订单；订单状态与凭证可在 <a href="/orders.html">我的订单</a> 中查询。</p>
+
+      <h2>4. 退款与取消规则</h2>
+      <p>平台实行全额退款模型（无阶梯比例扣费）：活动/场次集合前 24 小时可全额退，之后或未到场不退；经典定向主题集合时间前可全额退；自由探索票在有效期内未使用可全额退；已核销或已开玩订单不支持退款。详见 <a href="/help.html#refund">《帮助中心 · 退款规则》</a>。</p>
+
+      <h2>5. 商家入驻与平台交易规范</h2>
+      <p>入驻城瘾平台的商家及俱乐部须提供真实有效的营业执照及场地资质，遵守《平台商家入驻规则》，按明码标价与平台服务标准向用户履约，不得进行虚假宣传或线下欺诈。</p>
+
+      <h2>6. 信息安全与违规处置</h2>
+      <p>用户与商家不得在平台发布违法违规、侵权、色情暴力或欺诈信息。如发现违规行为，任何用户均可通过 <a href="/support.html">客服与举报中心</a> 举报；平台核实后将采取删除内容、限制功能、下架或封禁账号等处置措施。</p>
+
+      <h2>7. 知识产权与免责边界</h2>
+      <p>本网站及平台内主题剧本、界面、商标、文字、图片及软件代码的知识产权归上海城瘾科技有限公司或合法权利人所有。因不可抗力、第三方通信故障或用户自身原因导致的线下行程延误，平台将在合理范围内协助协调处理。</p>
+
+      <h2>8. 争议解决与管辖</h2>
+      <p>本协议适用中华人民共和国法律。因本协议或平台服务产生的争议，双方应友好协商解决；协商不成的，任一方均可向<strong>上海城瘾科技有限公司所在地有管辖权的人民法院</strong>提起诉讼。</p>
+    </div>
+  </main>
+  <script src="/site-shell.js" defer></script>
+  <script type="module">
+    import { getAgreement } from './src/web/api.js';
+    getAgreement('user_agreement').then((res) => {
+      if (res && res.code === 200 && res.data && res.data.content) {
+        document.getElementById('termsBody').innerHTML = res.data.content;
+        if (res.data.version) {
+          document.getElementById('termsMeta').textContent = `版本：${res.data.version} · 线上生效协议`;
+        }
+      }
+    }).catch(() => {});
+  </script>
+</body>
+</html>

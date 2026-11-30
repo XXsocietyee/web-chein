@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>城瘾创作者工作台 · 地图路线与多章节主题编辑器</title>
+  <meta name="description" content="城瘾网页版地图路线与多章节主题编辑器：支持在暗色交互地图上点击打点、编排多章节剧情与谜题、配置商家承接与直接发布主题。" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#05070e" />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/site-shell.css" />
+  <link rel="stylesheet" href="/portal.css" />
+  <style>
+    .cy-studio-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 24px; align-items: start; }
+    .cy-studio-grid > * { min-width: 0; }
+    @media (max-width: 960px) { .cy-studio-grid { grid-template-columns: minmax(0, 1fr); } }
+    .cy-map-box {
+      width: 100%; height: 420px; border-radius: 8px; overflow: hidden;
+      border: 1px solid var(--cy-line); background: #0b0b10; position: relative; z-index: 1;
+    }
+    .cy-map-box .leaflet-tile-pane {
+      filter: invert(100%) hue-rotate(190deg) brightness(90%) contrast(92%) saturate(80%);
+    }
+    .cy-chapter-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border-radius: 8px; border: 1px solid var(--cy-line);
+      background: transparent; color: var(--cy-mut); font-size: 13px; cursor: pointer;
+    }
+    .cy-chapter-pill.is-active {
+      background: #ffffff; border-color: #ffffff; color: #000000; font-weight: 600;
+    }
+    .cy-node-item {
+      padding: 14px; border-radius: 8px; border: 1px solid var(--cy-line);
+      background: #000; display: grid; gap: 10px;
+    }
+    .cy-pin-badge {
+      width: 26px; height: 26px; border-radius: 50%; background: #ffffff; color: #000000;
+      font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center;
+      border: 2px solid #000000; box-shadow: 0 0 12px rgba(255, 90, 54, 0.75);
+    }
+  </style>
+</head>
+<body class="cy-portal" data-theme="creators">
+  <div class="cy-cosmos"></div>
+  <main class="cy-main">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px;">
+      <div>
+        <p class="cy-eyebrow">QUEST STUDIO V2 · 地图路线与多章节主题编辑器</p>
+        <h1 class="cy-h1" style="margin-bottom:6px;">创作多章节城市探索主题</h1>
+        <p class="cy-lead" style="margin-bottom:0;">在真实地图上点击打点规划路线，编排多章节剧情与谜题，配置票价与商家承接，直接对接 <code>/api/topic/v2/create</code>。</p>
+      </div>
+      <div id="authBanner"></div>
+    </div>
+
+    <div class="cy-tabs" id="studioTabs">
+      <button class="cy-tab is-active" data-tab="editor" type="button">1. 地图路线编辑器（V2 多章节）</button>
+      <button class="cy-tab" data-tab="myList" type="button">2. 我发布的主题库</button>
+      <button class="cy-tab" data-tab="guide" type="button">3. 创作规范与分成机制</button>
+    </div>
+
+    <!-- TAB 1: 多章节 + 地图路线编辑器 -->
+    <section id="tab-editor">
+      <div class="cy-studio-grid">
+        <!-- 左侧：基础配置 + 章节与点位编排 -->
+        <div style="display:grid;gap:20px;">
+          <section class="cy-card">
+            <h2 style="margin:0 0 14px;font-size:19px;color:#fff;">一、主题基础与商业化设置</h2>
+            <div class="cy-form">
+              <div class="cy-grid cy-grid--2" style="gap:12px;">
+                <div class="cy-field-group">
+                  <label class="cy-label" for="topicTitle">主题名称 *</label>
+                  <input class="cy-input" id="topicTitle" type="text" placeholder="例如：武康路午夜密码" />
+                </div>
+                <div class="cy-field-group">
+                  <label class="cy-label" for="topicCity">切换城市地图中心</label>
+                  <select class="cy-select" id="topicCity">
+                    <option value="shanghai">上海（武康路 / 静安）</option>
+                    <option value="hangzhou">杭州（西湖 / 龙井）</option>
+                    <option value="xian">西安（大唐不夜城）</option>
+                    <option value="sanya">三亚（蜈支洲 / 海棠湾）</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="cy-field-group">
+                <label class="cy-label" for="topicStory">主题背景故事（journeyStory）*</label>
+                <textarea class="cy-textarea" id="topicStory" style="min-height:76px;" placeholder="描述整个城市主题的世界观与探索目标..."></textarea>
+              </div>
+
+              <div class="cy-grid cy-grid--3" style="gap:12px;">
+                <div class="cy-field-group">
+                  <label class="cy-label" for="topicPrice">自玩单次票价（元）</label>
+                  <input class="cy-input" id="topicPrice" type="number" step="0.1" min="0" value="29.9" />
+                </div>
+                <div class="cy-field-group">
+                  <label class="cy-label" for="topicTeam">组队人数上限</label>
+                  <input class="cy-input" id="topicTeam" type="number" min="1" max="20" value="4" />
+                </div>
+                <div class="cy-field-group">
+                  <label class="cy-label" for="topicOpenMerchant">合作模式</label>
+                  <select class="cy-select" id="topicOpenMerchant">
+                    <option value="1">开放商家节点承接</option>
+                    <option value="0">纯平台/个人自营</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="cy-card">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+              <h2 style="margin:0;font-size:19px;color:#fff;">二、章节与路线点位编排</h2>
+              <button class="cy-btn cy-btn--ghost cy-btn--sm" id="addChapterBtn" type="button">+ 新增章节</button>
+            </div>
+
+            <div id="chapterTabs" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;"></div>
+
+            <div class="cy-form" style="margin-bottom:18px;">
+              <div class="cy-field-group">
+                <label class="cy-label" for="chapName">当前章节标题</label>
+                <input class="cy-input" id="chapName" type="text" placeholder="例如：第一章 · 雾夜电报" />
+              </div>
+              <div class="cy-field-group">
+                <label class="cy-label" for="chapStory">章节开场剧情块（Story Block）</label>
+                <textarea class="cy-textarea" id="chapStory" style="min-height:70px;" placeholder="进入本章节时向玩家展示的剧情文本..."></textarea>
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <strong style="font-size:14px;color:var(--cy-accent);">本章点位节点（点击右侧地图可直接打点添加）</strong>
+              <button class="cy-btn cy-btn--ghost cy-btn--sm" id="addNodeBtn" type="button">+ 手动加点位</button>
+            </div>
+
+            <div id="nodesContainer" style="display:grid;gap:12px;"></div>
+          </section>
+
+          <section class="cy-card">
+            <label class="cy-check" style="margin-bottom:14px;">
+              <input type="checkbox" id="topicAgree" checked />
+              <span>我确认所创作多章节路线与剧情合法原创，遵守平台先审后发内容安全规范。</span>
+            </label>
+            <div class="cy-msg" id="studioMsg" style="margin-bottom:14px;"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;">
+              <button class="cy-btn cy-btn--ghost" id="saveDraftBtn" type="button">保存草稿</button>
+              <button class="cy-btn cy-btn--primary" id="publishTopicBtn" type="button">正式发布主题（V2）</button>
+              <button class="cy-btn cy-btn--ghost" id="simPlayBtn" type="button">▶ 手机端模拟试玩</button>
+              <button class="cy-btn cy-btn--ghost" id="exportJsonBtn" type="button">导出 JSON</button>
+              <label class="cy-btn cy-btn--ghost" style="cursor:pointer;">导入 JSON<input id="importJsonInput" type="file" accept=".json" style="display:none;" /></label>
+            </div>
+          </section>
+        </div>
+
+        <!-- 右侧：Leaflet 交互式暗色路线地图 + 地名搜索飞点 + NASA Eyes 遥测 HUD -->
+        <aside style="position:sticky;top:88px;display:grid;gap:18px;">
+          <div class="cy-card cy-hud-frame">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+              <p class="cy-eyebrow" style="margin:0;display:inline-flex;align-items:center;gap:6px;"><i class="cy-pulse-dot"></i> TACTICAL MAP · 单击打点 / 拖拽改坐标</p>
+              <span class="cy-badge cy-badge--accent" id="routeStats">0 点位 · 0.0 km</span>
+            </div>
+            <form id="geoSearchForm" style="display:flex;gap:8px;margin-bottom:10px;">
+              <input class="cy-input" id="geoQuery" type="search" placeholder="搜索真实地名飞点（如：武康大楼、外滩、大唐不夜城）" style="padding:8px 12px;font-size:13px;" />
+              <button class="cy-btn cy-btn--ghost cy-btn--sm" type="submit" style="flex:none;">搜索定位</button>
+            </form>
+            <div id="routeMap" class="cy-map-box"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-family:var(--cy-mono);font-size:11px;color:rgba(255,255,255,0.5);">
+              <span id="mapTelemetry">CURSOR: 31.2116°N, 121.4384°E · GEOFENCE 50M</span>
+              <span id="autosaveBadge">本地自动保存已开启</span>
+            </div>
+          </div>
+
+          <div class="cy-card">
+            <h3 style="margin:0 0 10px;font-size:16px;color:#fff;">路线总览（实时同步）</h3>
+            <div id="routeSummary" class="cy-muted" style="font-size:13px;line-height:1.8;">暂无点位</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: 我发布的主题库 -->
+    <section id="tab-myList" hidden>
+      <div class="cy-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <h2 style="margin:0;font-size:20px;color:#fff;">我发布的主题（<code>/api/topic/list</code>）</h2>
+          <button class="cy-btn cy-btn--ghost cy-btn--sm" id="refreshMyBtn" type="button">刷新列表</button>
+        </div>
+        <div id="myTopicsWrap" class="cy-grid" style="gap:14px;">
+          <div class="cy-muted">请先登录后查看您发布的主题。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 创作规范 -->
+    <section id="tab-guide" hidden>
+      <div class="cy-grid cy-grid--2">
+        <div class="cy-card">
+          <h2 style="margin:0 0 12px;font-size:20px;color:#fff;">为什么使用 V2 多章节地图编辑器？</h2>
+          <p class="cy-muted">参照国际城市探索平台（Questo）及开源地理路线编辑器架构，城瘾网页工作台支持将多个真实地标串联成连续剧情章节：</p>
+          <ul style="color:var(--cy-mut);font-size:14px;line-height:1.9;padding-left:18px;">
+            <li><strong>真实地理围栏点位：</strong>每个点位绑定经纬度，支持到点 GPS 打卡（<code>locationRequired=true</code>）或线上纯剧情分支（<code>false</code>）。</li>
+            <li><strong>商家节点招商：</strong>开启「开放商家节点承接」后，合作门店可在商家工作台报名承接对应章节站点。</li>
+          </ul>
+        </div>
+        <div class="cy-card">
+          <h2 style="margin:0 0 12px;font-size:20px;color:#fff;">合规与先审后发说明</h2>
+          <p class="cy-muted">所有主题须实名登录后提报，经平台内容安全审核与路线核查后上线，确保点位安全可达、内容合法合规。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 手机端模拟试玩弹窗（Phone Frame Preview） -->
+  <dialog id="simDialog" class="cy-dialog" closedby="any" aria-label="手机端模拟试玩">
+    <div class="cy-card" style="background:#070709;border-color:rgba(255,255,255,.25);max-width:390px;margin:auto;padding:22px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <span style="font-family:var(--cy-mono);font-size:11px;color:rgba(255,255,255,.5);">PLAYER SIMULATOR · 手机端试玩</span>
+        <button id="closeSimBtn" type="button" class="cy-btn cy-btn--ghost cy-btn--sm">关闭</button>
+      </div>
+      <div id="simBody" style="min-height:260px;display:grid;gap:12px;"></div>
+      <div style="display:flex;justify-content:space-between;margin-top:16px;padding-top:12px;border-top:1px solid var(--cy-line);">
+        <button id="simPrevBtn" type="button" class="cy-btn cy-btn--ghost cy-btn--sm">← 上一站</button>
+        <span id="simStepText" class="cy-muted" style="align-self:center;font-family:var(--cy-mono);font-size:12px;">1 / 1</span>
+        <button id="simNextBtn" type="button" class="cy-btn cy-btn--primary cy-btn--sm">下一站 →</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="/site-shell.js" defer></script>
+  <script type="module">
+    import L from 'leaflet';
+    import 'leaflet/dist/leaflet.css';
+    import { getToken, createTopicV2, fetchMyTopics, makeRequestId } from './src/web/api.js';
+
+    const authBanner = document.getElementById('authBanner');
+    if (getToken()) {
+      authBanner.innerHTML = '<span class="cy-badge cy-badge--accent">已登录 · 可直接保存与发布</span>';
+    } else {
+      authBanner.innerHTML = `<a class="cy-btn cy-btn--primary cy-btn--sm" href="/login.html?redirect=${encodeURIComponent('/creators.html')}">登录后开始创作 →</a>`;
+    }
+
+    const CITY_CENTERS = {
+      shanghai: [31.2116, 121.4384],
+      hangzhou: [30.2458, 120.1411],
+      xian: [34.2194, 108.9642],
+      sanya: [18.3133, 109.7622],
+    };
+
+    // 多章节编辑器状态
+    const state = {
+      activeChapterIdx: 0,
+      chapters: [
+        {
+          name: '第一章 · 街区初探',
+          story: '夜色降临，你收到一封来自老洋房的加密信件，请前往第一个坐标点寻找线索。',
+          nodes: [
+            { name: '起点 · 武康大楼', address: '淮海中路1850号', lat: 31.2116, lng: 121.4384, nodeTime: 15, locationRequired: true, hookText: '观察大楼底层骑楼的拱门数量，输入数字解锁下一站。' },
+            { name: '第二站 · 街角咖啡馆', address: '武康路378号', lat: 31.2145, lng: 121.4372, nodeTime: 20, locationRequired: true, hookText: '向店员说出接头暗号“城瘾夜行”，领取实体线索卡。' },
+          ],
+        },
+      ],
+    };
+
+    // 初始化 Leaflet 免费暗色反转 OpenStreetMap（无需 API Key）
+    const map = L.map('routeMap').setView(CITY_CENTERS.shanghai, 15);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 19,
+    }).addTo(map);
+    const routeLayer = L.layerGroup().addTo(map);
+
+    function haversineKm(a, b) {
+      const R = 6371;
+      const dLat = (b.lat - a.lat) * Math.PI / 180;
+      const dLng = (b.lng - a.lng) * Math.PI / 180;
+      const s = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) * Math.sin(dLng / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(s));
+    }
+
+    const AUTOSAVE_KEY = 'chein_creator_v2_autosave';
+    function saveLocalDraft() {
+      try {
+        localStorage.setItem(AUTOSAVE_KEY, JSON.stringify({
+          title: document.getElementById('topicTitle')?.value || '',
+          story: document.getElementById('topicStory')?.value || '',
+          chapters: state.chapters,
+        }));
+        const b = document.getElementById('autosaveBadge');
+        if (b) b.textContent = '已自动保存 ' + new Date().toLocaleTimeString('zh-CN', { hour12: false });
+      } catch {}
+    }
+
+    // 初始化时恢复本地自动保存草稿
+    try {
+      const saved = JSON.parse(localStorage.getItem(AUTOSAVE_KEY) || 'null');
+      if (saved && Array.isArray(saved.chapters) && saved.chapters.length) {
+        state.chapters = saved.chapters;
+        if (saved.title) document.getElementById('topicTitle').value = saved.title;
+        if (saved.story) document.getElementById('topicStory').value = saved.story;
+      }
+    } catch {}
+
+    // 实时经纬度遥测（NASA Eyes 风格）
+    map.on('mousemove', (e) => {
+      const el = document.getElementById('mapTelemetry');
+      if (el) el.textContent = `CURSOR: ${e.latlng.lat.toFixed(5)}°N, ${e.latlng.lng.toFixed(5)}°E · Z${map.getZoom()} · GEOFENCE 50M`;
+    });
+
+    function renderMapAndStats() {
+      routeLayer.clearLayers();
+      const allPoints = [];
+      let totalMin = 0;
+      let seq = 1;
+
+      state.chapters.forEach((ch, ci) => {
+        ch.nodes.forEach((nd, ni) => {
+          totalMin += Number(nd.nodeTime) || 10;
+          const lat = Number(nd.lat);
+          const lng = Number(nd.lng);
+          if (!Number.isNaN(lat) && !Number.isNaN(lng)) {
+            allPoints.push({ lat, lng, name: nd.name, chName: ch.name, seq });
+            if (nd.locationRequired) {
+              L.circle([lat, lng], {
+                radius: 50,
+                color: '#ff5a36',
+                weight: 1,
+                dashArray: '4 4',
+                fillColor: '#ff5a36',
+                fillOpacity: 0.12,
+              }).addTo(routeLayer);
+            }
+            const icon = L.divIcon({
+              className: '',
+              html: `<div class="cy-pin-badge">${seq}</div>`,
+              iconSize: [26, 26],
+              iconAnchor: [13, 13],
+            });
+            const marker = L.marker([lat, lng], { icon, draggable: true })
+              .bindPopup(`<strong>#${seq} ${nd.name}</strong><br/>${ch.name}<br/>${nd.address || ''}<br/><small>可拖拽图钉微调坐标</small>`)
+              .addTo(routeLayer);
+            marker.on('dragend', (ev) => {
+              const pos = ev.target.getLatLng();
+              state.chapters[ci].nodes[ni].lat = Number(pos.lat.toFixed(6));
+              state.chapters[ci].nodes[ni].lng = Number(pos.lng.toFixed(6));
+              renderChapterUI();
+              renderMapAndStats();
+              saveLocalDraft();
+              window.cyToast?.(`已更新「${nd.name}」坐标`);
+            });
+            seq += 1;
+          }
+        });
+      });
+
+      let distKm = 0;
+      if (allPoints.length >= 2) {
+        const latlngs = allPoints.map((p) => [p.lat, p.lng]);
+        L.polyline(latlngs, { color: '#ffffff', weight: 2.5, dashArray: '6 6', opacity: 0.9 }).addTo(routeLayer);
+        for (let i = 1; i < allPoints.length; i++) distKm += haversineKm(allPoints[i - 1], allPoints[i]);
+      }
+
+      document.getElementById('routeStats').textContent = `${allPoints.length} 点位 · ${distKm.toFixed(2)} km · 约 ${totalMin} 分钟`;
+      document.getElementById('routeSummary').innerHTML = allPoints.length
+        ? state.chapters.map((ch, idx) => `<div><strong style="color:#fff;">0${idx + 1} · ${ch.name}</strong>（${ch.nodes.length} 个点位）</div>`).join('')
+        : '暂无点位，点击地图添加';
+    }
+
+    map.on('click', (e) => {
+      const ch = state.chapters[state.activeChapterIdx];
+      const num = ch.nodes.length + 1;
+      ch.nodes.push({
+        name: `新点位 #${num}`,
+        address: `坐标 ${e.latlng.lat.toFixed(4)}, ${e.latlng.lng.toFixed(4)}`,
+        lat: Number(e.latlng.lat.toFixed(6)),
+        lng: Number(e.latlng.lng.toFixed(6)),
+        nodeTime: 15,
+        locationRequired: true,
+        hookText: '到达该坐标后触发剧情与解谜任务。',
+      });
+      renderChapterUI();
+      renderMapAndStats();
+    });
+
+    document.getElementById('topicCity').addEventListener('change', (e) => {
+      const center = CITY_CENTERS[e.target.value] || CITY_CENTERS.shanghai;
+      map.flyTo(center, 15, { duration: 1.1 });
+    });
+
+    function renderChapterUI() {
+      const tabs = document.getElementById('chapterTabs');
+      tabs.innerHTML = state.chapters.map((ch, idx) => `
+        <button type="button" class="cy-chapter-pill ${idx === state.activeChapterIdx ? 'is-active' : ''}" data-cidx="${idx}">
+          <span>第 ${idx + 1} 章</span>
+          <span style="opacity:.7;">(${ch.nodes.length})</span>
+        </button>`).join('');
+
+      const ch = state.chapters[state.activeChapterIdx];
+      document.getElementById('chapName').value = ch.name;
+      document.getElementById('chapStory').value = ch.story;
+
+      const box = document.getElementById('nodesContainer');
+      box.innerHTML = ch.nodes.map((nd, ni) => `
+        <div class="cy-node-item" data-nidx="${ni}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="color:#fff;font-size:14px;">点位 #${ni + 1}</strong>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button type="button" class="cy-btn cy-btn--ghost cy-btn--sm" data-fly-node="${ni}" title="地图飞向此点位">定位</button>
+              <button type="button" class="cy-btn cy-btn--ghost cy-btn--sm" data-move-up="${ni}" title="上移">↑</button>
+              <button type="button" class="cy-btn cy-btn--ghost cy-btn--sm" data-move-down="${ni}" title="下移">↓</button>
+              <select class="cy-select" data-field="locationRequired" style="padding:4px 8px;font-size:12px;width:auto;">
+                <option value="true" ${nd.locationRequired ? 'selected' : ''}>须到点打卡</option>
+                <option value="false" ${!nd.locationRequired ? 'selected' : ''}>纯线上剧情</option>
+              </select>
+              <button type="button" class="cy-btn cy-btn--danger cy-btn--sm" data-del-node="${ni}">删除</button>
+            </div>
+          </div>
+          <div class="cy-grid cy-grid--2" style="gap:8px;">
+            <input class="cy-input" data-field="name" type="text" value="${nd.name}" placeholder="点位名称" />
+            <input class="cy-input" data-field="address" type="text" value="${nd.address}" placeholder="详细地址/地标" />
+          </div>
+          <div class="cy-grid cy-grid--3" style="gap:8px;">
+            <input class="cy-input" data-field="lat" type="number" step="0.000001" value="${nd.lat}" placeholder="纬度 lat" />
+            <input class="cy-input" data-field="lng" type="number" step="0.000001" value="${nd.lng}" placeholder="经度 lng" />
+            <input class="cy-input" data-field="nodeTime" type="number" min="1" value="${nd.nodeTime}" placeholder="停留分钟" />
+          </div>
+          <input class="cy-input" data-field="hookText" type="text" value="${nd.hookText}" placeholder="该点位的谜题、打卡要求或剧情提示" />
+        </div>`).join('');
+    }
+
+    document.getElementById('chapterTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cidx]');
+      if (!btn) return;
+      state.activeChapterIdx = Number(btn.dataset.cidx);
+      renderChapterUI();
+    });
+
+    document.getElementById('addChapterBtn').addEventListener('click', () => {
+      const idx = state.chapters.length + 1;
+      state.chapters.push({ name: `第 ${idx} 章 · 新篇章`, story: '', nodes: [] });
+      state.activeChapterIdx = state.chapters.length - 1;
+      renderChapterUI();
+      renderMapAndStats();
+    });
+
+    document.getElementById('addNodeBtn').addEventListener('click', () => {
+      const c = map.getCenter();
+      state.chapters[state.activeChapterIdx].nodes.push({
+        name: `点位 #${state.chapters[state.activeChapterIdx].nodes.length + 1}`,
+        address: '中心坐标点',
+        lat: Number(c.lat.toFixed(6)),
+        lng: Number(c.lng.toFixed(6)),
+        nodeTime: 15,
+        locationRequired: true,
+        hookText: '',
+      });
+      renderChapterUI();
+      renderMapAndStats();
+    });
+
+    document.getElementById('chapName').addEventListener('input', (e) => {
+      state.chapters[state.activeChapterIdx].name = e.target.value;
+      renderMapAndStats();
+    });
+    document.getElementById('chapStory').addEventListener('input', (e) => {
+      state.chapters[state.activeChapterIdx].story = e.target.value;
+    });
+
+    document.getElementById('nodesContainer').addEventListener('input', (e) => {
+      const item = e.target.closest('[data-nidx]');
+      if (!item) return;
+      const ni = Number(item.dataset.nidx);
+      const field = e.target.dataset.field;
+      if (!field) return;
+      let val = e.target.value;
+      if (field === 'locationRequired') val = val === 'true';
+      else if (field === 'lat' || field === 'lng' || field === 'nodeTime') val = Number(val);
+      state.chapters[state.activeChapterIdx].nodes[ni][field] = val;
+      if (field === 'lat' || field === 'lng' || field === 'name' || field === 'nodeTime') renderMapAndStats();
+    });
+
+    document.getElementById('nodesContainer').addEventListener('click', (e) => {
+      const nodes = state.chapters[state.activeChapterIdx].nodes;
+      const fly = e.target.closest('[data-fly-node]');
+      if (fly) {
+        const nd = nodes[Number(fly.dataset.flyNode)];
+        if (nd) map.flyTo([Number(nd.lat), Number(nd.lng)], 17, { duration: 0.9 });
+        return;
+      }
+      const up = e.target.closest('[data-move-up]');
+      if (up) {
+        const i = Number(up.dataset.moveUp);
+        if (i > 0) { [nodes[i - 1], nodes[i]] = [nodes[i], nodes[i - 1]]; renderChapterUI(); renderMapAndStats(); saveLocalDraft(); }
+        return;
+      }
+      const down = e.target.closest('[data-move-down]');
+      if (down) {
+        const i = Number(down.dataset.moveDown);
+        if (i < nodes.length - 1) { [nodes[i + 1], nodes[i]] = [nodes[i], nodes[i + 1]]; renderChapterUI(); renderMapAndStats(); saveLocalDraft(); }
+        return;
+      }
+      const del = e.target.closest('[data-del-node]');
+      if (!del) return;
+      nodes.splice(Number(del.dataset.delNode), 1);
+      renderChapterUI();
+      renderMapAndStats();
+      saveLocalDraft();
+    });
+
+    function showMsg(text, type = 'ok') {
+      const el = document.getElementById('studioMsg');
+      el.textContent = text;
+      el.className = `cy-msg is-visible cy-msg--${type}`;
+    }
+
+    function buildTopicDto(saveDraft) {
+      return {
+        requestId: makeRequestId('topicv2'),
+        saveDraft,
+        title: document.getElementById('topicTitle').value.trim(),
+        journeyStory: document.getElementById('topicStory').value.trim(),
+        description: document.getElementById('topicStory').value.trim(),
+        selfPlay: 1,
+        selfPlayPrice: Number(document.getElementById('topicPrice').value) || 29.9,
+        teamMode: 1,
+        teamMaxMembers: Number(document.getElementById('topicTeam').value) || 4,
+        openMerchantPool: Number(document.getElementById('topicOpenMerchant').value),
+        chapters: state.chapters.map((ch) => ({
+          name: ch.name,
+          description: ch.story,
+          nodes: ch.nodes.map((nd, idx) => ({
+            name: nd.name,
+            address: nd.address,
+            latitude: String(nd.lat),
+            longitude: String(nd.lng),
+            nodeTime: Number(nd.nodeTime) || 15,
+            sortID: idx + 1,
+            hookText: nd.hookText,
+          })),
+          blocks: [
+            ...(ch.story ? [{ type: 'text', content: ch.story }] : []),
+            ...ch.nodes.map((nd, idx) => ({ type: 'node', nodeIndex: idx, locationRequired: nd.locationRequired })),
+          ],
+        })),
+      };
+    }
+
+    async function submitTopic(saveDraft) {
+      if (!getToken()) return showMsg('请先登录后再保存或发布主题', 'warn');
+      if (!document.getElementById('topicAgree').checked) return showMsg('请先勾选内容安全承诺', 'err');
+      const dto = buildTopicDto(saveDraft);
+      if (!dto.title) return showMsg('请填写主题名称', 'err');
+      try {
+        const res = await createTopicV2(dto);
+        showMsg(saveDraft ? `草稿已保存（Topic ID: ${res.data?.topicId || res.data || '已存'}）` : `多章节主题发布成功（Topic ID: ${res.data?.topicId || res.data}）！`);
+      } catch (err) {
+        showMsg(err.message || '提交失败', 'err');
+      }
+    }
+
+    document.getElementById('saveDraftBtn').addEventListener('click', () => submitTopic(1));
+    document.getElementById('publishTopicBtn').addEventListener('click', () => submitTopic(0));
+
+    // 地名搜索飞点（OSM Nominatim 免费地理编码）
+    document.getElementById('geoSearchForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const q = document.getElementById('geoQuery').value.trim();
+      if (!q) return;
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q)}`);
+        const arr = await res.json();
+        if (!arr.length) { window.cyToast?.('未找到该地名，请尝试加上城市名'); return; }
+        const lat = Number(arr[0].lat);
+        const lng = Number(arr[0].lon);
+        map.flyTo([lat, lng], 16, { duration: 1.1 });
+        window.cyToast?.(`已飞往：${q}（点击地图即可打点）`);
+      } catch {
+        window.cyToast?.('地名定位请求失败，请稍后重试');
+      }
+    });
+
+    // JSON 剧本导出与导入
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const dto = buildTopicDto(1);
+      const blob = new Blob([JSON.stringify(dto, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${dto.title || 'chein-topic'}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      window.cyToast?.('已导出多章节路线 JSON');
+    });
+    document.getElementById('importJsonInput').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (parsed.title) document.getElementById('topicTitle').value = parsed.title;
+        if (parsed.journeyStory || parsed.description) document.getElementById('topicStory').value = parsed.journeyStory || parsed.description;
+        if (Array.isArray(parsed.chapters) && parsed.chapters.length) {
+          state.chapters = parsed.chapters.map((ch) => ({
+            name: ch.name || '未命名章节',
+            story: ch.description || '',
+            nodes: (ch.nodes || []).map((nd) => ({
+              name: nd.name || '点位',
+              address: nd.address || '',
+              lat: Number(nd.latitude || nd.lat || 31.2116),
+              lng: Number(nd.longitude || nd.lng || 121.4384),
+              nodeTime: Number(nd.nodeTime || 15),
+              locationRequired: nd.locationRequired !== false,
+              hookText: nd.hookText || '',
+            })),
+          }));
+          state.activeChapterIdx = 0;
+          renderChapterUI();
+          renderMapAndStats();
+          saveLocalDraft();
+          window.cyToast?.('JSON 剧本导入成功');
+        }
+      } catch {
+        window.cyToast?.('JSON 格式无效，请检查文件');
+      }
+      e.target.value = '';
+    });
+
+    // 手机端模拟试玩器
+    const simDlg = document.getElementById('simDialog');
+    let simSteps = [];
+    let simIdx = 0;
+    function renderSimStep() {
+      const s = simSteps[simIdx];
+      document.getElementById('simStepText').textContent = `${simIdx + 1} / ${simSteps.length}`;
+      document.getElementById('simBody').innerHTML = s ? `
+        <span class="cy-badge">${s.chName}</span>
+        <h3 style="margin:0;font-size:20px;color:#fff;">${s.title}</h3>
+        <p class="cy-muted" style="margin:0;line-height:1.75;">${s.text}</p>
+        ${s.meta ? `<div class="cy-card cy-card--tight" style="font-family:var(--cy-mono);font-size:12px;color:rgba(255,255,255,.7);">${s.meta}</div>` : ''}
+      ` : '<p class="cy-muted">暂无可试玩的章节与点位</p>';
+    }
+    document.getElementById('simPlayBtn').addEventListener('click', () => {
+      simSteps = [];
+      state.chapters.forEach((ch) => {
+        if (ch.story) simSteps.push({ chName: ch.name, title: '章节开场剧情', text: ch.story, meta: 'STORY BLOCK' });
+        ch.nodes.forEach((nd, i) => {
+          simSteps.push({
+            chName: ch.name,
+            title: `#${i + 1} ${nd.name}`,
+            text: nd.hookText || '抵达此坐标完成任务解锁。',
+            meta: `${nd.locationRequired ? '须到点 GPS 打卡 (50m)' : '纯线上剧情'} · ${nd.address || ''}`,
+          });
+        });
+      });
+      simIdx = 0;
+      renderSimStep();
+      simDlg.showModal();
+    });
+    document.getElementById('closeSimBtn').addEventListener('click', () => simDlg.close());
+    document.getElementById('simPrevBtn').addEventListener('click', () => { if (simIdx > 0) { simIdx -= 1; renderSimStep(); } });
+    document.getElementById('simNextBtn').addEventListener('click', () => { if (simIdx < simSteps.length - 1) { simIdx += 1; renderSimStep(); } });
+
+    // Tab 切换 & 我的主题列表
+    document.getElementById('studioTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.cy-tab');
+      if (!btn) return;
+      document.querySelectorAll('#studioTabs .cy-tab').forEach((t) => t.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      const target = btn.dataset.tab;
+      ['editor', 'myList', 'guide'].forEach((k) => {
+        document.getElementById(`tab-${k}`).hidden = k !== target;
+      });
+      if (target === 'editor') setTimeout(() => map.invalidateSize(), 50);
+      if (target === 'myList') loadMyTopics();
+    });
+
+    async function loadMyTopics() {
+      const wrap = document.getElementById('myTopicsWrap');
+      if (!getToken()) {
+        wrap.innerHTML = `<div class="cy-muted">未登录。<a class="cy-link" href="/login.html?redirect=${encodeURIComponent('/creators.html')}">点击登录</a> 后查看我发布的主题。</div>`;
+        return;
+      }
+      wrap.innerHTML = '<div class="cy-muted">正在查询我发布的主题...</div>';
+      try {
+        const res = await fetchMyTopics();
+        const rows = (res.data && (res.data.rows || res.data)) || [];
+        if (!Array.isArray(rows) || !rows.length) {
+          wrap.innerHTML = '<div class="cy-muted">暂无已发布的主题，快切回「地图路线编辑器」创作第一个吧！</div>';
+          return;
+        }
+        wrap.innerHTML = rows.map((t) => `
+          <article class="cy-card cy-card--tight" style="background:rgba(255,255,255,.03);display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <strong style="color:#fff;">${t.title || t.topicName}</strong>
+              <div class="cy-muted">ID: ${t.id}</div>
+            </div>
+            <a class="cy-btn cy-btn--ghost cy-btn--sm" href="/topic.html?id=${encodeURIComponent(t.id)}">查看详情</a>
+          </article>`).join('');
+      } catch (err) {
+        wrap.innerHTML = `<div class="cy-muted">${err.message || '加载失败'}</div>`;
+      }
+    }
+    document.getElementById('refreshMyBtn').addEventListener('click', loadMyTopics);
+
+    renderChapterUI();
+    renderMapAndStats();
+  </script>
+</body>
+</html>

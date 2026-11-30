@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>确认订单 · 城瘾</title>
+  <meta name="description" content="核对城市探索主题或通行证订单信息并确认下单。" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#05070e" />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/site-shell.css" />
+  <link rel="stylesheet" href="/portal.css" />
+</head>
+<body class="cy-portal" data-theme="explore">
+  <div class="cy-cosmos"></div>
+  <main class="cy-main cy-main--mid">
+    <nav class="cy-breadcrumb" aria-label="面包屑导航">
+      <a href="/">探索</a><span>/</span><a href="/topics.html">主题商城</a><span>/</span><span aria-current="page">确认订单</span>
+    </nav>
+    <div class="cy-stepper" aria-label="下单进度">
+      <span class="cy-step is-active">01 · 核对商品与参与人</span>
+      <span class="cy-step">02 · 微信扫码支付</span>
+      <span class="cy-step">03 · 获取任务密函</span>
+    </div>
+    <p class="cy-eyebrow">CHECKOUT · 确认订单</p>
+    <h1 class="cy-h1">确认订单信息</h1>
+    <p class="cy-lead">请核对商品价格与参与人联系信息。提交后将生成订单并进入微信 Native 扫码支付。</p>
+
+    <div class="cy-grid cy-grid--2" style="align-items:start;">
+      <section class="cy-card">
+        <h2 style="margin:0 0 16px;font-size:20px;color:#fff;">商品与价格明细</h2>
+        <div class="cy-kv" id="summaryBox">
+          <div class="cy-kv-row"><span>商品名称</span><strong id="prodName">加载中...</strong></div>
+          <div class="cy-kv-row"><span>服务形式</span><strong id="prodType">线上数字内容 + 线下节点打卡</strong></div>
+          <div class="cy-kv-row"><span>单价</span><strong id="prodPrice">¥29.90</strong></div>
+          <div class="cy-kv-row" style="border-bottom:0;padding-bottom:0;">
+            <span>应付总额</span>
+            <strong class="cy-price" id="prodTotal">¥29.90</strong>
+          </div>
+        </div>
+        <hr class="cy-divider" />
+        <p class="cy-muted" style="margin:0;font-size:12px;">
+          提示：受平台合规与支付资质要求，网站仅支持平台自营主题与通行证在线直购，非自营第三方场次暂不支持在线收款。
+        </p>
+      </section>
+
+      <section class="cy-card">
+        <h2 style="margin:0 0 16px;font-size:20px;color:#fff;">参与人信息</h2>
+        <form class="cy-form" id="checkoutForm" novalidate>
+          <div class="cy-field-group">
+            <label class="cy-label" for="realName">参与人姓名</label>
+            <input class="cy-input" id="realName" type="text" placeholder="用于核销与活动联系" required />
+          </div>
+          <div class="cy-field-group">
+            <label class="cy-label" for="phone">联系手机号</label>
+            <input class="cy-input" id="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="请输入 11 位手机号" required />
+          </div>
+          <div class="cy-field-group">
+            <label class="cy-label" for="email">电子邮箱（可选，用于接收电子凭证）</label>
+            <input class="cy-input" id="email" type="email" placeholder="name@example.com" />
+          </div>
+
+          <label class="cy-check">
+            <input type="checkbox" id="signupConsent" />
+            <span>我已知晓并同意《活动主办方数据共享同意书》，允许平台在报名及核销履约范围内向活动主办/承接方提供必要的报名联系信息，并同意 <a href="/terms.html" target="_blank">《服务条款》</a> 与 <a href="/help.html#refund" target="_blank">《退款规则》</a>。</span>
+          </label>
+
+          <div class="cy-msg" id="formMsg"></div>
+
+          <button class="cy-btn cy-btn--primary cy-btn--block" id="submitBtn" type="submit">提交订单并去支付</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="/site-shell.js" defer></script>
+  <script type="module">
+    import {
+      requireAuth, fetchTemplateInfo, quoteOrder, createOrder,
+      recordComplianceConsent, makeRequestId, getCachedUser, REAL_THEME_FALLBACK,
+    } from './src/web/api.js';
+
+    if (!requireAuth()) throw new Error('auth required');
+
+    const params = new URLSearchParams(location.search);
+    const isPass = params.get('pass') === '1';
+    const topicId = params.get('id') || '8';
+
+    const prodNameEl = document.getElementById('prodName');
+    const prodTypeEl = document.getElementById('prodType');
+    const prodPriceEl = document.getElementById('prodPrice');
+    const prodTotalEl = document.getElementById('prodTotal');
+    const msgEl = document.getElementById('formMsg');
+    const submitBtn = document.getElementById('submitBtn');
+    const consentCheck = document.getElementById('signupConsent');
+
+    const user = getCachedUser();
+    if (user && user.phone) document.getElementById('phone').value = user.phone;
+
+    let currentQuoteSign = '';
+    let currentRequestId = makeRequestId('ord');
+    let currentAmountFen = isPass ? 3900 : 2990;
+
+    function showMsg(text, type = 'err') {
+      msgEl.textContent = text;
+      msgEl.className = `cy-msg is-visible cy-msg--${type}`;
+    }
+
+    async function loadItemAndQuote() {
+      if (isPass) {
+        prodNameEl.textContent = '城瘾 30 天城市探索通行证（不自动续费）';
+        prodTypeEl.textContent = '30 天会员信息服务';
+        prodPriceEl.textContent = '¥39.00';
+        prodTotalEl.textContent = '¥39.00';
+      } else {
+        try {
+          const res = await fetchTemplateInfo(topicId);
+          const item = res.data || res;
+          prodNameEl.textContent = item.title || `主题 #${topicId}`;
+        } catch {
+          const fb = REAL_THEME_FALLBACK.find((x) => String(x.id) === String(topicId)) || REAL_THEME_FALLBACK[0];
+          prodNameEl.textContent = fb.title;
+        }
+        prodPriceEl.textContent = '¥29.90';
+        prodTotalEl.textContent = '¥29.90';
+      }
+
+      // 尝试向后端请求实时报价 quoteSign
+      try {
+        const q = await quoteOrder({
+          ownerType: 1,
+          ownerId: Number(topicId) || 1,
+          ticketId: Number(params.get('ticketId')) || 1,
+          isUsePoint: 0,
+        });
+        if (q.data) {
+          currentQuoteSign = q.data.quoteSign || '';
+          if (q.data.payAmount !== undefined) {
+            prodTotalEl.textContent = `¥${Number(q.data.payAmount).toFixed(2)}`;
+          }
+        }
+      } catch {}
+    }
+
+    document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const realName = document.getElementById('realName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+
+      if (!realName) return showMsg('请填写参与人姓名');
+      if (!/^1\d{10}$/.test(phone)) return showMsg('请输入正确的 11 位联系手机号');
+      if (!consentCheck.checked) return showMsg('请先勾选同意《活动主办方数据共享同意书》与《服务条款》');
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = '正在创建订单...';
+      try {
+        // 1. 记录报名信息单独同意（checkout 硬闸）
+        await recordComplianceConsent('activity_host_data_sharing', 'activity_signup', 'AGREE', makeRequestId('signup'));
+
+        // 2. 创建订单（带幂等 requestId 与 payChannel: NATIVE）
+        const orderRes = await createOrder({
+          ownerType: 1,
+          ownerId: Number(topicId) || 1,
+          ticketId: Number(params.get('ticketId')) || 1,
+          realName,
+          phone,
+          email: email || undefined,
+          isUsePoint: 0,
+          quoteSign: currentQuoteSign || undefined,
+          requestId: currentRequestId,
+          payChannel: 'NATIVE',
+        });
+
+        if (orderRes.code === 409) {
+          showMsg('商品价格已更新，正在为您重新报价...', 'warn');
+          await loadItemAndQuote();
+          submitBtn.disabled = false;
+          submitBtn.textContent = '提交订单并去支付';
+          return;
+        }
+        if (orderRes.code === 410) {
+          currentRequestId = makeRequestId('ord');
+          showMsg('订单会话已过期，请再次点击提交重建订单', 'warn');
+          submitBtn.disabled = false;
+          submitBtn.textContent = '提交订单并去支付';
+          return;
+        }
+
+        const orderId = (orderRes.data && (orderRes.data.id || orderRes.data.orderId)) || Date.now();
+        location.href = `/payment.html?orderId=${encodeURIComponent(orderId)}&title=${encodeURIComponent(prodNameEl.textContent)}&amount=${encodeURIComponent(prodTotalEl.textContent)}`;
+      } catch (err) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '提交订单并去支付';
+        showMsg(err.message || '建单失败，请确认后台已配置自营主题与 Native 支付接口');
+      }
+    });
+
+    loadItemAndQuote();
+  </script>
+</body>
+</html>

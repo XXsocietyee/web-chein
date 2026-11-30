@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<title>店内寻宝 · 城瘾</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #050607; color: #f2efe8; font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; }
+  video, canvas { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #ui { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; background: rgba(5, 6, 7, 0.82); z-index: 3; }
+  #ui h1 { margin: 0; font-size: 28px; font-weight: 600; }
+  #ui p { margin: 0; max-width: 22em; font-size: 15px; line-height: 1.7; color: rgba(242, 239, 232, 0.8); }
+  button { height: 48px; padding: 0 28px; border: 0; border-radius: 999px; background: #f2efe8; color: #0a0a0a; font-size: 16px; font-weight: 600; }
+  #hud { position: fixed; left: 0; right: 0; top: max(14px, env(safe-area-inset-top)); z-index: 2; display: flex; justify-content: center; gap: 10px; font-size: 14px; pointer-events: none; }
+  #hud span { padding: 7px 14px; border-radius: 999px; background: rgba(5, 6, 7, 0.6); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  #aim { position: fixed; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px; border: 1.5px solid rgba(242, 239, 232, 0.8); border-radius: 50%; z-index: 2; pointer-events: none; }
+</style>
+</head>
+<body>
+<video id="cam" playsinline muted autoplay></video>
+<canvas id="cv"></canvas>
+<div id="aim"></div>
+<div id="hud"><span id="count"></span><span id="tip"></span></div>
+<div id="ui">
+  <h1 id="t1"></h1>
+  <p id="t2"></p>
+  <button id="go"></button>
+  <p id="t3" style="font-size:12px;opacity:.6"></p>
+</div>
+<script>
+// 店内寻宝：城瘾自己写的示例。用手机的摄像头当背景、用陀螺仪判断你朝哪儿看，
+// 六件“宝物”藏在你周围的不同方向。把准星对准它，点一下屏幕就收下。
+// 电脑上没有摄像头和陀螺仪时，用鼠标拖动来环顾四周。
+(function () {
+  var zh = true; try { zh = (localStorage.getItem('chein_lang') || 'zh') !== 'en' } catch (e) {}
+  var L = function (a, b) { return zh ? a : b }
+  var $ = function (id) { return document.getElementById(id) }
+  $('t1').textContent = L('店内寻宝', 'Treasure in the shop')
+  $('t2').textContent = L('六件宝物藏在你周围。举起手机慢慢转一圈，把圆圈对准它，点一下收下。', 'Six treasures are hidden around you. Hold up your phone, turn slowly, aim the circle and tap to collect.')
+  $('go').textContent = L('开始', 'Start')
+  $('t3').textContent = L('需要用到摄像头和方向感应。画面只在你的手机上显示，不会上传。', 'Uses your camera and motion sensors. The picture stays on your phone and is not uploaded.')
+  var cv = $('cv'), ctx = cv.getContext('2d'), W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2)
+  function size() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0) }
+  addEventListener('resize', size); size()
+  var yaw = 0, pitch = 0, hasGyro = false, yaw0 = null
+  var items = [], N = 6, got = 0, t0 = 0, done = false
+  for (var i = 0; i < N; i++) items.push({ yaw: (i / N) * 360 - 180 + (Math.random() * 30 - 15), pitch: Math.random() * 44 - 16, got: 0, kind: i % 3, ph: Math.random() * 6 })
+  function onOri(e) {
+    if (e.alpha == null) return
+    hasGyro = true
+    var a = e.webkitCompassHeading != null ? 360 - e.webkitCompassHeading : e.alpha
+    if (yaw0 === null) yaw0 = a
+    yaw = ((a - yaw0 + 540) % 360) - 180
+    pitch = Math.max(-80, Math.min(80, (e.beta || 90) - 90))
+  }
+  var drag = null
+  addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, yaw: yaw, pitch: pitch, moved: 0 } })
+  addEventListener('pointermove', function (e) { if (!drag || hasGyro) return; var dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved = Math.max(drag.moved, Math.abs(dx) + Math.abs(dy)); yaw = ((drag.yaw - dx * 0.25 + 540) % 360) - 180; pitch = Math.max(-80, Math.min(80, drag.pitch + dy * 0.2)) })
+  addEventListener('pointerup', function () { if (drag && drag.moved < 8) tap(); drag = null })
+  var FOV = 62
+  function project(it) {
+    var dy = ((it.yaw + yaw + 540) % 360) - 180, dp = it.pitch - pitch
+    return { x: W / 2 + (dy / FOV) * W, y: H / 2 - (dp / FOV) * W, near: Math.hypot(dy, dp) }
+  }
+  function tap() {
+    if (!t0 || done) return
+    var best = null
+    items.forEach(function (it) { if (it.got) return; var p = project(it); if (p.near < 9 && (!best || p.near < best.n)) best = { it: it, n: p.near } })
+    if (best) { best.it.got = performance.now(); got++; if (navigator.vibrate) navigator.vibrate(30); if (got === N) finish() }
+  }
+  function finish() {
+    done = true
+    var s = Math.round((performance.now() - t0) / 1000)
+    setTimeout(function () {
+      $('t1').textContent = L('全部找到了', 'All found')
+      $('t2').textContent = L('用时 ' + s + ' 秒。在真实的门店里，这一关找齐后可以换成店家设置的奖励。', 'Time: ' + s + ' s. In a real shop, finishing this level can unlock a reward the shop has set.')
+      $('go').textContent = L('再玩一次', 'Play again'); $('t3').textContent = ''
+      $('ui').style.display = 'flex'
+      $('go').onclick = function () { location.reload() }
+    }, 900)
+  }
+  function draw(now) {
+    requestAnimationFrame(draw)
+    ctx.clearRect(0, 0, W, H)
+    if (!camOn) { ctx.fillStyle = '#07090c'; ctx.fillRect(0, 0, W, H); for (var k = 0; k < 90; k++) { var sx = (((k * 97.3 - yaw * 6) % W) + W) % W, sy = (((k * 53.9 + pitch * 6) % H) + H) % H; ctx.fillStyle = 'rgba(242,239,232,' + (0.2 + (k % 5) * 0.12) + ')'; ctx.fillRect(sx, sy, 1.6, 1.6) } }
+    var hint = null
+    items.forEach(function (it) {
+      var p = project(it), age = it.got ? (now - it.got) / 600 : 0
+      if (it.got && age > 1) return
+      if (!it.got && (!hint || p.near < hint.near)) hint = p
+      if (p.x < -80 || p.x > W + 80 || p.y < -80 || p.y > H + 80) return
+      var r = 26 + Math.sin(now / 500 + it.ph) * 3, sc = it.got ? 1 + age * 2 : 1, al = it.got ? 1 - age : 1
+      ctx.save(); ctx.translate(p.x, p.y + Math.sin(now / 700 + it.ph) * 8); ctx.scale(sc, sc); ctx.globalAlpha = al
+      var g = ctx.createRadialGradient(0, 0, 2, 0, 0, r * 2.4); g.addColorStop(0, 'rgba(255,200,87,.95)'); g.addColorStop(0.35, 'rgba(255,90,54,.5)'); g.addColorStop(1, 'rgba(255,90,54,0)')
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r * 2.4, 0, 7); ctx.fill()
+      ctx.fillStyle = '#f2efe8'; ctx.strokeStyle = '#0a0a0a'; ctx.lineWidth = 1.5; ctx.beginPath()
+      if (it.kind === 0) { for (var a = 0; a < 10; a++) { var rr = a % 2 ? r * 0.45 : r, an = a * Math.PI / 5 - Math.PI / 2; ctx.lineTo(Math.cos(an) * rr, Math.sin(an) * rr) } }
+      else if (it.kind === 1) { ctx.moveTo(0, -r); ctx.lineTo(r * 0.8, 0); ctx.lineTo(0, r); ctx.lineTo(-r * 0.8, 0) }
+      else { ctx.rect(-r * 0.8, -r * 0.55, r * 1.6, r * 1.1) }
+      ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore()
+    })
+    $('aim').style.borderColor = hint && hint.near < 9 ? '#ffc857' : 'rgba(242,239,232,.8)'
+    $('aim').style.transform = hint && hint.near < 9 ? 'scale(1.15)' : 'none'
+    $('count').textContent = L('已找到 ', 'Found ') + got + ' / ' + N
+    $('tip').textContent = !hint ? '' : hint.near < 9 ? L('点一下收下', 'Tap to collect') : (Math.abs(hint.x - W / 2) > Math.abs(hint.y - H / 2) ? (hint.x > W / 2 ? L('往右转 →', 'Turn right →') : L('← 往左转', '← Turn left')) : (hint.y > H / 2 ? L('往下看 ↓', 'Look down ↓') : L('往上看 ↑', 'Look up ↑')))
+  }
+  var camOn = false
+  $('go').onclick = function () {
+    $('ui').style.display = 'none'
+    try { if (window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission) DeviceOrientationEvent.requestPermission().then(function (r) { if (r === 'granted') addEventListener('deviceorientation', onOri) }).catch(function () {}); else addEventListener('deviceorientation', onOri) } catch (e) {}
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }).then(function (s) { $('cam').srcObject = s; camOn = true }).catch(function () {})
+    t0 = performance.now()
+  }
+  requestAnimationFrame(draw)
+})()
+</script>
+</body>
+</html>

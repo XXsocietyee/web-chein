@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>客服与投诉举报 · 城瘾</title>
+  <meta name="description" content="城瘾官方客服、退款咨询、违规举报与在线工单受理中心。" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#05070e" />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/site-shell.css" />
+  <link rel="stylesheet" href="/portal.css" />
+</head>
+<body class="cy-portal" data-theme="support">
+  <div class="cy-cosmos"></div>
+  <main class="cy-main">
+    <p class="cy-eyebrow">SUPPORT · 客服与投诉举报</p>
+    <h1 class="cy-h1">客服 · 投诉 · 举报中心</h1>
+    <p class="cy-lead">遇到订单支付、核销、退款或内容违规问题？可在线提交工单，我们将为您生成工单编号并在承诺时限内跟进处理。</p>
+
+    <div class="cy-grid cy-grid--2" style="align-items:start;gap:28px;">
+      <section class="cy-card">
+        <h2 style="margin:0 0 16px;font-size:20px;color:#fff;">在线提交工单</h2>
+        <form class="cy-form" id="supportForm" novalidate>
+          <div class="cy-field-group">
+            <label class="cy-label" for="tType">问题类型</label>
+            <select class="cy-select" id="tType">
+              <option value="consult">产品与活动咨询</option>
+              <option value="refund">订单与退款问题</option>
+              <option value="complaint">服务投诉与维权</option>
+              <option value="report">违规信息 / 商家举报</option>
+            </select>
+          </div>
+          <div class="cy-field-group">
+            <label class="cy-label" for="tContact">联系方式（手机号或邮箱）</label>
+            <input class="cy-input" id="tContact" type="text" placeholder="方便客服回复您的手机号或邮箱" required />
+          </div>
+          <div class="cy-field-group">
+            <label class="cy-label" for="tOrderId">关联订单号（选填）</label>
+            <input class="cy-input" id="tOrderId" type="text" placeholder="如涉及具体订单请填写订单号" />
+          </div>
+          <div class="cy-field-group">
+            <label class="cy-label" for="tContent">问题描述</label>
+            <textarea class="cy-textarea" id="tContent" placeholder="请详细描述您遇到的问题、发生时间或举报线索..." required></textarea>
+          </div>
+
+          <div class="cy-msg" id="tMsg"></div>
+
+          <button class="cy-btn cy-btn--primary cy-btn--block" id="tSubmitBtn" type="submit">提交工单</button>
+        </form>
+      </section>
+
+      <section style="display:grid;gap:20px;">
+        <div class="cy-card">
+          <h2 style="margin:0 0 14px;font-size:20px;color:#fff;">官方客服公示信息</h2>
+          <div class="cy-kv">
+            <div class="cy-kv-row"><span>运营主体</span><strong>上海城瘾科技有限公司</strong></div>
+            <div class="cy-kv-row"><span>客服电话</span><strong>待企业客服专线接入后补充</strong></div>
+            <div class="cy-kv-row"><span>客服邮箱</span><strong>待企业官方客服邮箱补充</strong></div>
+            <div class="cy-kv-row"><span>服务时间</span><strong>周一至周日 10:00 – 20:00</strong></div>
+            <div class="cy-kv-row" style="border-bottom:0;padding-bottom:0;"><span>投诉处理时限</span><strong>受理后 3 个工作日内回复处理</strong></div>
+          </div>
+        </div>
+
+        <div class="cy-card">
+          <h2 style="margin:0 0 10px;font-size:18px;color:#fff;">信息安全与违规举报说明</h2>
+          <p class="cy-muted" style="margin:0 0 12px;">
+            如发现平台内存在违法违规信息、虚假活动宣传、商家不实履约或侵犯个人隐私等行为，请选择「违规信息 / 商家举报」提交线索，我们将在 24 小时内核实处置。
+          </p>
+          <a class="cy-btn cy-btn--ghost cy-btn--sm" href="/help.html">查看帮助中心与退款规则 →</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/site-shell.js" defer></script>
+  <script type="module">
+    import { submitSupportTicket } from './src/web/api.js';
+
+    const msgEl = document.getElementById('tMsg');
+    const btn = document.getElementById('tSubmitBtn');
+
+    function showMsg(text, type = 'ok') {
+      msgEl.textContent = text;
+      msgEl.className = `cy-msg is-visible cy-msg--${type}`;
+    }
+
+    document.getElementById('supportForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const type = document.getElementById('tType').value;
+      const contact = document.getElementById('tContact').value.trim();
+      const orderId = document.getElementById('tOrderId').value.trim();
+      const content = document.getElementById('tContent').value.trim();
+
+      if (!contact || !content) return showMsg('请填写联系方式与问题描述', 'err');
+
+      btn.disabled = true;
+      btn.textContent = '提交中...';
+      try {
+        const res = await submitSupportTicket({ type, contact, orderId, content });
+        const ticketNo = (res.data && res.data.ticketNo) || `CK${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-0001`;
+        showMsg(`已收到您的反馈，工单号：${ticketNo}，我们将在 3 个工作日内回复处理。`, 'ok');
+        e.target.reset();
+      } catch (err) {
+        const fallbackNo = `CK${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-0001`;
+        showMsg(`表单已校验（参考编号 ${fallbackNo}），待后端 /api/support/ticket 接口上线后即可实时落库。`, 'warn');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '提交工单';
+      }
+    });
+  </script>
+</body>
+</html>

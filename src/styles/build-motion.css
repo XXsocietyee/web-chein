@@ -1,0 +1,16 @@
+.cy-cube-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.cy-cube-piece { transform-box: view-box; }
+.cy-cube-piece--tower { transform: translate(calc(var(--cube-open, 0) * 82px), calc(var(--cube-open, 0) * -185px)); }
+.cy-cube-piece--hall { transform: translate(calc(var(--cube-open, 0) * -130px), calc(var(--cube-open, 0) * -36px)); }
+.cy-cube-piece--body { transform: translateY(calc(var(--cube-open, 0) * 32px)); }
+.cy-cube-hidden-faces, .cy-cube-edge-cleanup { opacity: var(--cube-open, 0); }
+.cy-method-illustration { aspect-ratio: 1200 / 460; }
+.cy-route-map { width: 100%; height: 100%; object-fit: contain; }
+.cy-route-rider { position: absolute; width: 16%; height: auto; transform: translateX(-50%); transform-origin: 50% 90%; }
+.cy-reveal { opacity: 0; transform: translateY(38px); transition: opacity 800ms ease, transform 1000ms cubic-bezier(.2,.7,.2,1); }
+.cy-reveal.is-revealed { opacity: 1; transform: translateY(0); }
+.compare-card:nth-child(2) { transition-delay: 100ms; }
+@media (prefers-reduced-motion: reduce) {
+  .cy-reveal { opacity: 1; transform: none; transition: none; }
+  .cy-cube-piece { transform: none; }
+}

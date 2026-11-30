@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="canonical" href="https://chein.ink/ip.html" />
+  <title>模式 · 同一座城，五种进法 · 城瘾</title>
+  <meta name="title-en" content="Modes · One city, five ways in · Chein" />
+  <meta name="description" content="城瘾平台的四种玩法：城市定向、自由探索、城市大富翁、迷雾探索，以及 IP 怎么走进真实的城市。" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#04060b" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="城瘾" />
+  <meta property="og:title" content="同一座城，五种进法 · 城瘾" />
+  <meta property="og:description" content="城市定向、自由探索、城市大富翁、迷雾探索，以及 IP 入城。" />
+  <meta property="og:url" content="https://chein.ink/ip.html" />
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/src/home/home.css" />
+  <link rel="stylesheet" href="/src/ip/ip.css" />
+</head>
+<body class="ip">
+  <a class="skip" href="#chapter" data-en="Skip to the content">跳到正文</a>
+
+  <canvas id="field" class="field" aria-hidden="true"></canvas>
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+  <header class="hd" id="hd">
+    <a class="hd__logo" href="/" aria-label="城瘾首页" data-en-label="Chein home">
+      <img src="/assets/logo-header.png" width="41" height="36" alt="城瘾" />
+    </a>
+    <nav class="hd__nav" aria-label="主导航" data-en-label="Main">
+      <a href="/" data-en="Home">首页</a>
+      <a href="/ip.html" aria-current="page" data-en="Modes">模式</a>
+      <a href="/build.html" data-en="Build">构建</a>
+      <a href="/about.html" data-en="Partner">合作</a>
+    </nav>
+    <div class="hd__side">
+      <button type="button" class="hd__lang" id="langBtn" aria-label="Switch language">EN</button>
+      <a class="hd__login" id="authLink" href="/login.html" data-en="Sign in">登录</a>
+    </div>
+  </header>
+
+  <!-- 五张卡片：横着转，往下滑走进当前这张 -->
+  <div class="ring" id="ring" role="group" aria-label="五种玩法" data-en-label="Five ways to play"></div>
+
+  <div class="stage" id="stage">
+    <h1 class="stage__title" aria-label="同一座城，五种进法" data-en-label="One city, five ways in">
+      <span aria-hidden="true" data-en="One city,">同一座城</span>
+      <span aria-hidden="true" data-en="five ways in">五种进法</span>
+    </h1>
+    <p class="stage__lead" data-en="Chein turns the real city into a playing field. Four ways to play, and one door for IP.">城瘾把真实的城市变成游戏场。四种玩法，外加一扇为 IP 留的门。</p>
+    <nav class="stage__idx" id="idx" aria-label="选择卡片" data-en-label="Choose a card"></nav>
+    <div class="stage__ctl">
+      <button type="button" id="prev" aria-label="上一张" data-en-label="Previous card">←</button>
+      <span id="count">01 / 05</span>
+      <button type="button" id="next" aria-label="下一张" data-en-label="Next card">→</button>
+    </div>
+    <p class="stage__hint"><span data-en="Scroll down to step into this card">往下滑，走进这张卡片</span><i aria-hidden="true"></i></p>
+  </div>
+
+  <main id="chapter"></main>
+
+  <div class="readout" id="readout" aria-hidden="true"><i></i><span></span></div>
+  <div class="nextbar" id="nextbar" aria-hidden="true"><span></span><b><i></i></b></div>
+
+  <noscript>
+    <div style="position:relative;z-index:5;padding:120px 24px;max-width:640px">
+      <h1>同一座城，五种进法</h1>
+      <p>城市定向：跟着一个故事，一站一站走完一条真实的路线。自由探索：没有路线，只有一包门店卡。城市大富翁：把城市当棋盘，和别的队伍争地盘。迷雾探索：地图一开始盖着雾，你走到哪里，哪里才亮。IP 入城：熟悉的影视、游戏、角色与品牌走进真实城市。</p>
+      <p><a href="/topics.html">看全部主题与游戏</a></p>
+    </div>
+  </noscript>
+
+  <script type="module" src="/src/ip/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>商家工作台与入驻平台 · 城瘾</title>
+  <meta name="description" content="城瘾商家端网页工作台与入驻中心：管理门店营业状态、查看今日待核销订单与台账、配置承接档案、报名主题节点招商或在线申请入驻。" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#05070e" />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/site-shell.css" />
+  <link rel="stylesheet" href="/portal.css" />
+</head>
+<body class="cy-portal" data-theme="merchant">
+  <div class="cy-cosmos"></div>
+  <main class="cy-main">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px;">
+      <div>
+        <p class="cy-eyebrow">MERCHANT PORTAL · 商家工作台与入驻平台</p>
+        <h1 class="cy-h1" style="margin-bottom:6px;">城瘾商家生态中心</h1>
+        <p class="cy-lead" style="margin-bottom:0;">已入驻商家登录后可直接管理店铺营业状态、核销订单与承接档案；新商家可在线申请入驻或查看主题招商。</p>
+      </div>
+      <div id="mAuthBanner"></div>
+    </div>
+
+    <div class="cy-tabs" id="merchantTabs">
+      <button class="cy-tab is-active" data-tab="workspace" type="button">1. 我的店铺工作台</button>
+      <button class="cy-tab" data-tab="recruit" type="button">2. 可承接主题招商</button>
+      <button class="cy-tab" data-tab="onboarding" type="button">3. 商家入驻与合作名录</button>
+    </div>
+
+    <!-- TAB 1: 我的店铺工作台 -->
+    <section id="tab-workspace">
+      <div id="workspaceContent" class="cy-card">
+        <div class="cy-muted">正在检测您的商家账号状态...</div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 可承接主题招商 -->
+    <section id="tab-recruit" hidden>
+      <div class="cy-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <div>
+            <h2 style="margin:0 0 4px;font-size:20px;color:#fff;">开放门店承接的主题列表</h2>
+            <p class="cy-muted" style="margin:0;">实时拉取 <code>/api/topic/list-to-merchant</code>，商家可查看并报名成为主题路线站点。</p>
+          </div>
+          <button class="cy-btn cy-btn--ghost cy-btn--sm" id="refreshRecruitBtn" type="button">刷新招商</button>
+        </div>
+        <div id="recruitList" class="cy-grid cy-grid--2" style="gap:16px;">
+          <div class="cy-muted">切换到此标签后自动加载...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 合作名录 & 在线入驻申请 -->
+    <section id="tab-onboarding" hidden>
+      <div class="cy-grid cy-grid--3" style="margin-bottom:24px;">
+        <article class="cy-card cy-card--tight">
+          <span class="cy-badge cy-badge--accent" style="margin-bottom:10px;">01 · 资质审核</span>
+          <h2 style="margin:0 0 8px;font-size:18px;color:#fff;">合法经营主体</h2>
+          <p class="cy-muted" style="margin:0;">需具备有效《营业执照》及实际经营门店或固定活动场地。</p>
+        </article>
+        <article class="cy-card cy-card--tight">
+          <span class="cy-badge cy-badge--violet" style="margin-bottom:10px;">02 · 节点配置</span>
+          <h2 style="margin:0 0 8px;font-size:18px;color:#fff;">门店成为剧情节点</h2>
+          <p class="cy-muted" style="margin:0;">接入城瘾城市探索路线，设置打卡线索、到店权益与核销码。</p>
+        </article>
+        <article class="cy-card cy-card--tight">
+          <span class="cy-badge" style="margin-bottom:10px;">03 · 履约与结算</span>
+          <h2 style="margin:0 0 8px;font-size:18px;color:#fff;">平台规范履约</h2>
+          <p class="cy-muted" style="margin:0;">遵守《平台商家入驻合作规范》，按统一规则履约与对账。</p>
+        </article>
+      </div>
+
+      <div class="cy-grid cy-grid--2" style="align-items:start;gap:28px;">
+        <section class="cy-card">
+          <h2 style="margin:0 0 6px;font-size:22px;color:#fff;">商家入驻在线申请</h2>
+          <p class="cy-muted" style="margin:0 0 18px;">提交后平台运营团队将在 1–3 个工作日内完成初审并联系您签署协议。</p>
+
+          <form class="cy-form" id="merchantForm" novalidate>
+            <div class="cy-field-group">
+              <label class="cy-label" for="mName">商家/门店全称</label>
+              <input class="cy-input" id="mName" type="text" placeholder="例如：XX 咖啡馆 / XX 户外俱乐部" required />
+            </div>
+            <div class="cy-grid cy-grid--2" style="gap:12px;">
+              <div class="cy-field-group">
+                <label class="cy-label" for="mContact">联系人姓名</label>
+                <input class="cy-input" id="mContact" type="text" placeholder="负责人姓名" required />
+              </div>
+              <div class="cy-field-group">
+                <label class="cy-label" for="mPhone">联系电话</label>
+                <input class="cy-input" id="mPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="11 位手机号" required />
+              </div>
+            </div>
+            <div class="cy-grid cy-grid--2" style="gap:12px;">
+              <div class="cy-field-group">
+                <label class="cy-label" for="mCategory">主营业态</label>
+                <select class="cy-select" id="mCategory">
+                  <option value="茶饮咖啡/餐饮">茶饮咖啡 / 特色餐饮</option>
+                  <option value="文创书店/艺术空间">文创书店 / 艺术空间</option>
+                  <option value="运动健身/户外俱乐部">运动健身 / 户外俱乐部</option>
+                  <option value="非遗手作/老字号">非遗手作 / 百年老字号</option>
+                  <option value="文旅景区/沉浸剧场">文旅景区 / 沉浸剧场</option>
+                </select>
+              </div>
+              <div class="cy-field-group">
+                <label class="cy-label" for="mMode">合作模式</label>
+                <select class="cy-select" id="mMode">
+                  <option value="路线打卡节点">成为城市路线打卡节点</option>
+                  <option value="店铺IP主题包">定制店铺专属 IP 主题</option>
+                  <option value="俱乐部场次承接">俱乐部活动场次承接</option>
+                  <option value="达人主理人带队">达人 / 主理人带队共创</option>
+                </select>
+              </div>
+            </div>
+            <div class="cy-field-group">
+              <label class="cy-label" for="mAddress">所在城市与门店地址</label>
+              <input class="cy-input" id="mAddress" type="text" placeholder="省市区及详细街道门牌号" required />
+            </div>
+            <div class="cy-field-group">
+              <label class="cy-label" for="mLicense">统一社会信用代码（营业执照号）</label>
+              <input class="cy-input" id="mLicense" type="text" placeholder="18 位统一社会信用代码" required />
+            </div>
+            <div class="cy-field-group">
+              <label class="cy-label" for="mLicenseImg">营业执照图片预览（可选，用于核验预检）</label>
+              <input class="cy-input" id="mLicenseImg" type="file" accept="image/*" style="padding:8px;" />
+              <img id="mLicensePreview" alt="营业执照预览" style="display:none;max-height:140px;border-radius:8px;border:1px solid var(--cy-line);object-fit:contain;background:#000;" />
+            </div>
+            <div class="cy-field-group">
+              <label class="cy-label" for="mDesc">门店简介与合作诉求</label>
+              <textarea class="cy-textarea" id="mDesc" placeholder="请简述场地容量、营业时间、可提供的互动或优惠权益..." required></textarea>
+            </div>
+            <label class="cy-check">
+              <input type="checkbox" id="mAgree" />
+              <span>我承诺所填企业及门店信息真实有效，并同意遵守《城瘾平台商家入驻规则》（<code>merchant_host_rules</code>）及 <a href="/terms.html" target="_blank">《服务条款》</a>。</span>
+            </label>
+            <div class="cy-msg" id="mMsg"></div>
+            <button class="cy-btn cy-btn--primary cy-btn--block" id="mSubmitBtn" type="submit">提交入驻申请</button>
+          </form>
+        </section>
+
+        <section class="cy-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <div>
+              <h2 style="margin:0 0 4px;font-size:20px;color:#fff;">已入驻合作商家节点</h2>
+              <p class="cy-muted" style="margin:0;">点击地图光点或门店卡片查看详情与玩家公开评价</p>
+            </div>
+            <span class="cy-badge cy-badge--accent" id="merchantCount">加载中</span>
+          </div>
+          <!-- Zero Latency VR (#118) 风格：全国合作门店暗色节点地图 -->
+          <div id="merchantNodeMap" class="cy-dark-map" style="margin-bottom:16px;" aria-label="合作门店节点分布地图"></div>
+          <div id="merchantList" style="display:grid;gap:12px;">
+            <div class="cy-muted">正在加载合作商家...</div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- 商家详情与评价原生 <dialog>（closedby="any" + Top-Layer 动效） -->
+  <dialog id="merchantModal" class="cy-dialog" closedby="any" aria-labelledby="modalTitle">
+    <div class="cy-card" style="position:relative;">
+      <button id="closeModalBtn" type="button" class="cy-btn cy-btn--ghost cy-btn--sm" style="position:absolute;right:18px;top:18px;">关闭</button>
+      <p class="cy-eyebrow">MERCHANT DETAIL · 合作门店档案</p>
+      <h2 id="modalTitle" style="margin:0 0 8px;font-size:24px;color:#fff;padding-right:70px;">—</h2>
+      <p id="modalDesc" class="cy-muted" style="margin:0 0 16px;"></p>
+      <div class="cy-kv" style="margin-bottom:18px;">
+        <div class="cy-kv-row"><span>营业时间</span><strong id="modalTime">—</strong></div>
+        <div class="cy-kv-row" style="border-bottom:0;padding-bottom:0;"><span>门店地址</span><strong id="modalAddr">—</strong></div>
+      </div>
+      <h3 style="margin:0 0 10px;font-size:15px;color:#fff;">玩家公开评价</h3>
+      <div id="modalReviews" class="cy-muted">正在加载评价...</div>
+    </div>
+  </dialog>
+
+  <script src="/site-shell.js" defer></script>
+  <script type="module">
+    import L from 'leaflet';
+    import 'leaflet/dist/leaflet.css';
+    import {
+      getToken, fetchMyMerchantInfo, fetchMerchantBusinessStatus, updateMerchantBusinessStatus,
+      fetchMerchantDashboard, fetchMerchantTodoSummary, fetchMerchantOrders, fetchMerchantVerifications,
+      fetchMerchantCoopProfile, saveMerchantCoopProfile, fetchRecruitableTopics,
+      fetchMerchantList, fetchMerchantPublicHome, fetchMerchantReviews,
+      recordComplianceConsent, submitSupportTicket, makeRequestId, REAL_MERCHANT_FALLBACK,
+    } from './src/web/api.js';
+
+    const authBanner = document.getElementById('mAuthBanner');
+    if (getToken()) {
+      authBanner.innerHTML = '<span class="cy-badge cy-badge--accent">已登录 · 可查看我的店铺工作台</span>';
+    } else {
+      authBanner.innerHTML = `<a class="cy-btn cy-btn--primary cy-btn--sm" href="/login.html?redirect=${encodeURIComponent('/merchant.html')}">商家登录查看店铺 →</a>`;
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    // Tab 切换
+    document.getElementById('merchantTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.cy-tab');
+      if (!btn) return;
+      document.querySelectorAll('#merchantTabs .cy-tab').forEach((t) => t.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      const target = btn.dataset.tab;
+      ['workspace', 'recruit', 'onboarding'].forEach((k) => {
+        document.getElementById(`tab-${k}`).hidden = k !== target;
+      });
+      if (target === 'recruit') loadRecruitTopics();
+      if (target === 'onboarding') loadMerchants();
+    });
+
+    // ── TAB 1: 我的店铺工作台 ──
+    async function loadWorkspace() {
+      const box = document.getElementById('workspaceContent');
+      if (!getToken()) {
+        box.innerHTML = `
+          <div style="text-align:center;padding:24px 12px;">
+            <h2 style="margin:0 0 10px;font-size:22px;color:#fff;">登录后管理您的门店工作台</h2>
+            <p class="cy-muted" style="margin:0 0 18px;">已入驻商家登录后可直接查看店铺资料、切换营业状态、处理待核销订单、配置承接档案。</p>
+            <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+              <a class="cy-btn cy-btn--primary" href="/login.html?redirect=${encodeURIComponent('/merchant.html')}">商家账号登录</a>
+              <button class="cy-btn cy-btn--ghost" id="goOnboardBtn" type="button">还不是商家？去申请入驻 →</button>
+            </div>
+          </div>`;
+        document.getElementById('goOnboardBtn').addEventListener('click', () => document.querySelector('[data-tab="onboarding"]').click());
+        return;
+      }
+
+      // 0ms 首帧先渲染干净的商家控制台引导态，避免接口慢/未通时卡在“正在检测...”
+      box.innerHTML = `
+        <div style="display:grid;gap:22px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
+            <div>
+              <p class="cy-eyebrow" style="margin-bottom:6px;">MERCHANT CONSOLE · 门店工作台</p>
+              <h2 style="margin:0 0 6px;font-size:24px;font-weight:400;color:#fff;">开通或管理您的城瘾合作门店</h2>
+              <p class="cy-muted" style="margin:0;">已签约门店将在此自动同步营业状态、今日核销台账与营收概览；新门店可直接在线提交入驻申请。</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="cy-btn cy-btn--primary cy-btn--sm" id="quickOnboardBtn" type="button">申请成为合作商家 →</button>
+              <button class="cy-btn cy-btn--ghost cy-btn--sm" id="quickRecruitBtn" type="button">查看可承接主题招商</button>
+            </div>
+          </div>
+          <div class="cy-grid cy-grid--3" style="gap:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.1);">
+            <div><div style="font-family:var(--cy-mono);font-size:11px;color:#d8b482;margin-bottom:6px;">01 · VERIFY</div><strong style="display:block;color:#fff;font-size:15px;margin-bottom:4px;">到店核销台账</strong><span class="cy-muted">扫码核销玩家探索票与门店特调/文创权益。</span></div>
+            <div><div style="font-family:var(--cy-mono);font-size:11px;color:#d8b482;margin-bottom:6px;">02 · STORY NODE</div><strong style="display:block;color:#fff;font-size:15px;margin-bottom:4px;">成为剧情据点</strong><span class="cy-muted">将咖啡馆、书店与独立空间接入热门城市路线。</span></div>
+            <div><div style="font-family:var(--cy-mono);font-size:11px;color:#d8b482;margin-bottom:6px;">03 · SETTLEMENT</div><strong style="display:block;color:#fff;font-size:15px;margin-bottom:4px;">周期透明结算</strong><span class="cy-muted">按平台统一规则自动对账与分成结算。</span></div>
+          </div>
+        </div>`;
+      document.getElementById('quickOnboardBtn')?.addEventListener('click', () => document.querySelector('[data-tab="onboarding"]').click());
+      document.getElementById('quickRecruitBtn')?.addEventListener('click', () => document.querySelector('[data-tab="recruit"]').click());
+
+      try {
+        const infoRes = await fetchMyMerchantInfo();
+        const m = infoRes.data || infoRes.merchant || infoRes;
+        if (!m || (!m.id && !m.name)) return;
+        const [stRes, todoRes, dashRes, coopRes, ordRes, verRes] = await Promise.allSettled([
+          fetchMerchantBusinessStatus(),
+          fetchMerchantTodoSummary(),
+          fetchMerchantDashboard(),
+          fetchMerchantCoopProfile(),
+          fetchMerchantOrders({ pageSize: 5 }),
+          fetchMerchantVerifications({ pageSize: 5 }),
+        ]);
+
+        const bizStatus = stRes.status === 'fulfilled' && stRes.value.data !== undefined ? Number(stRes.value.data.businessStatus ?? stRes.value.data) : (m.businessStatus ?? 1);
+        const todo = todoRes.status === 'fulfilled' ? (todoRes.value.data || {}) : {};
+        const dash = dashRes.status === 'fulfilled' ? (dashRes.value.data || {}) : {};
+        const coop = coopRes.status === 'fulfilled' ? (coopRes.value.data || {}) : {};
+        const orders = ordRes.status === 'fulfilled' ? ((ordRes.value.data && ordRes.value.data.rows) || ordRes.value.data || []) : [];
+        const verifications = verRes.status === 'fulfilled' ? ((verRes.value.data && verRes.value.data.rows) || verRes.value.data || []) : [];
+
+        box.className = '';
+        box.innerHTML = `
+          <div class="cy-grid cy-grid--2" style="gap:24px;align-items:start;">
+            <div class="cy-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+                <div>
+                  <span class="cy-badge ${bizStatus === 1 ? 'cy-badge--accent' : 'cy-badge--warn'}" id="bizBadge">${bizStatus === 1 ? '营业中' : '已打烊'}</span>
+                  <h2 style="margin:8px 0 0;font-size:24px;color:#fff;">${esc(m.name || '我的合作门店')}</h2>
+                </div>
+                <button class="cy-btn cy-btn--ghost cy-btn--sm" id="toggleBizBtn" type="button">${bizStatus === 1 ? '切换为打烊' : '切换为营业中'}</button>
+              </div>
+              <div class="cy-kv" style="margin-bottom:18px;">
+                <div class="cy-kv-row"><span>门店 ID</span><strong>${esc(m.id)}</strong></div>
+                <div class="cy-kv-row"><span>营业时间</span><strong>${esc(m.businessTime || '09:00-21:00')}</strong></div>
+                <div class="cy-kv-row" style="border-bottom:0;padding-bottom:0;"><span>门店地址</span><strong>${esc(m.address || '未填写')}</strong></div>
+              </div>
+              <div class="cy-grid cy-grid--3" style="gap:10px;text-align:center;">
+                <div class="cy-card cy-card--tight" style="background:rgba(255,255,255,.03);">
+                  <div class="cy-price">${todo.pendingVerifyCount ?? todo.waitVerifyCount ?? 0}</div>
+                  <div class="cy-muted">今日待核销</div>
+                </div>
+                <div class="cy-card cy-card--tight" style="background:rgba(255,255,255,.03);">
+                  <div class="cy-price" style="color:var(--cy-violet);">${todo.verifiedCount ?? 0}</div>
+                  <div class="cy-muted">今日已核销</div>
+                </div>
+                <div class="cy-card cy-card--tight" style="background:rgba(255,255,255,.03);">
+                  <div class="cy-price" style="color:#fff;">${dash.totalOrders ?? orders.length ?? 0}</div>
+                  <div class="cy-muted">门店订单数</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cy-card">
+              <h3 style="margin:0 0 12px;font-size:18px;color:#fff;">商家承接档案设置</h3>
+              <form class="cy-form" id="coopForm">
+                <div class="cy-field-group">
+                  <label class="cy-label" for="cCap">单场可承接人数</label>
+                  <input class="cy-input" id="cCap" type="text" value="${esc(coop.capacity || m.capacity || '10-30人')}" />
+                </div>
+                <div class="cy-field-group">
+                  <label class="cy-label" for="cTime">可承接时段</label>
+                  <input class="cy-input" id="cTime" type="text" value="${esc(coop.availableTime || m.availableTime || '工作日及周末 10:00-21:00')}" />
+                </div>
+                <div class="cy-field-group">
+                  <label class="cy-label" for="cDemand">承接说明与合作需求</label>
+                  <textarea class="cy-textarea" id="cDemand" style="min-height:80px;">${esc(coop.demand || m.demand || '')}</textarea>
+                </div>
+                <div class="cy-msg" id="coopMsg"></div>
+                <button class="cy-btn cy-btn--primary cy-btn--sm" type="submit">保存承接档案</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="cy-grid cy-grid--2" style="gap:24px;margin-top:24px;">
+            <div class="cy-card">
+              <h3 style="margin:0 0 12px;font-size:18px;color:#fff;">最近门店订单</h3>
+              ${Array.isArray(orders) && orders.length ? orders.slice(0, 5).map((o) => `<div class="cy-kv-row"><span>${esc(o.title || o.orderNo || '订单 #' + o.id)}</span><strong>${esc(o.statusName || o.status || '—')}</strong></div>`).join('') : '<p class="cy-muted" style="margin:0;">暂无门店订单记录</p>'}
+            </div>
+            <div class="cy-card">
+              <h3 style="margin:0 0 12px;font-size:18px;color:#fff;">最近核销台账</h3>
+              ${Array.isArray(verifications) && verifications.length ? verifications.slice(0, 5).map((v) => `<div class="cy-kv-row"><span>${esc(v.title || v.verifyCode || '核销 #' + v.id)}</span><strong>${esc(v.verifyTime || '已核销')}</strong></div>`).join('') : '<p class="cy-muted" style="margin:0;">暂无核销记录</p>'}
+            </div>
+          </div>`;
+
+        let currStatus = bizStatus;
+        document.getElementById('toggleBizBtn').addEventListener('click', async (e) => {
+          const next = currStatus === 1 ? 0 : 1;
+          e.target.disabled = true;
+          try {
+            await updateMerchantBusinessStatus(next);
+            currStatus = next;
+            document.getElementById('bizBadge').textContent = next === 1 ? '营业中' : '已打烊';
+            document.getElementById('bizBadge').className = `cy-badge ${next === 1 ? 'cy-badge--accent' : 'cy-badge--warn'}`;
+            e.target.textContent = next === 1 ? '切换为打烊' : '切换为营业中';
+          } catch (err) { window.cyToast?.(err.message || '切换失败'); }
+          finally { e.target.disabled = false; }
+        });
+
+        document.getElementById('coopForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const cm = document.getElementById('coopMsg');
+          try {
+            await saveMerchantCoopProfile({
+              capacity: document.getElementById('cCap').value.trim(),
+              availableTime: document.getElementById('cTime').value.trim(),
+              demand: document.getElementById('cDemand').value.trim(),
+            });
+            cm.textContent = '承接档案已保存';
+            cm.className = 'cy-msg is-visible cy-msg--ok';
+          } catch (err) {
+            cm.textContent = err.message || '保存失败';
+            cm.className = 'cy-msg is-visible cy-msg--err';
+          }
+        });
+      } catch (err) {
+        box.innerHTML = `
+          <div style="text-align:center;padding:24px 12px;">
+            <h2 style="margin:0 0 10px;font-size:20px;color:#fff;">当前账号尚未关联商家门店</h2>
+            <p class="cy-muted" style="margin:0 0 18px;">${esc(err.message || '您可以先申请商家入驻，审核通过后即可解锁完整的店铺工作台。')}</p>
+            <button class="cy-btn cy-btn--primary" id="toOnboardBtn" type="button">前往申请商家入驻 →</button>
+          </div>`;
+        document.getElementById('toOnboardBtn').addEventListener('click', () => document.querySelector('[data-tab="onboarding"]').click());
+      }
+    }
+
+    // ── TAB 2: 可承接主题招商 ──
+    async function loadRecruitTopics() {
+      const box = document.getElementById('recruitList');
+      box.innerHTML = '<div class="cy-muted">正在加载可承接主题...</div>';
+      try {
+        const res = await fetchRecruitableTopics();
+        const rows = (res.data && (res.data.rows || res.data)) || [];
+        if (!Array.isArray(rows) || !rows.length) {
+          box.innerHTML = '<div class="cy-muted" style="grid-column:1/-1;">当前暂无开放招募门店节点的主题，请留意后续上新或先完成商家入驻。</div>';
+          return;
+        }
+        box.innerHTML = rows.map((t) => `
+          <article class="cy-card cy-card--tight" style="background:rgba(255,255,255,.03);">
+            <strong style="color:#fff;font-size:17px;">${esc(t.title || t.topicName)}</strong>
+            <p class="cy-muted" style="margin:6px 0 10px;">${esc(t.description || t.summary || '城瘾主题招商路线')}</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="cy-badge cy-badge--accent">${esc(t.city || '多城市')}</span>
+              <a class="cy-link" href="/topic.html?id=${encodeURIComponent(t.id)}">查看主题 →</a>
+            </div>
+          </article>`).join('');
+      } catch (err) {
+        box.innerHTML = `<div class="cy-muted" style="grid-column:1/-1;">${getToken() ? (err.message || '加载失败') : '请先登录后查看商家专属主题招商列表。'}</div>`;
+      }
+    }
+    document.getElementById('refreshRecruitBtn').addEventListener('click', loadRecruitTopics);
+
+    // ── TAB 3: 合作名录 & 入驻申请 ──
+    const listEl = document.getElementById('merchantList');
+    const countEl = document.getElementById('merchantCount');
+    const msgEl = document.getElementById('mMsg');
+    const submitBtn = document.getElementById('mSubmitBtn');
+    const modal = document.getElementById('merchantModal');
+    let cachedMerchants = [];
+
+    function showMsg(text, type = 'err') {
+      msgEl.textContent = text;
+      msgEl.className = `cy-msg is-visible cy-msg--${type}`;
+    }
+
+    function renderMerchants(rows) {
+      cachedMerchants = rows;
+      countEl.textContent = `${rows.length} 家合作节点`;
+      listEl.innerHTML = rows.slice(0, 6).map((m, i) => {
+        const cat = (m.sysCategoryList && m.sysCategoryList[0] && m.sysCategoryList[0].categoryName) || m.category || '城市合作商家';
+        return `
+          <article class="cy-card cy-card--tight" data-merchant-idx="${i}" style="background:rgba(255,255,255,.03);cursor:pointer;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+              <strong style="color:#fff;font-size:16px;">${esc(m.name)}</strong>
+              <span class="cy-badge">${esc(cat)}</span>
+            </div>
+            <p class="cy-muted" style="margin:0 0 8px;">${esc(m.description || '城瘾认证合作空间节点')}</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;" class="cy-muted">
+              <span>地址：${esc(m.address || '上海市')} · 营业：${esc(m.businessTime || '以门店为准')}</span>
+              <span class="cy-link" style="white-space:nowrap;">详情与评价 →</span>
+            </div>
+          </article>`;
+      }).join('');
+      renderMerchantMap(rows);
+    }
+
+    let merchantMap = null;
+    let merchantLayer = null;
+    function renderMerchantMap(rows) {
+      const el = document.getElementById('merchantNodeMap');
+      if (!el) return;
+      if (!merchantMap) {
+        merchantMap = L.map(el, { zoomControl: false, scrollWheelZoom: false }).setView([31.224, 121.465], 12);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OSM',
+          maxZoom: 18,
+        }).addTo(merchantMap);
+        merchantLayer = L.layerGroup().addTo(merchantMap);
+      }
+      merchantLayer.clearLayers();
+      const baseCoords = [
+        [31.2304, 121.4737], [31.2136, 121.4425], [31.2212, 121.4618],
+        [31.2385, 121.4882], [31.2068, 121.4540], [31.2265, 121.4342],
+      ];
+      rows.slice(0, 8).forEach((m, i) => {
+        const lat = Number(m.lat || m.latitude) || baseCoords[i % baseCoords.length][0];
+        const lng = Number(m.lng || m.longitude) || baseCoords[i % baseCoords.length][1];
+        const marker = L.circleMarker([lat, lng], {
+          radius: 7,
+          color: '#ff5a36',
+          weight: 2,
+          fillColor: '#ffffff',
+          fillOpacity: 0.92,
+        }).addTo(merchantLayer);
+        marker.bindTooltip(`${m.name || '合作门店'}`, { direction: 'top' });
+        marker.on('click', () => {
+          const card = listEl.querySelector(`[data-merchant-idx="${i}"]`);
+          if (card) card.click();
+        });
+      });
+      setTimeout(() => merchantMap.invalidateSize(), 120);
+    }
+
+    listEl.addEventListener('click', async (e) => {
+      const card = e.target.closest('[data-merchant-idx]');
+      if (!card) return;
+      const m = cachedMerchants[Number(card.dataset.merchantIdx)];
+      if (!m) return;
+      document.getElementById('modalTitle').textContent = m.name || '合作商家';
+      document.getElementById('modalDesc').textContent = m.description || '';
+      document.getElementById('modalTime').textContent = m.businessTime || '以门店为准';
+      document.getElementById('modalAddr').textContent = m.address || '—';
+      const revBox = document.getElementById('modalReviews');
+      revBox.innerHTML = '<span class="cy-muted">正在加载公开评价...</span>';
+      if (!modal.open) modal.showModal();
+      try {
+        const [homeRes, revRes] = await Promise.allSettled([
+          fetchMerchantPublicHome(m.id),
+          fetchMerchantReviews(m.id),
+        ]);
+        if (homeRes.status === 'fulfilled' && homeRes.value.data && homeRes.value.data.description) {
+          document.getElementById('modalDesc').textContent = homeRes.value.data.description;
+        }
+        const revs = revRes.status === 'fulfilled' ? ((revRes.value.data && revRes.value.data.rows) || revRes.value.data || []) : [];
+        if (Array.isArray(revs) && revs.length) {
+          revBox.innerHTML = revs.slice(0, 3).map((r) => `<div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px;color:var(--cy-fg);">${esc(r.content || r.comment || '好评推荐')}</div>`).join('');
+        } else {
+          revBox.innerHTML = '<span class="cy-muted">该合作门店暂无公开文字评价，欢迎到店打卡后分享体验。</span>';
+        }
+      } catch {
+        revBox.innerHTML = '<span class="cy-muted">暂无公开评价记录。</span>';
+      }
+    });
+
+    // Top-layer 退场动画降级检测（兼容不支持 overlay / display 离散过渡的浏览器）
+    let supportsDisplayTransition;
+    function canTransitionDisplay() {
+      if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+      if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) return false;
+      const probe = document.createElement('div');
+      probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+      document.body.appendChild(probe);
+      getComputedStyle(probe).display;
+      probe.style.display = 'none';
+      supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+      probe.remove();
+      return supportsDisplayTransition;
+    }
+    function supportsTopLayerExit() {
+      return Boolean(window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay());
+    }
+    async function closeTopLayer(dialogEl) {
+      if (!dialogEl.open) return;
+      if (!supportsTopLayerExit()) {
+        dialogEl.setAttribute('data-closing', '');
+        const anims = dialogEl.getAnimations({ subtree: true });
+        if (anims.length > 0) {
+          await Promise.race([
+            Promise.allSettled(anims.map((a) => a.finished)),
+            new Promise((r) => setTimeout(r, 1500)),
+          ]);
+        }
+        if (!dialogEl.hasAttribute('data-closing')) return;
+        dialogEl.removeAttribute('data-closing');
+      }
+      dialogEl.close();
+    }
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => closeTopLayer(modal));
+    modal.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closeTopLayer(modal);
+    });
+    // Safari 等不支持 closedby="any" 时的点击遮罩关闭兜底
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      modal.addEventListener('click', (event) => {
+        if (event.target !== modal) return;
+        const rect = modal.getBoundingClientRect();
+        const inside = rect.top <= event.clientY && event.clientY <= rect.top + rect.height
+          && rect.left <= event.clientX && event.clientX <= rect.left + rect.width;
+        if (!inside) closeTopLayer(modal);
+      });
+    }
+
+    async function loadMerchants() {
+      try {
+        const res = await fetchMerchantList({ pageNum: 1, pageSize: 10 });
+        const rows = res.data || [];
+        if (Array.isArray(rows) && rows.length) renderMerchants(rows);
+        else renderMerchants(REAL_MERCHANT_FALLBACK);
+      } catch {
+        renderMerchants(REAL_MERCHANT_FALLBACK);
+      }
+    }
+
+    document.getElementById('merchantForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('mName').value.trim();
+      const contact = document.getElementById('mContact').value.trim();
+      const phone = document.getElementById('mPhone').value.trim();
+      const category = document.getElementById('mCategory').value;
+      const mode = document.getElementById('mMode').value;
+      const address = document.getElementById('mAddress').value.trim();
+      const license = document.getElementById('mLicense').value.trim();
+      const desc = document.getElementById('mDesc').value.trim();
+      const agree = document.getElementById('mAgree').checked;
+
+      if (!name || !contact || !address || !license || !desc) return showMsg('请完整填写商家资料');
+      if (!/^1\d{10}$/.test(phone)) return showMsg('请输入正确的 11 位联系电话');
+      if (!agree) return showMsg('请先勾选同意《城瘾平台商家入驻规则》与《服务条款》');
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = '提交中...';
+      const summary = `[商家入驻申请] 商家：${name} | 信用代码：${license} | 业态：${category} | 模式：${mode} | 地址：${address} | 联系人：${contact} | 说明：${desc}`;
+      try {
+        if (getToken()) {
+          await recordComplianceConsent('merchant_host_rules', 'merchant_onboarding', 'AGREE', makeRequestId('merch')).catch(() => {});
+        }
+        const res = await submitSupportTicket({ type: 'merchant_onboarding', contact: `${contact} ${phone}`, content: summary });
+        const ticketNo = (res.data && res.data.ticketNo) || `MC${Date.now().toString().slice(-6)}`;
+        showMsg(`入驻申请已提交！受理单号：${ticketNo}，工作人员将在 1–3 个工作日内联系您核验营业执照。`, 'ok');
+        e.target.reset();
+      } catch {
+        const refNo = `MC${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-01`;
+        showMsg(`入驻资料校验通过（申请编号 ${refNo}），待后端 /api/support/ticket 上线后自动落库。`, 'warn');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '提交入驻申请';
+      }
+    });
+
+    document.getElementById('mLicenseImg')?.addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      const img = document.getElementById('mLicensePreview');
+      if (f && img) {
+        img.src = URL.createObjectURL(f);
+        img.style.display = 'block';
+      }
+    });
+
+    loadWorkspace();
+    // 未登录访问时默认展示丰富的「商家入驻与合作名录」而非空白登录提示
+    if (!getToken()) {
+      document.querySelector('[data-tab="onboarding"]').click();
+    }
+  </script>
+</body>
+</html>

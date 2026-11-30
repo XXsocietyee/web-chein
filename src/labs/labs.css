@@ -1,0 +1,80 @@
+/* 第十轮 */
+/* 小游戏：左边一列游戏，右边一块舞台。先看封面，点了才加载游戏。 */
+.ar { padding: clamp(96px, 14vh, 124px) var(--pad) clamp(40px, 8vh, 80px); }
+.ar-head { max-width: 46em; }
+.ar-head h1 { font-size: clamp(28px, 3.2vw, 44px); font-weight: 500; line-height: 1.15; }
+.ar-head p { margin-top: 12px; font-size: 15px; line-height: 1.85; color: rgba(241, 237, 228, 0.8); }
+.ar-head a { border-bottom: 1px solid rgba(241, 237, 228, 0.4); }
+.ar-head a:hover { border-bottom-color: var(--paper); }
+
+.ar-body { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: clamp(24px, 3.4vw, 56px); margin-top: clamp(28px, 5vh, 48px); align-items: start; }
+.ar-shelf li { border-top: 1px solid var(--rule); }
+.ar-shelf li:last-child { border-bottom: 1px solid var(--rule); }
+.ar-shelf button {
+  display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 2px 10px; width: 100%; padding: 15px 0; text-align: left;
+  transition: padding 0.3s var(--ease), color 0.2s;
+}
+.ar-shelf button:hover { padding-left: 8px; }
+.ar-shelf i { font-style: normal; font-size: 12px; color: var(--fog); padding-top: 4px; font-variant-numeric: tabular-nums; }
+.ar-shelf b { font-size: 17px; font-weight: 500; }
+.ar-shelf span { grid-column: 2; font-size: 12px; color: var(--fog); letter-spacing: 0.04em; }
+.ar-shelf button[aria-current="true"] { padding-left: 8px; }
+.ar-shelf button[aria-current="true"] i, .ar-shelf button[aria-current="true"] b { color: var(--lamp); }
+
+.ar-stage {
+  position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 70vh; border-radius: 14px; overflow: hidden; background: #000;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(241, 237, 228, 0.12);
+}
+.ar-stage img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; filter: brightness(0.78) saturate(0.9); transition: opacity 0.4s; }
+.ar-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+.ar-stage__veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(4, 6, 11, 0.82) 0%, rgba(4, 6, 11, 0.3) 55%, rgba(4, 6, 11, 0) 100%), linear-gradient(0deg, rgba(4, 6, 11, 0.6) 0%, rgba(4, 6, 11, 0) 45%); }
+.ar-stage__txt { position: absolute; left: clamp(20px, 3.4vw, 48px); bottom: clamp(20px, 3.4vw, 44px); right: 20px; }
+.ar-stage__no { font-size: 13px; letter-spacing: 0.14em; color: var(--lamp); }
+.ar-stage__txt h2 { margin-top: 8px; font-size: clamp(30px, 4.4vw, 64px); font-weight: 500; line-height: 1.05; letter-spacing: 0.02em; }
+.ar-stage__tag { margin-top: 10px; font-size: 13px; color: rgba(241, 237, 228, 0.76); letter-spacing: 0.08em; }
+.ar-stage__txt .btn { margin-top: clamp(14px, 2.4vh, 24px); }
+.ar-stage.is-playing img, .ar-stage.is-playing .ar-stage__veil, .ar-stage.is-playing .ar-stage__txt { display: none; }
+.ar-stage:fullscreen { border-radius: 0; max-height: none; aspect-ratio: auto; }
+
+.ar-info { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 28px; margin-top: 20px; align-items: start; }
+.ar-desc { font-size: 15px; line-height: 1.85; max-width: 44em; }
+.ar-keys { margin-top: 10px; font-size: 14px; line-height: 1.7; color: rgba(241, 237, 228, 0.76); max-width: 48em; }
+.ar-credit { margin-top: 10px; font-size: 12px; color: var(--fog); }
+.ar-actions { display: flex; gap: 10px; }
+.ar-ft { padding-top: 0; background: none; border-top: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.ar-ft .ft__legal { margin-top: 0; }
+
+/* 游戏在城瘾里的位置：关卡 / 商家定制 / AI 形象 */
+.ar-why { margin-top: clamp(64px, 11vh, 120px); padding-top: clamp(32px, 6vh, 56px); border-top: 1px solid var(--rule); }
+.ar-why h2 { font-size: clamp(24px, 2.8vw, 40px); font-weight: 500; line-height: 1.2; }
+.ar-why ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); margin-top: clamp(24px, 4vh, 40px); }
+.ar-why li { padding-top: 18px; border-top: 1px solid var(--rule); }
+.ar-why i { font-style: normal; font-size: 13px; letter-spacing: 0.14em; color: var(--lamp); }
+.ar-why h3 { margin-top: 10px; font-size: clamp(18px, 1.7vw, 22px); font-weight: 500; }
+.ar-why p { margin-top: 8px; font-size: 15px; line-height: 1.85; color: rgba(241, 237, 228, 0.8); }
+.ar-why .pg-cta { margin-top: clamp(28px, 5vh, 44px); }
+
+@media (max-width: 860px) {
+  .ar-why ol { grid-template-columns: 1fr; }
+  .ar-body { grid-template-columns: 1fr; }
+  .ar-main { order: -1; }
+  .ar-stage { aspect-ratio: 4 / 3; }
+  .ar-info { grid-template-columns: 1fr; }
+  .ar-shelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+  .ar-shelf li:nth-last-child(2) { border-bottom: 1px solid var(--rule); }
+}
+
+.ar-stage__txt h2 { font-weight: 600; letter-spacing: 0; }
+.ar-shelf b { font-family: var(--display); font-weight: 600; }
+
+/* 按用途分组；AR 游戏的二维码 */
+.ar-shelf li.ar-group { border: 0; padding-bottom: 14px; }
+.ar-shelf li.ar-group:last-child { border-bottom: 0; }
+.ar-group > p { font-size: 12px; letter-spacing: 0.08em; color: var(--signal); padding: 4px 0 6px; }
+.ar-group button { border-top: 1px solid var(--rule); }
+.ar-use { font-size: 15px; line-height: 1.8; color: var(--paper); max-width: 44em; padding-left: 12px; border-left: 2px solid var(--signal); margin-bottom: 12px; }
+.ar-qr { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 12px; background: rgba(241, 237, 228, 0.06); }
+.ar-qr canvas { border-radius: 8px; width: 108px !important; height: 108px !important; }
+.ar-qr p { max-width: 9em; font-size: 12px; line-height: 1.6; color: var(--fog); }
+.ar-info { grid-template-columns: minmax(0, 1fr) auto auto; }
+@media (max-width: 860px) { .ar-qr { display: none; } }

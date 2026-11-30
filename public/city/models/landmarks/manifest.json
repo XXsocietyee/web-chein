@@ -1,0 +1,30 @@
+{
+ "empirestate": {
+  "file": "empirestate.glb",
+  "far": "empirestate.far.glb"
+ },
+ "chrysler": {
+  "file": "chrysler.glb",
+  "far": "chrysler.far.glb"
+ },
+ "metlifetower": {
+  "file": "metlifetower.glb",
+  "far": "metlifetower.far.glb"
+ },
+ "nylife": {
+  "file": "nylife.glb",
+  "far": "nylife.far.glb"
+ },
+ "msg": {
+  "file": "msg.glb",
+  "far": "msg.far.glb"
+ },
+ "onevanderbilt": {
+  "file": "onevanderbilt.glb",
+  "far": "onevanderbilt.far.glb"
+ },
+ "onetimessquare": {
+  "file": "onetimessquare.glb",
+  "far": "onetimessquare.far.glb"
+ }
+}

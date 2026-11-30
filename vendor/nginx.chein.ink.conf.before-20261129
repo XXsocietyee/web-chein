@@ -1,0 +1,95 @@
+server {
+    listen 80;
+    server_name chein.ink www.chein.ink;
+    return 301 https://chein.ink$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name www.chein.ink;
+    ssl_certificate /www/server/panel/vhost/cert/chein.ink/fullchain.pem;
+    ssl_certificate_key /www/server/panel/vhost/cert/chein.ink/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    return 301 https://chein.ink$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name chein.ink;
+    root /www/wwwroot/chein.ink/current;
+    index index.html;
+    ssl_certificate /www/server/panel/vhost/cert/chein.ink/fullchain.pem;
+    ssl_certificate_key /www/server/panel/vhost/cert/chein.ink/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_session_cache shared:CHEIN_SSL:10m;
+    ssl_session_timeout 10m;
+    ssl_session_tickets off;
+    error_page 404 /404.html;
+
+    # Serve the homepage as `/`. Do not let `index` internally rewrite to
+    # `/index.html`, or the `/index.html` 301 below becomes a loop.
+    location = / {
+        try_files /index.html =404;
+        add_header Cache-Control "no-cache";
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.aliyuncs.com https://cdn.chengyinhub.com https://tile.openstreetmap.org; font-src 'self'; connect-src 'self' https://www.chengyinhub.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests" always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header Referrer-Policy strict-origin-when-cross-origin always;
+        add_header X-Frame-Options SAMEORIGIN always;
+        add_header Permissions-Policy "geolocation=(), camera=(), microphone=(), payment=()" always;
+    }
+
+    location = /index.html {
+        return 301 /;
+    }
+
+    location = /health.txt {
+        default_type text/plain;
+        expires -1;
+        add_header Cache-Control "no-store";
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.aliyuncs.com https://cdn.chengyinhub.com https://tile.openstreetmap.org; font-src 'self'; connect-src 'self' https://www.chengyinhub.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests" always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header Referrer-Policy strict-origin-when-cross-origin always;
+        add_header X-Frame-Options SAMEORIGIN always;
+        add_header Permissions-Policy "geolocation=(), camera=(), microphone=(), payment=()" always;
+    }
+
+    location / {
+        try_files $uri $uri/ =404;
+        add_header Cache-Control "no-cache";
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.aliyuncs.com https://cdn.chengyinhub.com https://tile.openstreetmap.org; font-src 'self'; connect-src 'self' https://www.chengyinhub.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests" always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header Referrer-Policy strict-origin-when-cross-origin always;
+        add_header X-Frame-Options SAMEORIGIN always;
+        add_header Permissions-Policy "geolocation=(), camera=(), microphone=(), payment=()" always;
+    }
+
+    location = /assets/vendor/three.r128.min.js {
+        try_files $uri =404;
+        expires 30d;
+        access_log off;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header Referrer-Policy strict-origin-when-cross-origin always;
+        add_header X-Frame-Options SAMEORIGIN always;
+    }
+
+    location ~* \.(?:png|jpg|jpeg|webp|gif|svg|ico|woff|woff2|ttf|mp4)$ {
+        try_files $uri =404;
+        expires 7d;
+        access_log off;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header Referrer-Policy strict-origin-when-cross-origin always;
+        add_header X-Frame-Options SAMEORIGIN always;
+    }
+
+    location ~ /\. { return 404; }
+
+    access_log /www/wwwlogs/chein.ink.access.log;
+    error_log /www/wwwlogs/chein.ink.error.log warn;
+}

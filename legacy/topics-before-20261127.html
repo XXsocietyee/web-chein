@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>游戏与城市主题 · 城瘾</title>
+  <meta name="description" content="浏览城瘾 32 个真实城市探索主题和 6 款网页小游戏，左侧筛选切换，点主题看介绍、点游戏立即全屏开玩。" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/site-shell.css" />
+  <link rel="stylesheet" href="/portal.css" />
+</head>
+<body class="cy-portal" data-theme="explore">
+  <div class="cy-cosmos"></div>
+  <main class="cy-main">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:36px;">
+      <div>
+        <p class="cy-eyebrow">EXPLORE · 互动游戏与城市主题目录</p>
+        <h1 class="cy-h1" style="margin-bottom:8px;">游戏与城市主题</h1>
+        <p class="cy-lead" style="margin-bottom:0;">左侧自由切换浏览器原生 3D 互动游戏与真实城市探索主题。点主题看详情介绍，点游戏直接进入全屏舞台开玩。</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a class="cy-btn cy-btn--primary cy-btn--sm" href="/labs.html">全屏启动 3D 游戏舞台 →</a>
+        <a class="cy-btn cy-btn--ghost cy-btn--sm" href="/pass.html">30 天通行证 ¥39</a>
+      </div>
+    </div>
+
+    <!-- 左窄筛选栏（游戏 / 主题切换 + 城市筛选）+ 右侧 3 列锐角无框画廊 -->
+    <div class="cy-shop-layout">
+      <aside class="cy-sidebar">
+        <form id="filterForm">
+          <input class="cy-input" id="keywordInput" type="search" placeholder="搜索游戏、城市或主题..." />
+        </form>
+
+        <div class="cy-filter-group" id="typeFilters">
+          <div class="cy-filter-title">TYPE · 类型切换</div>
+          <button type="button" class="cy-filter-btn is-active" data-type="all">全部 <span style="opacity:.45;margin-left:4px;">52</span></button>
+          <button type="button" class="cy-filter-btn" data-type="games">在线 3D & VR 游戏 <span style="opacity:.45;margin-left:4px;">20</span></button>
+          <button type="button" class="cy-filter-btn" data-type="themes">城市实景主题 <span style="opacity:.45;margin-left:4px;">32</span></button>
+        </div>
+
+        <div class="cy-filter-group" id="cityFilters">
+          <div class="cy-filter-title">CITY · 城市</div>
+          <button type="button" class="cy-filter-btn is-active" data-city="">全部城市</button>
+          <button type="button" class="cy-filter-btn" data-city="上海">上海</button>
+          <button type="button" class="cy-filter-btn" data-city="杭州">杭州</button>
+          <button type="button" class="cy-filter-btn" data-city="南京">南京</button>
+          <button type="button" class="cy-filter-btn" data-city="天津">天津</button>
+          <button type="button" class="cy-filter-btn" data-city="西安">西安</button>
+          <button type="button" class="cy-filter-btn" data-city="厦门">厦门</button>
+        </div>
+
+        <div class="cy-filter-group" id="packFilters">
+          <div class="cy-filter-title">FORMAT · 玩法形态</div>
+          <button type="button" class="cy-filter-btn is-active" data-pack="">全部形态</button>
+          <button type="button" class="cy-filter-btn" data-pack="0">单节点玩法</button>
+          <button type="button" class="cy-filter-btn" data-pack="1">剧情包</button>
+          <button type="button" class="cy-filter-btn" data-pack="2">店铺 IP 包</button>
+        </div>
+      </aside>
+
+      <div>
+        <div class="cy-grid cy-grid--3" id="topicsGrid">
+          <div style="display:grid;gap:12px;"><div class="cy-skeleton" style="aspect-ratio:3/2;"></div><div class="cy-skeleton" style="height:22px;width:70%;"></div></div>
+          <div style="display:grid;gap:12px;"><div class="cy-skeleton" style="aspect-ratio:3/2;"></div><div class="cy-skeleton" style="height:22px;width:65%;"></div></div>
+          <div style="display:grid;gap:12px;"><div class="cy-skeleton" style="aspect-ratio:3/2;"></div><div class="cy-skeleton" style="height:22px;width:75%;"></div></div>
+        </div>
+
+        <div style="margin-top:36px;text-align:center;" id="loadMoreWrap" hidden>
+          <button class="cy-btn cy-btn--ghost" id="loadMoreBtn" type="button">加载更多</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/site-shell.js" defer></script>
+  <script type="module">
+    import { fetchTemplateList, REAL_THEME_FALLBACK } from './src/web/api.js';
+    import { GAMES_CATALOG } from './src/labs/games-catalog.js';
+
+    const WEBGL_GAMES = GAMES_CATALOG.map((g) => ({
+      id: g.id,
+      title: `${g.num} · ${g.title}`,
+      tag: g.badge,
+      desc: g.desc,
+      cover: g.cover,
+      meta: `${g.en}${g.supportsVR ? ' · VR' : ''}`,
+    }));
+
+    const grid = document.getElementById('topicsGrid');
+    const kwInput = document.getElementById('keywordInput');
+    const loadMoreWrap = document.getElementById('loadMoreWrap');
+    const loadMoreBtn = document.getElementById('loadMoreBtn');
+
+    const params = new URLSearchParams(location.search);
+    let currentType = params.get('type') || 'all';
+    let currentCity = params.get('city') || '';
+    let currentPack = '';
+    let liveThemes = [...REAL_THEME_FALLBACK];
+    let filteredItems = [];
+    let visibleCount = 15;
+
+    const PACK_LABELS = { 0: '单节点玩法', 1: '剧情包', 2: '店铺IP包' };
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function syncFilterUI() {
+      document.querySelectorAll('#typeFilters .cy-filter-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.type === currentType));
+      document.querySelectorAll('#cityFilters .cy-filter-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.city === currentCity));
+      document.querySelectorAll('#packFilters .cy-filter-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.pack === currentPack));
+    }
+
+    function rebuildList() {
+      const kw = kwInput.value.trim().toLowerCase();
+      const items = [];
+
+      if (currentType === 'all' || currentType === 'games') {
+        if (!currentCity && currentPack === '') {
+          WEBGL_GAMES.forEach((g) => {
+            if (kw && !`${g.title} ${g.desc} ${g.meta}`.toLowerCase().includes(kw)) return;
+            items.push({ kind: 'game', ...g });
+          });
+        }
+      }
+
+      if (currentType === 'all' || currentType === 'themes') {
+        liveThemes.forEach((t) => {
+          if (currentCity && !`${t.city || ''} ${t.title} ${t.description}`.includes(currentCity)) return;
+          if (currentPack !== '' && String(t.packType) !== currentPack) return;
+          if (kw && !`${t.city || ''} ${t.title} ${t.description}`.toLowerCase().includes(kw)) return;
+          items.push({ kind: 'theme', ...t });
+        });
+      }
+
+      filteredItems = items;
+      renderGrid();
+    }
+
+    function renderGrid() {
+      if (!filteredItems.length) {
+        grid.innerHTML = `<div class="cy-card" style="grid-column:1/-1;text-align:center;padding:42px 24px;">暂无匹配项，试试切换左侧「全部」或清空搜索词。</div>`;
+        loadMoreWrap.hidden = true;
+        return;
+      }
+
+      const slice = filteredItems.slice(0, visibleCount);
+      grid.innerHTML = slice.map((item, idx) => {
+        const imgPriority = idx < 3 ? 'fetchpriority="high"' : (idx >= 6 ? 'loading="lazy"' : '');
+        if (item.kind === 'game') {
+          return `
+            <a class="cy-topic-card" href="/labs.html?game=${encodeURIComponent(item.id)}">
+              <div class="cy-topic-card__cover">
+                <img src="${esc(item.cover)}" alt="${esc(item.title)}" ${imgPriority} decoding="async" />
+                <span style="position:absolute;top:12px;left:12px;" class="cy-badge cy-badge--violet">${esc(item.tag)}</span>
+              </div>
+              <div class="cy-topic-card__body">
+                <h2 class="cy-topic-card__title">${esc(item.title)}</h2>
+                <p class="cy-topic-card__desc">${esc(item.desc)}</p>
+                <div class="cy-topic-card__foot">
+                  <span style="font-family:var(--cy-mono);font-size:12px;color:rgba(255,255,255,.5);">${esc(item.meta)}</span>
+                  <span style="font-size:13px;color:#fff;font-weight:500;">全屏试玩 →</span>
+                </div>
+              </div>
+            </a>`;
+        }
+        const cover = item.imgUrl || item.coverImg || '/assets/live-covers/tpl-990051.webp';
+        const packLabel = item.city ? `${item.city} · ${PACK_LABELS[item.packType] || '城市主题'}` : (PACK_LABELS[item.packType] || '城市主题');
+        const dur = item.duration ? `${item.duration} 分钟` : '灵活时长';
+        const players = item.players || '1-4人';
+        const price = item.price !== undefined ? `¥${Number(item.price).toFixed(2)}` : (item.priceText || '¥29.9');
+        return `
+          <a class="cy-topic-card" href="/topic.html?id=${encodeURIComponent(item.id)}">
+            <div class="cy-topic-card__cover">
+              <img src="${esc(cover)}" alt="${esc(item.title)}" ${imgPriority} decoding="async" onerror="this.onerror=null;this.src='/assets/live-covers/tpl-990051.webp';" />
+              <span style="position:absolute;top:12px;left:12px;" class="cy-badge cy-badge--accent">${esc(packLabel)}</span>
+            </div>
+            <div class="cy-topic-card__body">
+              <h2 class="cy-topic-card__title">${esc(item.title)}</h2>
+              <p class="cy-topic-card__desc">${esc(item.description || '真实城市节点探索体验，含线上线索与打卡任务。')}</p>
+              <div class="cy-topic-card__foot">
+                <span class="cy-price">${esc(price)} <small>· ${esc(players)} · ${esc(dur)}</small></span>
+                <span style="font-size:13px;color:rgba(255,255,255,.65);">查看介绍 →</span>
+              </div>
+            </div>
+          </a>`;
+      }).join('');
+      loadMoreWrap.hidden = visibleCount >= filteredItems.length;
+    }
+
+    document.getElementById('typeFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.cy-filter-btn');
+      if (!btn) return;
+      currentType = btn.dataset.type;
+      if (currentType === 'games') { currentCity = ''; currentPack = ''; }
+      visibleCount = 15;
+      syncFilterUI();
+      rebuildList();
+    });
+
+    document.getElementById('cityFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.cy-filter-btn');
+      if (!btn) return;
+      currentCity = btn.dataset.city;
+      if (currentCity && currentType === 'games') currentType = 'themes';
+      visibleCount = 15;
+      syncFilterUI();
+      rebuildList();
+    });
+
+    document.getElementById('packFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.cy-filter-btn');
+      if (!btn) return;
+      currentPack = btn.dataset.pack;
+      if (currentPack !== '' && currentType === 'games') currentType = 'themes';
+      visibleCount = 15;
+      syncFilterUI();
+      rebuildList();
+    });
+
+    document.getElementById('filterForm').addEventListener('submit', (e) => { e.preventDefault(); rebuildList(); });
+    kwInput.addEventListener('input', () => { visibleCount = 15; rebuildList(); });
+    loadMoreBtn.addEventListener('click', () => { visibleCount += 15; renderGrid(); });
+
+    syncFilterUI();
+    rebuildList();
+
+    // 后台静默拉取线上实时主题库热更新
+    fetchTemplateList({ pageSize: 50 }).then((res) => {
+      const rows = (res.data && res.data.rows) || [];
+      if (rows.length) {
+        liveThemes = rows.sort((a, b) => (b.imgUrl ? 1 : 0) - (a.imgUrl ? 1 : 0));
+        rebuildList();
+      }
+    }).catch(() => {});
+  </script>
+</body>
+</html>

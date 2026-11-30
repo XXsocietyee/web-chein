@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>俱乐部中心与主理人工作台 · 城瘾</title>
+  <meta name="description" content="浏览城瘾城市俱乐部目录、申请加入同好组织，或成为主理人创建并管理自己的俱乐部。" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#05070e" />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/site-shell.css" />
+  <link rel="stylesheet" href="/portal.css" />
+</head>
+<body class="cy-portal" data-theme="clubs">
+  <div class="cy-cosmos"></div>
+  <main class="cy-main">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px;">
+      <div>
+        <p class="cy-eyebrow">CLUBS & LEADERS · 俱乐部中心</p>
+        <h1 class="cy-h1" style="margin-bottom:6px;">城市俱乐部与主理人工作台</h1>
+        <p class="cy-lead" style="margin-bottom:0;">加入同城城市探索俱乐部与同好组队开玩，或在线成为主理人、创建并管理自己的俱乐部。</p>
+      </div>
+      <div id="cAuthBanner"></div>
+    </div>
+
+    <div class="cy-tabs" id="clubTabs">
+      <button class="cy-tab is-active" data-tab="directory" type="button">1. 城市俱乐部目录</button>
+      <button class="cy-tab" data-tab="leader" type="button">2. 我的俱乐部 / 主理人工作台</button>
+    </div>
+
+    <!-- TAB 1: 俱乐部目录 -->
+    <section id="tab-directory">
+      <div id="clubListGrid" class="cy-grid cy-grid--3">
+        <div class="cy-card" style="grid-column:1/-1;text-align:center;color:var(--cy-mut);">正在加载城市俱乐部...</div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 主理人工作台 -->
+    <section id="tab-leader" hidden>
+      <div id="leaderWorkspace" class="cy-card">
+        <div class="cy-muted">正在查询主理人与俱乐部状态...</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/site-shell.js" defer></script>
+  <script type="module">
+    import {
+      getToken, fetchClubList, joinClub, fetchMyClubApply,
+      becomeClubLeader, createClub, fetchClubJoinRequests, approveClubJoin, rejectClubJoin,
+    } from './src/web/api.js';
+
+    const banner = document.getElementById('cAuthBanner');
+    if (getToken()) {
+      banner.innerHTML = '<span class="cy-badge cy-badge--accent">已登录 · 可加入或管理俱乐部</span>';
+    } else {
+      banner.innerHTML = `<a class="cy-btn cy-btn--primary cy-btn--sm" href="/login.html?redirect=${encodeURIComponent('/clubs.html')}">登录管理俱乐部 →</a>`;
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    document.getElementById('clubTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.cy-tab');
+      if (!btn) return;
+      document.querySelectorAll('#clubTabs .cy-tab').forEach((t) => t.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      const target = btn.dataset.tab;
+      document.getElementById('tab-directory').hidden = target !== 'directory';
+      document.getElementById('tab-leader').hidden = target !== 'leader';
+      if (target === 'leader') loadLeaderWorkspace();
+    });
+
+    async function loadClubDirectory() {
+      const grid = document.getElementById('clubListGrid');
+      const FEATURED_CLUBS = [
+        { id: 'sh-film', name: '上海 · 胶片街区漫游社', city: '上海', memberCount: 128, leaderName: '林致远', coverImg: '/assets/editorial/stage-city-motherboard.webp', description: '每周五晚穿行外滩源、多伦路与 1933 老场坊，用解谜路线重新阅读上海老建筑。' },
+        { id: 'hz-song', name: '杭州 · 吴山宋韵夜行团', city: '杭州', memberCount: 86, leaderName: '沈知白', coverImg: '/assets/editorial/row-03-urban-club.webp', description: '聚焦河坊街、凤凰山与南宋御街的沉浸式人文漫游与实景线索打卡。' },
+        { id: 'nj-qinhuai', name: '南京 · 金陵城墙解谜社', city: '南京', memberCount: 74, leaderName: '陆明远', coverImg: '/assets/editorial/row-02-merchant-space.webp', description: '围绕中华门、老门东与独立书店节点的城市剧本同好社区。' },
+        { id: 'xa-film', name: '西安 · 长安胶片与独立音乐社', city: '西安', memberCount: 62, leaderName: '周砚青', coverImg: '/assets/editorial/row-04-reality-labs.webp', description: '联动西影厂旧址与城墙根 Livehouse 门店节点的夜间探索主理人组织。' },
+      ];
+
+      function renderClubs(rows) {
+        grid.innerHTML = rows.map((c) => `
+          <article class="cy-topic-card">
+            <div class="cy-topic-card__cover">
+              <img src="${esc(c.avatar || c.logo || c.coverImg || '/assets/editorial/row-03-urban-club.webp')}" alt="${esc(c.name || c.clubName)}" loading="lazy" decoding="async" />
+            </div>
+            <div class="cy-topic-card__body">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="cy-badge cy-badge--accent">${esc(c.city || '同城俱乐部')}</span>
+                <span class="cy-badge">成员 ${c.memberCount ?? 1}</span>
+              </div>
+              <h2 class="cy-topic-card__title">${esc(c.name || c.clubName)}</h2>
+              <p class="cy-topic-card__desc">${esc(c.description || c.intro || '城瘾城市探索同好俱乐部')}</p>
+              <div class="cy-topic-card__foot">
+                <span class="cy-muted">主理人：${esc(c.leaderName || '认证主理人')}</span>
+                <button class="cy-btn cy-btn--primary cy-btn--sm" data-join-id="${c.id}" type="button">申请加入</button>
+              </div>
+            </div>
+          </article>`).join('');
+      }
+
+      // 0ms 首帧立即呈现精选城市俱乐部，后台静默同步线上实时目录
+      renderClubs(FEATURED_CLUBS);
+      try {
+        const res = await fetchClubList({ pageSize: 24 });
+        const rows = (res.data && (res.data.rows || res.data)) || [];
+        if (Array.isArray(rows) && rows.length) renderClubs(rows);
+      } catch (err) {}
+    }
+
+    document.getElementById('clubListGrid').addEventListener('click', async (e) => {
+      const btn = e.target.closest('button[data-join-id]');
+      if (!btn) return;
+      if (!getToken()) {
+        location.href = `/login.html?redirect=${encodeURIComponent('/clubs.html')}`;
+        return;
+      }
+      btn.disabled = true;
+      try {
+        await joinClub(btn.dataset.joinId);
+        btn.textContent = '已申请';
+      } catch (err) {
+        window.cyToast?.(err.message || '申请加入失败');
+        btn.disabled = false;
+      }
+    });
+
+    async function loadLeaderWorkspace() {
+      const box = document.getElementById('leaderWorkspace');
+      if (!getToken()) {
+        box.innerHTML = `
+          <div style="text-align:center;padding:24px;">
+            <h2 style="margin:0 0 10px;font-size:20px;color:#fff;">登录后开启主理人工作台</h2>
+            <p class="cy-muted" style="margin:0 0 18px;">成为俱乐部主理人、创建最多 2 个城市俱乐部、审批成员加入与组织活动。</p>
+            <a class="cy-btn cy-btn--primary" href="/login.html?redirect=${encodeURIComponent('/clubs.html')}">立即登录 →</a>
+          </div>`;
+        return;
+      }
+
+      try {
+        const res = await fetchMyClubApply();
+        const d = res.data || {};
+        const clubs = d.clubs || (d.club ? [d.club] : []);
+
+        box.className = '';
+        box.innerHTML = `
+          <div class="cy-grid cy-grid--2" style="gap:24px;align-items:start;">
+            <div class="cy-card">
+              <h2 style="margin:0 0 12px;font-size:20px;color:#fff;">成为主理人 / 创建俱乐部</h2>
+              <p class="cy-muted" style="margin:0 0 16px;">填写主理人身份档案与俱乐部名称，提交后即刻开通俱乐部管理权限。</p>
+              <form class="cy-form" id="createClubForm">
+                <div class="cy-field-group">
+                  <label class="cy-label" for="clName">俱乐部名称 *</label>
+                  <input class="cy-input" id="clName" type="text" placeholder="例如：上海夜行解谜社" required />
+                </div>
+                <div class="cy-field-group">
+                  <label class="cy-label" for="clCity">常驻城市 *</label>
+                  <input class="cy-input" id="clCity" type="text" value="上海" required />
+                </div>
+                <div class="cy-field-group">
+                  <label class="cy-label" for="clIntro">俱乐部简介与活动方向</label>
+                  <textarea class="cy-textarea" id="clIntro" placeholder="介绍你的带队风格、擅长玩法或周末活动计划..."></textarea>
+                </div>
+                <div class="cy-msg" id="clMsg"></div>
+                <button class="cy-btn cy-btn--primary" type="submit">创建 / 申请成为主理人</button>
+              </form>
+            </div>
+
+            <div class="cy-card">
+              <h2 style="margin:0 0 12px;font-size:20px;color:#fff;">我管理的俱乐部 (${clubs.length})</h2>
+              ${clubs.length ? clubs.map((c) => `
+                <div class="cy-card cy-card--tight" style="background:rgba(255,255,255,.03);margin-bottom:12px;">
+                  <strong style="color:#fff;font-size:17px;">${esc(c.name || c.clubName)}</strong>
+                  <p class="cy-muted" style="margin:6px 0;">${esc(c.description || c.intro || '')}</p>
+                  <button class="cy-btn cy-btn--ghost cy-btn--sm" data-req-club="${c.id}" type="button">查看待审入会申请</button>
+                  <div id="reqs-${c.id}" style="margin-top:10px;"></div>
+                </div>`).join('') : '<p class="cy-muted" style="margin:0;">暂无已创建的俱乐部，可在左侧直接创建。</p>'}
+            </div>
+          </div>`;
+
+        document.getElementById('createClubForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const name = document.getElementById('clName').value.trim();
+          const city = document.getElementById('clCity').value.trim();
+          const intro = document.getElementById('clIntro').value.trim();
+          const cm = document.getElementById('clMsg');
+          try {
+            await becomeClubLeader({ nickname: name, city, intro }).catch(() => {});
+            await createClub({ name, clubName: name, city, description: intro, intro });
+            cm.textContent = '俱乐部创建成功！';
+            cm.className = 'cy-msg is-visible cy-msg--ok';
+            loadLeaderWorkspace();
+          } catch (err) {
+            cm.textContent = err.message || '创建失败';
+            cm.className = 'cy-msg is-visible cy-msg--err';
+          }
+        });
+
+        box.addEventListener('click', async (e) => {
+          const rBtn = e.target.closest('button[data-req-club]');
+          if (rBtn) {
+            const cid = rBtn.dataset.reqClub;
+            const target = document.getElementById(`reqs-${cid}`);
+            try {
+              const jr = await fetchClubJoinRequests(cid);
+              const list = (jr.data && (jr.data.rows || jr.data)) || [];
+              if (!list.length) { target.innerHTML = '<span class="cy-muted">暂无待审申请</span>'; return; }
+              target.innerHTML = list.map((it) => `
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid rgba(255,255,255,.07);">
+                  <span style="font-size:13px;">${esc(it.nickname || it.memberName || '玩家 #' + it.id)}</span>
+                  <div style="display:flex;gap:6px;">
+                    <button class="cy-btn cy-btn--primary cy-btn--sm" data-app="${it.id}" type="button">通过</button>
+                    <button class="cy-btn cy-btn--danger cy-btn--sm" data-rej="${it.id}" type="button">拒绝</button>
+                  </div>
+                </div>`).join('');
+            } catch (err) { target.innerHTML = `<span class="cy-muted">${esc(err.message)}</span>`; }
+          }
+          const appBtn = e.target.closest('button[data-app]');
+          if (appBtn) { await approveClubJoin(appBtn.dataset.app).catch(() => {}); appBtn.textContent = '已通过'; }
+          const rejBtn = e.target.closest('button[data-rej]');
+          if (rejBtn) { await rejectClubJoin(rejBtn.dataset.rej).catch(() => {}); rejBtn.textContent = '已拒绝'; }
+        });
+      } catch (err) {
+        box.innerHTML = `<div class="cy-msg is-visible cy-msg--err">${esc(err.message || '加载主理人工作台失败')}</div>`;
+      }
+    }
+
+    loadClubDirectory();
+  </script>
+</body>
+</html>

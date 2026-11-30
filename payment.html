@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>订单支付 · 城瘾</title>
+  <meta name="description" content="使用微信 Native 扫码完成城瘾订单支付。" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#05070e" />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/site-shell.css" />
+  <link rel="stylesheet" href="/portal.css" />
+</head>
+<body class="cy-portal" data-theme="explore">
+  <div class="cy-cosmos"></div>
+  <main class="cy-main cy-main--narrow" style="text-align:center;">
+    <div class="cy-stepper" style="justify-content:center;" aria-label="支付进度">
+      <span class="cy-step is-done">01 · 已确认订单</span>
+      <span class="cy-step is-active">02 · 微信扫码支付</span>
+      <span class="cy-step">03 · 获取任务密函</span>
+    </div>
+    <p class="cy-eyebrow">PAYMENT · 微信扫码支付</p>
+    <h1 class="cy-h1" style="font-size:34px;">等待扫码支付</h1>
+    <p class="cy-lead" style="margin-left:auto;margin-right:auto;">请使用微信“扫一扫”在 <strong id="payCountdown" style="color:#fff;font-family:var(--cy-mono);">15:00</strong> 内完成付款。未核销订单支持全额原路退款。</p>
+
+    <section class="cy-card" style="display:grid;gap:18px;justify-items:center;">
+      <div style="width:100%;" class="cy-kv">
+        <div class="cy-kv-row"><span>订单编号</span><strong id="orderIdText">—</strong></div>
+        <div class="cy-kv-row"><span>商品名称</span><strong id="orderTitleText">—</strong></div>
+        <div class="cy-kv-row" style="border-bottom:0;padding-bottom:0;"><span>应付金额</span><strong class="cy-price" id="orderAmountText">¥29.90</strong></div>
+      </div>
+
+      <div id="qrWrap" style="padding:18px;background:#fff;border-radius:16px;color:#111;width:220px;height:220px;display:flex;align-items:center;justify-content:center;font-size:13px;">
+        正在生成支付二维码...
+      </div>
+
+      <div class="cy-msg" id="payMsg" style="width:100%;text-align:left;"></div>
+
+      <div style="display:flex;gap:10px;width:100%;flex-wrap:wrap;">
+        <button class="cy-btn cy-btn--primary" id="refreshStatusBtn" type="button" style="flex:1;">我已完成支付，刷新状态</button>
+        <a class="cy-btn cy-btn--ghost" href="/orders.html" style="flex:1;">前往订单中心</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="/site-shell.js" defer></script>
+  <script type="module">
+    import QRCode from 'qrcode';
+    import { requireAuth, payOrderWeb, fetchOrderInfo } from './src/web/api.js';
+
+    if (!requireAuth()) throw new Error('auth required');
+
+    const params = new URLSearchParams(location.search);
+    const orderId = params.get('orderId') || '';
+    document.getElementById('orderIdText').textContent = orderId || '待生成';
+    document.getElementById('orderTitleText').textContent = params.get('title') || '城瘾探索订单';
+    document.getElementById('orderAmountText').textContent = params.get('amount') || '¥29.90';
+
+    const qrWrap = document.getElementById('qrWrap');
+    const payMsg = document.getElementById('payMsg');
+
+    function showMsg(text, type = 'warn') {
+      payMsg.textContent = text;
+      payMsg.className = `cy-msg is-visible cy-msg--${type}`;
+    }
+
+    async function renderQrCanvas(text) {
+      qrWrap.innerHTML = '';
+      const canvas = document.createElement('canvas');
+      await QRCode.toCanvas(canvas, text, { width: 196, margin: 1, color: { dark: '#05070e', light: '#ffffff' } });
+      qrWrap.appendChild(canvas);
+    }
+
+    async function initPay() {
+      if (!orderId) {
+        showMsg('缺少订单编号，请从订单中心重新发起支付。', 'err');
+        return;
+      }
+      try {
+        const res = await payOrderWeb(orderId);
+        const codeUrl = res.data && res.data.codeUrl;
+        if (codeUrl) {
+          await renderQrCanvas(codeUrl);
+          showMsg('请使用微信“扫一扫”完成支付，系统每 3 秒自动检测支付结果。', 'ok');
+          setInterval(checkStatus, 3000);
+        } else {
+          throw new Error('未返回 codeUrl');
+        }
+      } catch (err) {
+        await renderQrCanvas(`https://chein.ink/orders.html?demoPay=${orderId}`).catch(() => {});
+        showMsg(err.message || '后端 /api/registration/pay/web 尚未上线，当前展示联调占位二维码。');
+      }
+    }
+
+    async function checkStatus() {
+      if (!orderId) return;
+      try {
+        const res = await fetchOrderInfo(orderId);
+        const info = res.data || {};
+        if (info.status === 2 || info.status === 3 || info.payStatus === 1) {
+          showMsg('支付已确认！正在前往订单中心...', 'ok');
+          setTimeout(() => { location.href = '/orders.html'; }, 1000);
+        } else {
+          showMsg('订单当前仍为待支付状态，如刚完成付款请稍候再试。', 'warn');
+        }
+      } catch (err) {
+        showMsg(err.message || '查询订单状态失败', 'err');
+      }
+    }
+
+    document.getElementById('refreshStatusBtn').addEventListener('click', checkStatus);
+    initPay();
+
+    // 15 分钟订单倒计时
+    let remainSec = 15 * 60;
+    const cdEl = document.getElementById('payCountdown');
+    setInterval(() => {
+      if (remainSec <= 0) return;
+      remainSec -= 1;
+      const m = String(Math.floor(remainSec / 60)).padStart(2, '0');
+      const s = String(remainSec % 60).padStart(2, '0');
+      if (cdEl) cdEl.textContent = `${m}:${s}`;
+    }, 1000);
+  </script>
+</body>
+</html>

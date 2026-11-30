@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="canonical" href="https://chein.ink/labs.html" />
+  <title>小游戏 · 城瘾</title>
+  <meta name="title-en" content="Mini-games · Chein" />
+  <meta name="description" content="在城瘾里，线上游戏是城市主题里的关卡，商家可以配置自己的游戏和虚拟 AI 形象。这里有几款可以直接玩的示例。" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#04060b" />
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/src/home/home.css" />
+  <link rel="stylesheet" href="/src/site/site.css" />
+  <link rel="stylesheet" href="/src/labs/labs.css" />
+</head>
+<body>
+  <a class="skip" href="#stage" data-en="Skip to the game">跳到游戏</a>
+  <canvas id="field" class="field" aria-hidden="true"></canvas>
+
+  <header class="hd" id="hd">
+    <a class="hd__logo" href="/" aria-label="城瘾首页" data-en-label="Chein home">
+      <img src="/assets/logo-header.png" width="41" height="36" alt="城瘾" />
+    </a>
+    <nav class="hd__nav" aria-label="主导航" data-en-label="Main">
+      <a href="/" data-en="Home">首页</a>
+      <a href="/ip.html" data-en="Modes">模式</a>
+      <a href="/build.html" data-en="Build">构建</a>
+      <a href="/about.html" data-en="Partner">合作</a>
+    </nav>
+    <div class="hd__side">
+      <button type="button" class="hd__lang" id="langBtn" aria-label="Switch language">EN</button>
+      <a class="hd__login" id="authLink" href="/login.html" data-en="Sign in">登录</a>
+    </div>
+  </header>
+
+  <main class="pg ar">
+    <div class="ar-head">
+      <h1 data-en="Mini-games">小游戏</h1>
+      <p data-en="Game levels a business can set up for its own shop.">商家可以为自己的店配置的游戏关卡。</p>
+    </div>
+
+    <div class="ar-body">
+      <ol class="ar-shelf" id="shelf" aria-label="选择游戏" data-en-label="Choose a game"></ol>
+
+      <div class="ar-main">
+        <div class="ar-stage" id="stage">
+          <img id="poster" alt="" />
+          <div class="ar-stage__veil"></div>
+          <div class="ar-stage__txt">
+            <p class="ar-stage__no" id="pNo"></p>
+            <h2 id="pTitle"></h2>
+            <p class="ar-stage__tag" id="pTag"></p>
+            <button type="button" class="btn btn--lamp" id="playBtn"><span data-en="Play">开始玩</span></button>
+          </div>
+        </div>
+        <div class="ar-info">
+          <div>
+            <p class="ar-use" id="gUse"></p>
+            <p class="ar-desc" id="gDesc"></p>
+            <p class="ar-keys"><span data-en="Controls">操作</span>：<span id="gKeys"></span></p>
+            <p class="ar-credit" id="gCredit"></p>
+          </div>
+          <div class="ar-qr" id="qr" hidden><canvas></canvas><p data-en="Scan with your phone to play it where you are standing.">用手机扫码，在你站的地方玩。</p></div>
+          <div class="ar-actions">
+            <button type="button" class="btn btn--line" id="fsBtn" data-en="Full screen">全屏</button>
+            <button type="button" class="btn btn--line" id="stopBtn" hidden data-en="Stop">停止</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section class="ar-why" aria-labelledby="whyTitle">
+      <h2 id="whyTitle" data-en="How games fit into Chein">游戏在城瘾里是做什么的</h2>
+      <ol>
+        <li class="rv">
+          <i>01</i>
+          <h3 data-en="A game is a level">游戏就是关卡</h3>
+          <p data-en="These online games become levels inside a themed route: one more stop the player has to clear along the way.">这些线上游戏会成为主题里的关卡：玩家沿着路线走，它是其中要过的一关。</p>
+        </li>
+        <li class="rv">
+          <i>02</i>
+          <h3 data-en="Businesses customise it">商家可以定制</h3>
+          <p data-en="A business can configure its own game, so the level players meet at that shop is the shop’s own.">商家可以配置自己的游戏，让玩家在这家店遇到的那一关，是这家店自己的。</p>
+        </li>
+        <li class="rv">
+          <i>03</i>
+          <h3 data-en="With its own AI avatar">还有自己的虚拟 AI 形象</h3>
+          <p data-en="A business can also configure a virtual AI avatar of its own to appear in its games and themes.">商家还可以配置属于自己的虚拟 AI 形象，让它出现在自己的游戏和主题里。</p>
+        </li>
+      </ol>
+      <div class="pg-cta">
+        <a class="btn btn--lamp" href="/build.html#merchant" data-en="How a business joins">商家怎么接入</a>
+        <a class="btn btn--line" href="/about.html" data-en="Talk to us">和我们聊聊</a>
+        <a class="btn btn--line" href="/topics.html" data-en="See all themes">看全部主题</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ft ar-ft">
+    <div class="ft__legal">
+      <span>&copy; 2026 上海城瘾科技有限公司</span>
+      <a href="/terms.html" data-en="Terms">服务条款</a>
+      <a href="/privacy.html" data-en="Privacy">隐私政策</a>
+      <a href="/about.html" data-en="Contact">联系我们</a>
+    </div>
+  </footer>
+  <script type="module" src="/src/labs/main.js"></script>
+</body>
+</html>

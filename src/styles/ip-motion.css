@@ -1,0 +1,65 @@
+.cy-ip-poster .cy-ip-poster__art { inset: 13% 4% 17%; width: 92%; height: 70%; }
+.cy-ip-poster__character { position: absolute; width: 17%; height: 24%; object-fit: contain; left: 43%; top: 49%; }
+.cy-ip-poster--purple .cy-ip-poster__character { width: 24%; left: 37%; top: 40%; }
+.cy-ip-poster--shoe .cy-ip-poster__character { left: 51%; top: 46%; }
+.home-card.front .cy-ip-poster__character { animation: cy-character-pace 3.4s ease-in-out infinite alternate; }
+.home-card.front .cy-ip-poster__art { animation: cy-world-breathe 5s ease-in-out infinite alternate; }
+.page .ip-story-archive { margin: 110px auto 0; width: min(1160px, calc(100% - 48px)); max-width: none; padding: 0 0 80px; scroll-margin-top: 100px; }
+.ip-story-archive h2 { margin: 0; color: #fff; font: 500 clamp(36px, 5vw, 64px)/1.15 "HarmonyOS Sans SC", sans-serif; }
+.ip-story-archive .ip-archive-rail { gap: 24px; padding: 32px 0 18px; scroll-padding-left: 0; touch-action: pan-x pan-y; }
+.ip-story-archive .cy-story-square { position: relative; flex: 0 0 46%; aspect-ratio: 1; padding: 30px; border: 0; border-radius: 0; color: #fff; overflow: hidden; font-family: "HarmonyOS Sans SC", sans-serif; }
+.cy-story-square img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 800ms cubic-bezier(.2,.7,.2,1); }
+.cy-story-square:hover img { transform: scale(1.035); }
+.cy-story-square .cy-story-meta { position: relative; z-index: 2; font: 11px/1.4 monospace; letter-spacing: .1em; }
+.cy-story-square .cy-story-caption { position: absolute; left: 30px; right: 30px; bottom: 30px; z-index: 2; }
+.cy-story-square .cy-story-caption h3 { margin: 0 0 14px; font-size: clamp(26px, 3.1vw, 46px); line-height: 1.2; font-weight: 500; }
+.cy-story-square .cy-story-caption p { font-size: 14px; line-height: 1.7; margin: 0 0 24px; color: inherit; }
+.cy-story-square .cy-story-caption span { font-size: 12px; }
+.ip-story-archive .cy-story-square--life { background: #f5f2eb; color: #20201f; }
+.page .ip-story-archive .cy-story-square--life .cy-story-caption p { color: #4c4943; }
+.page .ip-story-archive .cy-story-square > img { display: block; opacity: 1; }
+.cy-life-mark { position: absolute; left: 30px; right: 30px; top: 18%; height: 36%; display: flex; gap: 7px; align-items: center; }
+.cy-life-mark i { flex: 1; height: 85%; border: 1px solid #252322; transform: skewY(-18deg); transition: translate 600ms ease; }
+.cy-life-mark i:nth-child(3n) { background: #262523; }
+.cy-story-square--life:hover .cy-life-mark i:nth-child(odd) { translate: 0 -8px; }
+.cy-story-square--night::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #0004, transparent 30%, #000c); }
+@keyframes cy-character-pace { from { transform: translate(-9px, 2px) rotate(-3deg); } to { transform: translate(12px, -8px) rotate(3deg); } }
+@keyframes cy-world-breathe { from { transform: translateY(3px); } to { transform: translateY(-5px); } }
+@media(max-width:680px) {
+  .page .ip-story-archive { width: calc(100% - 32px); margin-top: 60px; }
+  .ip-story-archive .cy-story-square { flex-basis: 86%; padding: 22px; }
+  .cy-story-square .cy-story-caption { left: 22px; right: 22px; bottom: 22px; }
+  .cy-story-square .cy-story-caption h3 { font-size: 28px; }
+  .cy-story-square .cy-story-caption p { font-size: 12px; margin-bottom: 14px; }
+  .cy-life-mark { top: 17%; height: 25%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .home-card.front .cy-ip-poster__character, .home-card.front .cy-ip-poster__art { animation: none; }
+  .cy-story-square img, .cy-life-mark i { transition: none; }
+  .page .article { opacity: 1; transform: none; transition: none; }
+}
+
+/* 详情配图使用已确认的透明素材，不保留空背景占位。 */
+.page .media-block.ip-detail-media {
+  width: calc(100% - 40px); height: 72vh; min-height: 480px;
+  margin: -180px 20px 0; background: transparent; filter: none;
+}
+.ip-detail-media__art { position: absolute; object-fit: contain; }
+.ip-detail-media__art--0 { width: 56%; height: 92%; left: 22%; top: 4%; }
+.ip-detail-media__art--1 { width: 25%; height: 44%; left: 2%; top: 35%; transform: rotate(-8deg); }
+.ip-detail-media__art--2 { width: 23%; height: 48%; right: 3%; top: 27%; transform: rotate(7deg); }
+.page .ip-city-ensemble { position: relative; height: 68vh; min-height: 440px; }
+.page .ip-city-ensemble img { position: absolute; object-fit: contain; }
+.page .ip-city-ensemble .ip-city-ensemble__landmarks { width: 96%; height: 61%; left: 0; top: 0; }
+.page .ip-city-ensemble .ip-city-ensemble__shop { width: 54%; height: 53%; left: 0; bottom: 0; }
+.page .ip-city-ensemble .ip-city-ensemble__cafe { width: 47%; height: 41%; right: 0; bottom: 4%; }
+.page .next-scroll { min-height: 100svh; background: #000; }
+.page .next-scroll::before { display: none; }
+.next-project-preview { position: relative; width: min(62vh, 72vw); aspect-ratio: 1; transform: rotate(-4deg); }
+@media(max-width:680px) {
+  .page .media-block.ip-detail-media { width: calc(100% - 32px); margin-left: 16px; margin-right: 16px; height: 62vh; min-height: 400px; }
+  .ip-detail-media__art--0 { width: 82%; height: 64%; left: 9%; top: 0; }
+  .ip-detail-media__art--1 { width: 40%; height: 38%; left: 4%; top: 59%; }
+  .ip-detail-media__art--2 { width: 36%; height: 35%; right: 4%; top: 58%; }
+  .page .ip-city-ensemble { min-height: 460px; height: 68vh; }
+}

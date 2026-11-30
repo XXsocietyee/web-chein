@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>城瘾蓝图 · 城瘾</title>
+  <meta name="description" content="城瘾生态构建蓝图：零边框编辑画廊美学，连接创作者地图工作台、商家实体节点、城市俱乐部与 WebGL 互动实验场。" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/site-shell.css" />
+  <link rel="stylesheet" href="/portal.css" />
+  <style>
+    /* 严格遵循 5 站源码拆解规律：0 边框大卡片、6vw 流体留白、font-weight:400 8:1 字号反差、ratio:1.50 锐角摄影、1px 水平线 */
+    .bp-main {
+      position: relative;
+      z-index: 2;
+      max-width: none;
+      padding: 108px 6vw 120px;
+    }
+    .bp-hero {
+      min-height: 76vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 4vh 0 8vh;
+    }
+    .bp-kicker {
+      font-family: var(--cy-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.44);
+      margin: 0 0 28px;
+    }
+    .bp-title {
+      font-family: var(--cy-sans);
+      font-size: clamp(46px, 6.8vw, 108px);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      margin: 0;
+      max-width: 14ch;
+    }
+    .bp-hero-foot {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4vw;
+      align-items: end;
+      margin-top: 8vh;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .bp-hero-desc {
+      max-width: 520px;
+      font-size: 15px;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.56);
+      margin: 0;
+    }
+    .bp-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* 全幅无框锐角实景宣言带（14islands ratio: 1.78 / radius: 0 + 1.16x 窗口视差） */
+    .bp-stage-wrap {
+      margin: 0 0 14vh;
+    }
+    .bp-stage-frame {
+      overflow: hidden;
+      aspect-ratio: 21 / 9;
+      background: #07080c;
+    }
+    .bp-stage-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 0;
+      transform: scale(1.16) translate3d(0, var(--cy-img-y, 0px), 0);
+      will-change: transform;
+    }
+    .bp-stage-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      font-family: var(--cy-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.42);
+    }
+
+    /* 无框数字指标带：仅顶部 1px 线，零方框 */
+    .bp-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4vw;
+      padding: 44px 0 14vh;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .bp-metric strong {
+      display: block;
+      font-family: var(--cy-sans);
+      font-size: clamp(36px, 4.4vw, 68px);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 12px;
+    }
+    .bp-metric span {
+      display: block;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.48);
+    }
+
+    /* 四大共建角色：14islands 非对称大画幅无框编辑排布（左文右图交替，4 层变速视差纵深） */
+    .bp-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 5vw;
+      align-items: center;
+      padding: 104px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .bp-row-bgnum {
+      position: absolute;
+      top: 18px;
+      left: -1vw;
+      font-family: var(--cy-sans);
+      font-size: clamp(110px, 16vw, 240px);
+      font-weight: 400;
+      line-height: 0.85;
+      letter-spacing: -0.05em;
+      color: rgba(255, 255, 255, 0.028);
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      will-change: transform;
+    }
+    .bp-row--flip .bp-row-bgnum { left: auto; right: -1vw; }
+    .bp-row > :not(.bp-row-bgnum) { position: relative; z-index: 1; will-change: transform; }
+    .bp-row--flip .bp-row-media { order: -1; }
+    .bp-row-idx {
+      font-family: var(--cy-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.4);
+      margin-bottom: 18px;
+    }
+    .bp-row h2 {
+      font-size: clamp(28px, 3.4vw, 48px);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin: 0 0 18px;
+    }
+    .bp-row p {
+      font-size: 15px;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.56);
+      margin: 0 0 28px;
+      max-width: 440px;
+    }
+    .bp-row-media {
+      overflow: hidden;
+      aspect-ratio: 3 / 2;
+      background: #07080c;
+    }
+    .bp-row-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 0;
+      transform: scale(1.16) translate3d(0, var(--cy-img-y, 0px), 0);
+      will-change: transform;
+      transition: filter 0.6s cubic-bezier(0.14, 1, 0.34, 1);
+      filter: contrast(1.04) brightness(0.95);
+    }
+    .bp-row:hover .bp-row-media img { filter: contrast(1.06) brightness(1.02); }
+
+    .bp-link-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 400;
+      color: #ffffff;
+      text-decoration: none;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.32);
+      transition: border-color 0.2s ease, gap 0.25s cubic-bezier(0.14, 1, 0.34, 1);
+    }
+    .bp-link-line:hover { border-bottom-color: #ffffff; gap: 16px; }
+
+    /* 底部实验室与合作收口 */
+    .bp-cta {
+      padding: 112px 0 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) auto;
+      gap: 4vw;
+      align-items: end;
+    }
+    .bp-cta h2 {
+      font-size: clamp(34px, 4.8vw, 68px);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    @media (max-width: 900px) {
+      .bp-main { padding: 88px 20px 80px; }
+      .bp-hero { min-height: auto; padding: 12px 0 48px; }
+      .bp-hero-foot, .bp-row, .bp-cta { grid-template-columns: 1fr; gap: 28px; }
+      .bp-row--flip .bp-row-media { order: 0; }
+      .bp-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; padding: 32px 0 64px; }
+      .bp-stage-img { aspect-ratio: 16 / 10; }
+      .bp-row { padding: 52px 0; }
+    }
+  </style>
+</head>
+<body class="cy-portal" data-theme="build">
+  <div class="cy-cosmos"></div>
+  <main class="cy-main bp-main">
+    <section class="bp-hero">
+      <div data-parallax-speed="-0.12">
+        <p class="bp-kicker">CHEIN BLUEPRINT · REALITY OS ARCHITECTURE</p>
+        <h1 class="bp-title">让每一条街道，<br />成为可以参与的故事。</h1>
+      </div>
+
+      <div class="bp-hero-foot" data-parallax-speed="0.05">
+        <p class="bp-hero-desc">
+          城瘾是一套现实世界游戏主板——线上用 WebGL 与多章节地理围栏构建沉浸式互动体验，线下把每一条真实街道、咖啡馆与建筑变成可参与的故事现场。
+        </p>
+        <div class="bp-hero-actions">
+          <a class="cy-btn cy-btn--primary" href="/labs.html">进入全屏 3D 游戏实验场 →</a>
+          <a class="cy-btn cy-btn--ghost" href="/topics.html">浏览全部游戏与城市主题</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 全幅无框实景主视觉 -->
+    <section class="bp-stage-wrap">
+      <div class="bp-stage-frame" data-parallax-media>
+        <img class="bp-stage-img" src="/assets/editorial/stage-city-motherboard.webp" alt="城瘾真实城市探索空间" fetchpriority="high" decoding="async" />
+      </div>
+      <div class="bp-stage-meta">
+        <span>00 / LIVE CITY MOTHERBOARD</span>
+        <span>SHANGHAI · HANGZHOU · NANJING · TIANJIN · XI'AN · XIAMEN</span>
+      </div>
+    </section>
+
+    <!-- 无框指标带 -->
+    <section class="bp-metrics" aria-label="生态核心指标" data-parallax-speed="-0.05">
+      <div class="bp-metric">
+        <strong>06+</strong>
+        <span>已落地真实探索城市</span>
+      </div>
+      <div class="bp-metric">
+        <strong>32+</strong>
+        <span>小程序与官网同步在售主题</span>
+      </div>
+      <div class="bp-metric">
+        <strong>3</strong>
+        <span>浏览器原生 3D & VR 互动游戏</span>
+      </div>
+      <div class="bp-metric">
+        <strong>V2</strong>
+        <span>多章节地理围栏空间引擎</span>
+      </div>
+    </section>
+
+    <!-- 01 全屏互动实验场 -->
+    <section class="bp-row" id="labs">
+      <span class="bp-row-bgnum" aria-hidden="true" data-parallax-speed="0.18">01</span>
+      <div data-parallax-speed="-0.09">
+        <div class="bp-row-idx">01 / 小游戏</div>
+        <h2>三款点开就能玩的网页游戏</h2>
+        <p>不用下载：一款 3D 竞速、一款 3D 迷宫、一款数字益智。都是开源社区的成熟作品，原作者与许可写在游戏页上。</p>
+        <a class="bp-link-line" href="/labs.html">去玩小游戏 <span>→</span></a>
+      </div>
+      <div class="bp-row-media" data-parallax-media data-parallax-speed="0.06">
+        <img src="/assets/editorial/row-04-reality-labs.webp" alt="暗调混凝土美术馆中的棱镜光束装置" loading="lazy" decoding="async" />
+      </div>
+    </section>
+
+    <!-- 02 空间编排蓝图 -->
+    <section class="bp-row bp-row--flip" id="architecture">
+      <span class="bp-row-bgnum" aria-hidden="true" data-parallax-speed="0.18">02</span>
+      <div data-parallax-speed="-0.09">
+        <div class="bp-row-idx">02 / SPATIAL ENGINE · BLUEPRINT</div>
+        <h2>多章节地理围栏引擎</h2>
+        <p>每一场线下实景游戏都运行在城瘾 V2 空间引擎之上：50 米高精度地理围栏、多分支剧情状态机、实时声光反馈与跨端同步，让数字叙事自然叠印在真实城市肌理之中。</p>
+        <a class="bp-link-line" href="/topics.html">查看 32+ 实景主题与互动游戏 <span>→</span></a>
+      </div>
+      <div class="bp-row-media" data-parallax-media data-parallax-speed="0.06">
+        <img src="/assets/editorial/row-01-creator-studio.webp" alt="城瘾城市地形图与空间引擎蓝图" loading="lazy" decoding="async" />
+      </div>
+    </section>
+
+    <!-- 03 城市真实场景 -->
+    <section class="bp-row" id="spaces">
+      <span class="bp-row-bgnum" aria-hidden="true" data-parallax-speed="0.18">03</span>
+      <div data-parallax-speed="-0.09">
+        <div class="bp-row-idx">03 / PHYSICAL NODES · LIVE CITIES</div>
+        <h2>真实街区与建筑即舞台</h2>
+        <p>从上海 1933 老场坊、多伦路，到杭州吴山古道、南京中华门与西安旧城，我们与独立空间和城市探索社群共同把现实街区变成一座永不落幕的开放式剧场。</p>
+        <a class="bp-link-line" href="/ip.html">翻开城市故事档案 <span>→</span></a>
+      </div>
+      <div class="bp-row-media" data-parallax-media data-parallax-speed="0.06">
+        <img src="/assets/editorial/row-03-urban-club.webp" alt="黄昏薄雾拱廊下的城市探索同行者" loading="lazy" decoding="async" />
+      </div>
+    </section>
+
+    <section class="bp-row bp-row--flip" id="how">
+      <span class="bp-row-bgnum" aria-hidden="true" data-parallax-speed="0.18">04</span>
+      <div data-parallax-speed="-0.09">
+        <div class="bp-row-idx">04 / 我们怎么运转</div>
+        <h2>一张地图，四类人一起把它做满</h2>
+        <p>平台自己写一批主题，也开放给创作者：在地图路线编辑器里摆点位、写章节，审核通过后上架。商家把门店变成路线上的一站，俱乐部主理人带队出发。玩家在官网、小程序或 App 任意一端下单，订单和足迹三端同步；没核销的订单可以全额退款。</p>
+        <a class="bp-link-line" href="/ip.html">看平台的四种玩法 <span>→</span></a>
+      </div>
+      <div class="bp-row-media" data-parallax-media data-parallax-speed="0.06">
+        <img src="/assets/editorial/row-01-creator-studio.webp" alt="创作者在地图上编排路线" loading="lazy" decoding="async" />
+      </div>
+    </section>
+
+    <section class="bp-row" id="games">
+      <span class="bp-row-bgnum" aria-hidden="true" data-parallax-speed="0.18">05</span>
+      <div data-parallax-speed="-0.09">
+        <div class="bp-row-idx">05 / 和其他游戏合作</div>
+        <h2>你的游戏，也可以进城</h2>
+        <p>影视、游戏和品牌可以把自己的剧情与角色放进城瘾的路线和节点：同一套玩法规则不变，故事换成你的。玩家在真实街区里接任务、和角色互动、触发限定剧情。外部游戏接入后可以独立定价上架，合作方式逐个项目商定。</p>
+        <a class="bp-link-line" href="/ip.html?project=ipcity">IP 怎么进城 <span>→</span></a>
+      </div>
+      <div class="bp-row-media" data-parallax-media data-parallax-speed="0.06">
+        <img src="/assets/editorial/row-03-urban-club.webp" alt="城市里的一场线下活动" loading="lazy" decoding="async" />
+      </div>
+    </section>
+
+    <section class="bp-row bp-row--flip" id="merchant">
+      <span class="bp-row-bgnum" aria-hidden="true" data-parallax-speed="0.18">06</span>
+      <div data-parallax-speed="-0.09">
+        <div class="bp-row-idx">06 / 商家与门店接入</div>
+        <h2>让你的店成为故事里的一站</h2>
+        <p>入驻后，门店会出现在城瘾的地图上，可以被主题路线选作一站，也可以进入“自由探索”的门店卡包。玩家到店扫码、拍照，由店员核销，每一次都是被验证过的到店。店铺后台里可以改营业状态、填合作档案、看订单与核销记录，并挑选想加入的主题。</p>
+        <a class="bp-link-line" href="/login.html?redirect=%2Fmerchant.html">登录商家后台，开始入驻 <span>→</span></a>
+      </div>
+      <div class="bp-row-media" data-parallax-media data-parallax-speed="0.06">
+        <img src="/assets/editorial/row-02-merchant-space.webp" alt="一家合作门店的室内" loading="lazy" decoding="async" />
+      </div>
+    </section>
+
+    <section class="bp-cta">
+      <div>
+        <p class="bp-kicker" style="margin-bottom:14px;">PARTNER & CONSOLE</p>
+        <h2>想发布主题、成为合作商家<br />或发起城市俱乐部？</h2>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+        <a class="cy-btn cy-btn--primary" href="/login.html?redirect=%2Fworkspace.html">登录进入工作台后台 →</a>
+        <a class="cy-btn cy-btn--ghost" href="/about.html">合作与联系</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="/site-shell.js" defer></script>
+</body>
+</html>

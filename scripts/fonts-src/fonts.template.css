@@ -1,0 +1,72 @@
+/* 城瘾官网自托管字体:HarmonyOS Sans SC(免费商用,见 HarmonyOS-Sans-LICENSE.txt)
+   子集:GB2312 常用字 + 站点字符 + ASCII/标点(每字重 ~0.9MB woff2)
+   字重角色:标题 Medium(500) / 正文 Regular(400) / 小标签 Light(300)
+   实现:用别名把页面原有字体名重定向到 HarmonyOS,零选择器改动、全自托管。 */
+
+/* 真实品牌字族（砍掉冗余 927KB Light 字库，仅加载 Regular + Medium，全站每页立省 ~1MB） */
+@font-face {
+  font-family: "HarmonyOS Sans SC";
+  src: url("/assets/fonts/HarmonyOS_Sans_SC_Regular.woff2") format("woff2");
+  font-weight: 300 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "HarmonyOS Sans SC";
+  src: url("/assets/fonts/HarmonyOS_Sans_SC_Medium.woff2") format("woff2");
+  font-weight: 500 800; font-style: normal; font-display: swap;
+}
+
+/* 别名:标题类(Bebas Neue / Oswald)→ HarmonyOS Medium */
+@font-face {
+  font-family: "Bebas Neue";
+  src: url("/assets/fonts/HarmonyOS_Sans_SC_Medium.woff2") format("woff2");
+  font-weight: 1 1000; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Oswald";
+  src: url("/assets/fonts/HarmonyOS_Sans_SC_Medium.woff2") format("woff2");
+  font-weight: 1 1000; font-style: normal; font-display: swap;
+}
+
+/* 别名:正文(DM Sans / Inter)→ HarmonyOS Regular */
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fonts/HarmonyOS_Sans_SC_Regular.woff2") format("woff2");
+  font-weight: 1 1000; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/HarmonyOS_Sans_SC_Regular.woff2") format("woff2");
+  font-weight: 1 1000; font-style: normal; font-display: swap;
+}
+
+/* 别名:小标签(DM Mono)→ 优先原生等宽字族，中文回退 Regular（零额外 927KB 下载） */
+@font-face {
+  font-family: "DM Mono";
+  src: local("SFMono-Regular"), local("Menlo"), local("Consolas"), url("/assets/fonts/HarmonyOS_Sans_SC_Regular.woff2") format("woff2");
+  font-weight: 1 1000; font-style: normal; font-display: swap;
+}
+
+/* 兜底:统一全站字体族与中文清晰渲染，禁止浏览器伪粗体糊字 */
+html, body, button, input, textarea, select {
+  font-family: "Chein Text", "HarmonyOS Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── 2026-11-27 标题字体换成“精品店”那一路（都可商用、自托管；用 scripts/build-fonts.py 生成，只含本站用到的字）──
+   标题  Chein Display = Bodoni Moda（英文与数字，SIL OFL）+ 未来荧黑 Glow Sans SC Light（中文细黑体，SIL OFL）
+   正文  Chein Text    = Inter（英文与数字）+ HarmonyOS Sans SC（中文）
+   不再用宋体。页面里写的字重不管是多少，标题一律用细的那一档（下面的字重范围就是为了这个）。 */
+@font-face { font-family: "Chein Display"; src: url("/assets/fonts/BodoniModa.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; unicode-range: U+0000-024F, U+2010-2027, U+2030-205E, U+20AC, U+2190-2199, U+221E; }
+@font-face { font-family: "Chein Display"; src: url("/assets/fonts/GlowSansSC-Light.woff2") format("woff2"); font-weight: 100 600; font-style: normal; font-display: swap; unicode-range: U+2E80-9FFF, U+3000-303F, U+FF00-FFEF; }
+@font-face { font-family: "Chein Display"; src: url("/assets/fonts/GlowSansSC-Book.woff2") format("woff2"); font-weight: 601 900; font-style: normal; font-display: swap; unicode-range: U+2E80-9FFF, U+3000-303F, U+FF00-FFEF; }
+@font-face { font-family: "Chein Text"; src: url("/assets/fonts/Inter.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0000-024F, U+2010-2027, U+2030-205E, U+20AC, U+2190-2199, U+221E; }
+@font-face { font-family: "Chein Text"; src: url("/assets/fonts/HarmonyOS_Sans_SC_Regular.woff2") format("woff2"); font-weight: 100 450; font-style: normal; font-display: swap; unicode-range: U+2E80-9FFF, U+3000-303F, U+FF00-FFEF; }
+@font-face { font-family: "Chein Text"; src: url("/assets/fonts/HarmonyOS_Sans_SC_Medium.woff2") format("woff2"); font-weight: 451 900; font-style: normal; font-display: swap; unicode-range: U+2E80-9FFF, U+3000-303F, U+FF00-FFEF; }
+/* 旧站壳页面的标题也换成标题字 */
+.cy-h1, .cy-portal h1, .cy-portal h2, .cy-auth-title, .cy-auth-side h1, .cy-auth-side h2 { font-family: "Chein Display", "Didot", "Bodoni 72", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+
+/* 细黑体做标题：字距放开一点，才有那种从容；英文标题不动 */
+html:not(.en) :is(h1, h2, .title, .street__line, .stage__title, .tm-title, .tm-h2, .home-hi, .cy-h1, .cy-auth-title) { letter-spacing: 0.06em; }
+/* 中文标题里夹着的英文和数字（AI、IP、32）：不用 Bodoni 最细的那一档笔画，免得在细黑体旁边显得发虚 */
+html:not(.en) :is(h1, h2, h3, .title, .stage__title, .tm-title, .tm-h2, .home-hi, .cy-h1) { font-optical-sizing: none; }

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="canonical" href="https://chein.ink/ip.html" />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/src/styles/ip-detail.css" />
+  <link rel="stylesheet" href="/src/styles/archive-rail.css" />
+  <link rel="stylesheet" href="/site-shell.css" />
+    <title>IP · 城瘾</title>
+  <meta name="description" content="城瘾 IP 世界——城市事件、角色与世界观档案,真实案例与合作入口。" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0b0b0f" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="城瘾" />
+  <meta property="og:title" content="IP 世界 · 城瘾" />
+  <meta property="og:description" content="城瘾 IP 世界——城市事件、角色与世界观档案,真实案例与合作入口。" />
+    <script type="module" src="./src/ip-entry.js"></script>
+    <meta property="og:url" content="https://chein.ink/ip.html" />
+</head>
+  <body data-cy-shell="footer">
+    <script>if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed')</script>
+    <style>.embed .topbar, .embed .cy-footer, .embed .cy-os-dock, .embed #ipAnomalyBtn, .embed body > div[style*="position:fixed"] { display: none !important; }</style>
+    <h1 class="cy-sr-only">城瘾 IP 世界与城市故事档案</h1>
+    <main id="next-scene" aria-label="World / IP Layer"></main>
+
+    <!-- 隐藏异常信号入口 + IP→商城导流 (#24) -->
+    <div style="position:fixed;right:20px;bottom:18px;z-index:950;display:flex;align-items:center;gap:10px;">
+      <button id="ipAnomalyBtn" type="button" style="display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:rgba(10,10,14,.82);backdrop-filter:blur(12px);border:1px solid rgba(162,129,255,.45);color:#fff;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.08em;cursor:pointer;">
+        <span style="width:6px;height:6px;border-radius:50%;background:#A281FF;box-shadow:0 0 8px #A281FF;"></span>
+        ANOMALY · 04:04
+      </button>
+      <a href="/topics.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:#fff;color:#000;font-family:'HarmonyOS Sans SC',sans-serif;font-size:12px;font-weight:600;text-decoration:none;letter-spacing:.04em;">进入同款城市任务 →</a>
+    </div>
+
+    <dialog id="ipAnomalyDlg" class="cy-dialog" closedby="any" aria-label="异常频率档案">
+      <div class="cy-cmdk-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span style="font-family:'DM Mono',monospace;font-size:11px;color:#A281FF;letter-spacing:.1em;">CLASSIFIED TRANSMISSION · 异常信号 04:04</span>
+          <button id="ipAnomalyClose" type="button" style="background:none;border:0;color:rgba(255,255,255,.6);font-family:'DM Mono',monospace;font-size:11px;cursor:pointer;">ESC 关闭</button>
+        </div>
+        <h2 style="margin:0 0 10px;font-size:20px;color:#fff;font-weight:600;">你捕获到了一条来自现实街区的加密频段</h2>
+        <p style="margin:0 0 16px;font-size:14px;line-height:1.75;color:rgba(255,255,255,.72);">
+          在城瘾世界观中，每一条 IP 档案都对应真实城市里的物理坐标与门店节点。前往主题商城或打开任意任务档案，输入频段 <code style="color:#fff;background:rgba(162,129,255,.22);padding:2px 6px;border-radius:4px;">0404</code> 即可激活你的特工接入代号。
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="/topic.html?id=990051" style="display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border-radius:8px;background:#fff;color:#000;font-size:13px;font-weight:600;text-decoration:none;">立即接入推荐任务 →</a>
+          <a href="/pass.html" style="display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border-radius:8px;border:1px solid rgba(255,255,255,.25);color:#fff;font-size:13px;text-decoration:none;">查看 30 天通行证 ¥39</a>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="/site-shell.js" defer></script>
+    <script>
+      window.addEventListener('DOMContentLoaded', function () {
+        var btn = document.getElementById('ipAnomalyBtn');
+        var dlg = document.getElementById('ipAnomalyDlg');
+        var closeBtn = document.getElementById('ipAnomalyClose');
+        if (btn && dlg) {
+          btn.addEventListener('click', function () {
+            var r = btn.getBoundingClientRect();
+            window.cyBurst && window.cyBurst(r.left + r.width / 2, r.top);
+            window.cyPlayTick && window.cyPlayTick('open');
+            dlg.showModal();
+          });
+          if (closeBtn) closeBtn.addEventListener('click', function () { dlg.close(); });
+        }
+      });
+    </script>
+  </body>
+</html>

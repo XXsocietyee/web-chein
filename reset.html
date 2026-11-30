@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>重置密码 · 城瘾</title>
+  <meta name="description" content="通过手机号与短信验证码重置城瘾账号密码。" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#05070e" />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/site-shell.css" />
+  <link rel="stylesheet" href="/portal.css" />
+</head>
+<body class="cy-portal" data-theme="account">
+  <div class="cy-cosmos"></div>
+  <main class="cy-main cy-main--narrow">
+    <p class="cy-eyebrow">SECURITY · 密码找回</p>
+    <h1 class="cy-h1">重置账号密码</h1>
+    <p class="cy-lead">通过绑定手机号接收短信验证码，设置新的登录密码。</p>
+
+    <section class="cy-card">
+      <form class="cy-form" id="resetForm" novalidate>
+        <div class="cy-field-group">
+          <label class="cy-label" for="phone">手机号</label>
+          <input class="cy-input" id="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="请输入 11 位手机号" required />
+        </div>
+        <div class="cy-field-group">
+          <label class="cy-label" for="smscode">短信验证码</label>
+          <div class="cy-input-row">
+            <input class="cy-input" id="smscode" type="text" inputmode="numeric" maxlength="6" placeholder="6 位验证码" required />
+            <button class="cy-btn cy-btn--ghost cy-btn--sm" id="sendSmsBtn" type="button" style="flex:none;min-width:118px;">获取验证码</button>
+          </div>
+        </div>
+        <div class="cy-field-group">
+          <label class="cy-label" for="password">新密码（≥8 位，含字母与数字）</label>
+          <input class="cy-input" id="password" type="password" minlength="8" placeholder="请输入新密码" required />
+        </div>
+        <div class="cy-msg" id="formMsg"></div>
+        <button class="cy-btn cy-btn--primary cy-btn--block" id="submitBtn" type="submit">确认重置密码</button>
+        <div style="text-align:center;font-size:13px;">
+          <a class="cy-link" href="/login.html">返回登录 →</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="/site-shell.js" defer></script>
+  <script type="module">
+    import { sendSms, resetPassword } from './src/web/api.js';
+
+    const form = document.getElementById('resetForm');
+    const phoneInput = document.getElementById('phone');
+    const codeInput = document.getElementById('smscode');
+    const passInput = document.getElementById('password');
+    const sendBtn = document.getElementById('sendSmsBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const msgEl = document.getElementById('formMsg');
+
+    function showMsg(text, type = 'err') {
+      msgEl.textContent = text;
+      msgEl.className = `cy-msg is-visible cy-msg--${type}`;
+    }
+
+    sendBtn.addEventListener('click', async () => {
+      const phone = phoneInput.value.trim();
+      if (!/^1\d{10}$/.test(phone)) return showMsg('请输入正确的 11 位手机号');
+      sendBtn.disabled = true;
+      try {
+        await sendSms(phone);
+        showMsg('验证码已发送', 'ok');
+        let sec = 60;
+        sendBtn.textContent = `${sec}s`;
+        const t = setInterval(() => {
+          sec -= 1;
+          if (sec <= 0) { clearInterval(t); sendBtn.disabled = false; sendBtn.textContent = '获取验证码'; }
+          else sendBtn.textContent = `${sec}s`;
+        }, 1000);
+      } catch (err) {
+        sendBtn.disabled = false;
+        showMsg(err.message || '发送失败');
+      }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const phone = phoneInput.value.trim();
+      const smscode = codeInput.value.trim();
+      const password = passInput.value;
+      if (!/^1\d{10}$/.test(phone)) return showMsg('请输入正确的 11 位手机号');
+      if (!/^\d{4,6}$/.test(smscode)) return showMsg('请输入短信验证码');
+      if (password.length < 8 || !/[a-zA-Z]/.test(password) || !/\d/.test(password)) {
+        return showMsg('新密码至少 8 位，且需含字母和数字');
+      }
+      submitBtn.disabled = true;
+      try {
+        await resetPassword(phone, smscode, password);
+        showMsg('密码重置成功，即将跳转登录页...', 'ok');
+        setTimeout(() => { location.href = '/login.html'; }, 1200);
+      } catch (err) {
+        submitBtn.disabled = false;
+        showMsg(err.message || '重置失败');
+      }
+    });
+  </script>
+</body>
+</html>

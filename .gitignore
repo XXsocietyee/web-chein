@@ -1,0 +1,64 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+.env
+.env.*
+test-results/
+
+# Temporary / snapshot files
+/thomas-*
+/tm-*
+/test-save
+/vex-fixed
+/vex-visible
+videos/
+# auto-commit test
+
+# 测试工具缓存 / 备份(绝不入库)
+.ms-playwright/
+.codex-backups/
+.claude/
+.openclaw-backups/
+.openclaw-trash/
+docs/
+awesome-design-md
+
+# ── M0 仓库治理:截图/参考抓取/测试证据/备份(只忽略根层级,不误伤 public/assets 生产素材)──
+/*.png
+/*.PNG
+/*.jpg
+/*.jpeg
+# 无扩展名的 Playwright 快照(均为 2400x1410 PNG)
+/atlab-*
+/final-*
+/initial
+/reader-test-*
+/current-*
+/debug-*
+/live-*
+# 审计/工作/恢复/产物目录
+audit-shots/
+work/
+recovery/
+artifacts/
+# 测试脚本与一次性抓取脚本
+*.spec.js
+capture-reference.mjs
+# 交接文档(归 vault,不入仓库)
+交接总结_*.md
+# 参考原图(仅 cropped/ 进生产,全尺寸原图不入库)
+public/assets/case-citywalk-ref/IMG_*.PNG
+
+# ── 2026-11-29 公开仓库（web-chein）不放的东西 ──────────────────────────────────────────
+# 来源和授权没有确认的片段（站主早先从网上找来的那一批），以及从其中一段抽的帧
+vendor/owner-clips/
+vendor/unused-scrub/nyc/
+# 素材站下载的原片：许可允许用在作品里，不允许把原文件再分发
+vendor/licensed-video/
+# 本机的检查截图和打包文件
+*.tar.gz
+# 上面那些“快照文件”的规则原来没有写开头的斜杠，把 public/assets/live-covers/ 和 src/web/live-games.json 也挡掉了；
+# 2026-11-29 改成只管根目录。
+# 城市引擎源码目录里给开发服务器用的软链接（指向本机的绝对路径）
+vendor/manhattan-free-roam-src/public/

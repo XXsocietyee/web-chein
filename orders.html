@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>我的订单 · 城瘾</title>
+  <meta name="description" content="查看城瘾订单状态、继续支付或申请退款。" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#05070e" />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/site-shell.css" />
+  <link rel="stylesheet" href="/portal.css" />
+</head>
+<body class="cy-portal" data-theme="account">
+  <div class="cy-cosmos"></div>
+  <main class="cy-main">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px;">
+      <div>
+        <p class="cy-eyebrow">ORDERS · 交易与履约</p>
+        <h1 class="cy-h1" style="margin-bottom:6px;">我的订单中心</h1>
+        <p class="cy-lead" style="margin-bottom:0;">管理你的城市主题报名、通行证订单、继续支付与退款申请。</p>
+      </div>
+      <a class="cy-btn cy-btn--primary cy-btn--sm" href="/topics.html">继续选购主题</a>
+    </div>
+
+    <div class="cy-tabs" id="statusTabs">
+      <button class="cy-tab is-active" data-status="0" type="button">全部</button>
+      <button class="cy-tab" data-status="1" type="button">待支付</button>
+      <button class="cy-tab" data-status="2" type="button">待使用</button>
+      <button class="cy-tab" data-status="3" type="button">已完成</button>
+      <button class="cy-tab" data-status="4" type="button">已取消</button>
+    </div>
+
+    <div class="cy-msg" id="orderMsg" style="margin-bottom:16px;"></div>
+
+    <div id="ordersList" class="cy-grid" style="gap:14px;">
+      <div class="cy-card">正在加载订单...</div>
+    </div>
+  </main>
+
+  <!-- 任务密函 / 电子凭证弹窗 -->
+  <dialog id="orderPassDlg" class="cy-dialog" closedby="any" aria-label="任务密函电子凭证">
+    <div class="cy-card cy-hud-frame" style="background:#08080b;border-color:rgba(255,255,255,.25);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <span style="font-family:var(--cy-mono);font-size:11px;color:rgba(255,255,255,.5);">MISSION PASS · 任务密函</span>
+        <button id="closePassDlg" type="button" class="cy-btn cy-btn--ghost cy-btn--sm">关闭</button>
+      </div>
+      <h2 id="passTitle" style="margin:0 0 12px;font-size:22px;color:#fff;">—</h2>
+      <div class="cy-kv">
+        <div class="cy-kv-row"><span>订单编号</span><strong id="passNo">—</strong></div>
+        <div class="cy-kv-row"><span>订单状态</span><strong id="passStatus">—</strong></div>
+        <div class="cy-kv-row"><span>支付金额</span><strong id="passAmt">—</strong></div>
+        <div class="cy-kv-row" style="border-bottom:0;padding-bottom:0;"><span>下单时间</span><strong id="passTime">—</strong></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="/site-shell.js" defer></script>
+  <script type="module">
+    import { requireAuth, fetchOrders, cancelOrder, cancelRefundOrder } from './src/web/api.js';
+
+    if (!requireAuth()) throw new Error('auth required');
+
+    const listEl = document.getElementById('ordersList');
+    const msgEl = document.getElementById('orderMsg');
+    let currentStatus = 0;
+
+    const STATUS_MAP = {
+      1: { label: '待支付', cls: 'cy-badge--warn' },
+      2: { label: '待使用', cls: 'cy-badge--accent' },
+      3: { label: '已完成', cls: 'cy-badge--violet' },
+      4: { label: '已取消', cls: '' },
+    };
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function showMsg(text, type = 'ok') {
+      msgEl.textContent = text;
+      msgEl.className = `cy-msg is-visible cy-msg--${type}`;
+    }
+
+    async function loadOrders(status = 0) {
+      currentStatus = status;
+      listEl.innerHTML = '<div class="cy-card">正在查询订单...</div>';
+      try {
+        const res = await fetchOrders(3, status, 0);
+        const rows = (res.data && (res.data.rows || res.data)) || [];
+        if (!Array.isArray(rows) || !rows.length) {
+          listEl.innerHTML = `
+            <div class="cy-card" style="text-align:center;padding:42px 24px;">
+              <p style="margin:0 0 14px;color:var(--cy-mut);">当前筛选条件下暂无订单记录</p>
+              <a class="cy-btn cy-btn--primary cy-btn--sm" href="/topics.html">去逛逛城市主题</a>
+            </div>`;
+          return;
+        }
+
+        listEl.innerHTML = rows.map((o) => {
+          const st = STATUS_MAP[o.status] || { label: '处理中', cls: '' };
+          const title = o.title || o.activityTitle || o.topicTitle || `订单 #${o.id}`;
+          const amount = o.payAmount !== undefined ? `¥${Number(o.payAmount).toFixed(2)}` : '¥29.90';
+          const time = o.createTime || o.signupTime || '—';
+          let actionHtml = '';
+          if (o.status === 1) {
+            actionHtml = `
+              <a class="cy-btn cy-btn--primary cy-btn--sm" href="/payment.html?orderId=${encodeURIComponent(o.id)}&title=${encodeURIComponent(title)}&amount=${encodeURIComponent(amount)}">继续支付</a>
+              <button class="cy-btn cy-btn--ghost cy-btn--sm" data-action="cancel" data-id="${o.id}" type="button">取消订单</button>`;
+          } else if (o.status === 2) {
+            actionHtml = `<button class="cy-btn cy-btn--danger cy-btn--sm" data-action="refund" data-id="${o.id}" type="button">申请取消并退款</button>`;
+          } else if (o.status === 4 && o.ownerId) {
+            actionHtml = `<a class="cy-btn cy-btn--ghost cy-btn--sm" href="/topic.html?id=${encodeURIComponent(o.ownerId)}">重新报名</a>`;
+          }
+
+          return `
+            <article class="cy-card cy-card--tight" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">
+              <div>
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                  <span class="cy-badge ${st.cls}">${st.label}</span>
+                  <span class="cy-muted">订单号：${esc(o.orderNo || o.id)}</span>
+                </div>
+                <h2 style="margin:0 0 4px;font-size:18px;color:#fff;">${esc(title)}</h2>
+                <div class="cy-muted">下单时间：${esc(time)}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                <span class="cy-price">${esc(amount)}</span>
+                <button class="cy-btn cy-btn--ghost cy-btn--sm" data-view-pass="${esc(JSON.stringify({ title, no: o.orderNo || o.id, status: st.label, amount, time }))}" type="button">任务密函</button>
+                ${actionHtml}
+              </div>
+            </article>`;
+        }).join('');
+      } catch (err) {
+        listEl.innerHTML = `<div class="cy-card"><p style="margin:0;color:var(--cy-danger);">${esc(err.message || '加载订单失败')}</p></div>`;
+      }
+    }
+
+    const passDlg = document.getElementById('orderPassDlg');
+    document.getElementById('closePassDlg').addEventListener('click', () => passDlg.close());
+
+    listEl.addEventListener('click', async (e) => {
+      const viewBtn = e.target.closest('button[data-view-pass]');
+      if (viewBtn) {
+        try {
+          const info = JSON.parse(viewBtn.dataset.viewPass);
+          document.getElementById('passTitle').textContent = info.title;
+          document.getElementById('passNo').textContent = info.no;
+          document.getElementById('passStatus').textContent = info.status;
+          document.getElementById('passAmt').textContent = info.amount;
+          document.getElementById('passTime').textContent = info.time;
+          passDlg.showModal();
+        } catch {}
+        return;
+      }
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const act = btn.dataset.action;
+      btn.disabled = true;
+      try {
+        if (act === 'cancel') {
+          await cancelOrder(id);
+          showMsg('订单已取消');
+        } else if (act === 'refund') {
+          await cancelRefundOrder(id);
+          showMsg('退款申请已提交，款项将原路退回');
+        }
+        loadOrders(currentStatus);
+      } catch (err) {
+        btn.disabled = false;
+        showMsg(err.message || '操作失败', 'err');
+      }
+    });
+
+    document.getElementById('statusTabs').addEventListener('click', (e) => {
+      const tab = e.target.closest('.cy-tab');
+      if (!tab) return;
+      document.querySelectorAll('#statusTabs .cy-tab').forEach((t) => t.classList.remove('is-active'));
+      tab.classList.add('is-active');
+      loadOrders(Number(tab.dataset.status));
+    });
+
+    loadOrders(0);
+  </script>
+</body>
+</html>

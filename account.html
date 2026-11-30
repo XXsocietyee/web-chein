@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>我的家 · 城瘾</title>
+  <meta name="description" content="管理你的城瘾账号信息、订单记录、密码安全与账号注销。" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#05070e" />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/site-shell.css" />
+  <link rel="stylesheet" href="/portal.css" />
+  <link rel="stylesheet" href="/pages.css" />
+</head>
+<body class="cy-portal" data-theme="account">
+  <div class="cy-cosmos"></div>
+  <main class="cy-main cy-main--mid">
+    <h1 class="home-hi">欢迎回家，<span id="homeNick">玩家</span>。</h1>
+    <p class="cy-lead">你的俱乐部、里程、徽章和常驻的城市，都收在这里。</p>
+
+    <section class="pg-home" aria-label="我的城瘾">
+      <a class="pg-tile" href="/clubs.html"><span>我的俱乐部</span><strong id="homeClub">—</strong><small id="homeClubNote">正在查看你加入的俱乐部</small></a>
+      <a class="pg-tile" href="/orders.html"><span>里程</span><strong id="homeMiles">—</strong><small id="homeMilesNote">走过的路会从小程序和 App 同步过来</small></a>
+      <a class="pg-tile" href="#badges"><span>徽章</span><strong id="homeBadges">—</strong><small>完成路线、点亮门店后自动获得</small></a>
+      <a class="pg-tile" href="/topics.html"><span>家的位置</span><strong id="homeCity">—</strong><small id="homeCityNote">在小程序或 App 里设置常驻城市后显示</small></a>
+    </section>
+
+    <div class="home-cols">
+      <section class="cy-card home-card">
+        <h2>基础资料</h2>
+        <div class="cy-kv" id="profileBox">
+          <div class="cy-kv-row"><span>昵称</span><strong id="uNick">加载中...</strong></div>
+          <div class="cy-kv-row"><span>绑定手机</span><strong id="uPhone">—</strong></div>
+          <div class="cy-kv-row"><span>账号 ID</span><strong id="uId">—</strong></div>
+          <div class="cy-kv-row" style="border-bottom:0;padding-bottom:0;"><span>注册时间</span><strong id="uCreated">—</strong></div>
+        </div>
+        <hr class="cy-divider" />
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a class="cy-btn cy-btn--primary cy-btn--sm" href="/orders.html">我的订单</a>
+          <a class="cy-btn cy-btn--ghost cy-btn--sm" href="/reset.html">修改密码</a>
+          <button class="cy-btn cy-btn--ghost cy-btn--sm" id="logoutBtn" type="button">退出登录</button>
+        </div>
+      </section>
+
+      <details class="cy-card home-card home-more">
+        <summary><h2>账号与安全</h2><span>注销账号</span></summary>
+        <p class="cy-muted" style="margin:0 0 16px;">
+          注销前系统会校验是否存在未完成订单或资金结算，提交申请后进入冷静期，冷静期内可随时撤销。
+        </p>
+
+        <div class="cy-msg" id="deregMsg" style="margin-bottom:14px;"></div>
+
+        <div id="deregStatusBox" class="cy-card cy-card--tight" style="background:rgba(255,255,255,.03);margin-bottom:16px;">
+          <div class="cy-muted">正在查询注销状态...</div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button class="cy-btn cy-btn--ghost cy-btn--sm" id="precheckBtn" type="button">1. 发起注销前校验</button>
+          <button class="cy-btn cy-btn--danger cy-btn--sm" id="applyDeregBtn" type="button" hidden>2. 确认申请注销</button>
+          <button class="cy-btn cy-btn--primary cy-btn--sm" id="cancelDeregBtn" type="button" hidden>撤销注销申请</button>
+        </div>
+      </details>
+    </div>
+
+    <!-- 虚实融合数字徽章展柜 -->
+    <section class="cy-card home-card" id="badges" style="margin-top:28px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;">
+        <div>
+          <h2>徽章</h2>
+        </div>
+        <a class="cy-btn cy-btn--ghost cy-btn--sm" href="/topics.html">去挑一个主题 →</a>
+      </div>
+      <div class="cy-grid cy-grid--2" style="gap:14px;">
+        <a href="/topics.html?city=%E4%B8%8A%E6%B5%B7" class="cy-card cy-card--tight" style="text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="font-family:var(--cy-mono);font-size:11px;color:var(--cy-violet);margin-bottom:4px;">NODE 01 · SHANGHAI</div>
+            <strong style="color:#fff;font-size:15px;">外滩暗流 · 街区接入徽章</strong>
+            <div class="cy-muted" style="font-size:12px;margin-top:4px;">完成任意上海实景打卡路线自动点亮</div>
+          </div>
+          <span class="cy-badge">待解锁</span>
+        </a>
+        <a href="/topics.html?city=%E6%9D%AD%E5%B7%9E" class="cy-card cy-card--tight" style="text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="font-family:var(--cy-mono);font-size:11px;color:rgba(255,255,255,.5);margin-bottom:4px;">NODE 02 · HANGZHOU</div>
+            <strong style="color:#fff;font-size:15px;">西湖密令 · 湖畔行者徽章</strong>
+            <div class="cy-muted" style="font-size:12px;margin-top:4px;">完成杭州合作门店节点核销自动点亮</div>
+          </div>
+          <span class="cy-badge">待解锁</span>
+        </a>
+        <a href="/topics.html?city=%E8%A5%BF%E5%AE%89" class="cy-card cy-card--tight" style="text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="font-family:var(--cy-mono);font-size:11px;color:rgba(255,255,255,.5);margin-bottom:4px;">NODE 03 · XI'AN</div>
+            <strong style="color:#fff;font-size:15px;">暗长安 · 夜城密探徽章</strong>
+            <div class="cy-muted" style="font-size:12px;margin-top:4px;">完成西安主题探索路线自动点亮</div>
+          </div>
+          <span class="cy-badge">待解锁</span>
+        </a>
+        <a href="/topics.html?city=%E5%8E%A6%E9%97%A8" class="cy-card cy-card--tight" style="text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="font-family:var(--cy-mono);font-size:11px;color:rgba(255,255,255,.5);margin-bottom:4px;">NODE 04 · XIAMEN</div>
+            <strong style="color:#fff;font-size:15px;">热带频率 · 海岸探索徽章</strong>
+            <div class="cy-muted" style="font-size:12px;margin-top:4px;">完成厦门主题探索路线自动点亮</div>
+          </div>
+          <span class="cy-badge">待解锁</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+    <dialog id="deregConfirmDlg" class="cy-dialog" closedby="any" aria-labelledby="deregConfirmTitle">
+      <div class="cy-cmdk-box">
+        <p class="cy-eyebrow" style="color:var(--cy-danger);margin-bottom:6px;">DANGER ZONE · 注销确认</p>
+        <h2 id="deregConfirmTitle" style="margin:0 0 10px;font-size:20px;color:#fff;">确认申请注销账号吗？</h2>
+        <p class="cy-muted" style="margin:0 0 18px;font-size:14px;line-height:1.7;">提交后账号将进入冷静期，冷静期内可随时撤销；注销完成后个人资料、未使用通行证及积分将不可恢复。</p>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button class="cy-btn cy-btn--ghost cy-btn--sm" id="deregCancelModalBtn" type="button">再想想</button>
+          <button class="cy-btn cy-btn--danger cy-btn--sm" id="deregConfirmModalBtn" type="button">确认提交注销</button>
+        </div>
+      </div>
+    </dialog>
+
+  <script src="/site-shell.js" defer></script>
+  <script type="module">
+    import {
+      requireAuth, fetchMe, logout, getCachedUser, fetchMyClubApply, fetchOrders,
+      deregisterStatus, deregisterPrecheck, deregisterApply, deregisterCancel,
+    } from './src/web/api.js';
+
+    if (!requireAuth()) throw new Error('auth required');
+
+    // 我的家：能从接口拿到的就填上，拿不到的如实留空
+    (async () => {
+      const set = (id, text) => { const el = document.getElementById(id); if (el && text != null && text !== '') el.textContent = text; };
+      const cached = getCachedUser() || {};
+      set('homeNick', cached.nickname || cached.nickName || cached.name);
+      set('homeCity', cached.city || cached.homeCity);
+      try {
+        const res = await fetchMyClubApply();
+        const c = res && (res.data || res);
+        const name = c && (c.clubName || c.name || (c.club && c.club.name));
+        if (name) { set('homeClub', name); set('homeClubNote', '点进去看活动和成员'); }
+        else set('homeClubNote', '还没有加入俱乐部，去找一支同路的队伍');
+      } catch (e) { set('homeClubNote', '还没有加入俱乐部，去找一支同路的队伍'); }
+      try {
+        const res = await fetchOrders();
+        const list = res && (res.rows || (res.data && (res.data.rows || res.data.list)) || res.data || []);
+        if (Array.isArray(list)) { set('homeMiles', list.length + ' 段故事'); set('homeMilesNote', '按你买过的主题计；步行里程从小程序和 App 同步'); }
+      } catch (e) { /* 留空 */ }
+    })();
+
+    const msgEl = document.getElementById('deregMsg');
+    const statusBox = document.getElementById('deregStatusBox');
+    const precheckBtn = document.getElementById('precheckBtn');
+    const applyBtn = document.getElementById('applyDeregBtn');
+    const cancelBtn = document.getElementById('cancelDeregBtn');
+
+    function maskPhone(p) {
+      if (!p) return '—';
+      return String(p).replace(/^(\d{3})\d{4}(\d{4})$/, '$1****$2');
+    }
+
+    function showMsg(text, type = 'ok') {
+      msgEl.textContent = text;
+      msgEl.className = `cy-msg is-visible cy-msg--${type}`;
+    }
+
+    function fillUser(u) {
+      if (!u) return;
+      document.getElementById('uNick').textContent = u.nickname || u.nickName || '城瘾玩家';
+      document.getElementById('uPhone').textContent = maskPhone(u.phone || u.phonenumber);
+      document.getElementById('uId').textContent = u.id || u.memberId || '—';
+      document.getElementById('uCreated').textContent = u.createTime || '已实名注册';
+    }
+
+    async function loadProfile() {
+      fillUser(getCachedUser());
+      try {
+        const u = await fetchMe();
+        fillUser(u);
+      } catch {}
+    }
+
+    async function loadDeregStatus() {
+      try {
+        const res = await deregisterStatus();
+        const st = res.data || {};
+        if (st.hasPending || st.status === 'PENDING' || st.status === 1) {
+          statusBox.innerHTML = `<strong style="color:var(--cy-warn);">当前状态：注销冷静期中</strong><p class="cy-muted" style="margin:6px 0 0;">如非本人操作或改变主意，可点击下方按钮撤销注销申请。</p>`;
+          cancelBtn.hidden = false;
+          precheckBtn.hidden = true;
+          applyBtn.hidden = true;
+        } else {
+          statusBox.innerHTML = `<strong style="color:var(--cy-accent);">当前状态：账号正常</strong><p class="cy-muted" style="margin:6px 0 0;">如需注销，请先点击“发起注销前校验”。</p>`;
+          cancelBtn.hidden = true;
+          precheckBtn.hidden = false;
+        }
+      } catch {
+        statusBox.innerHTML = `<span class="cy-muted">当前状态：账号正常（未发起注销）</span>`;
+      }
+    }
+
+    precheckBtn.addEventListener('click', async () => {
+      precheckBtn.disabled = true;
+      try {
+        const res = await deregisterPrecheck();
+        const d = res.data || {};
+        if (d.eligible === false) {
+          showMsg(d.reason || '当前存在未完成订单或关联权益，暂不可注销', 'warn');
+        } else {
+          showMsg('前置校验通过！注销后账号数据、未使用通行证及积分将被清除且不可恢复。如确认注销，请点击“确认申请注销”。', 'warn');
+          applyBtn.hidden = false;
+        }
+      } catch (err) {
+        showMsg(err.message || '校验失败', 'err');
+      } finally {
+        precheckBtn.disabled = false;
+      }
+    });
+
+    const deregConfirmDlg = document.getElementById('deregConfirmDlg');
+    document.getElementById('deregCancelModalBtn')?.addEventListener('click', () => deregConfirmDlg.close());
+    applyBtn.addEventListener('click', () => {
+      deregConfirmDlg.showModal();
+    });
+    document.getElementById('deregConfirmModalBtn')?.addEventListener('click', async () => {
+      deregConfirmDlg.close();
+      applyBtn.disabled = true;
+      try {
+        await deregisterApply('用户主动申请网页端注销');
+        showMsg('已提交账号注销申请', 'ok');
+        window.cyToast?.('已提交账号注销申请，进入冷静期');
+        loadDeregStatus();
+      } catch (err) {
+        applyBtn.disabled = false;
+        showMsg(err.message || '提交注销失败', 'err');
+      }
+    });
+
+    cancelBtn.addEventListener('click', async () => {
+      cancelBtn.disabled = true;
+      try {
+        await deregisterCancel();
+        showMsg('已撤销账号注销申请，账号恢复正常', 'ok');
+        loadDeregStatus();
+      } catch (err) {
+        cancelBtn.disabled = false;
+        showMsg(err.message || '撤销失败', 'err');
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      await logout();
+      location.href = '/login.html';
+    });
+
+    loadProfile();
+    loadDeregStatus();
+  </script>
+</body>
+</html>
