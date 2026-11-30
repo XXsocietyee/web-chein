@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="home">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <link rel="canonical" href="https://chein.ink/" />
   <title>城瘾 · 把城市变成一场真人解谜游戏</title>
-  <meta name="description" content="城瘾把真实的街道变成解谜现场。选一个故事，走到那条街，门牌、倒影和橱窗里的旧物都是线索。八座城市，32 个主题，¥29.9 起。" />
+  <meta name="description" content="城瘾把真实的街道变成解谜现场。选一条路线，走到那条街，门牌、倒影和橱窗里的旧物都是线索。单条路线 ¥29.9。" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#04060b" />
@@ -14,7 +14,15 @@
   <meta property="og:title" content="城瘾 · 把城市变成一场真人解谜游戏" />
   <meta property="og:description" content="选一个故事，走到真实的街道上。门牌、倒影和橱窗里的旧物，都是线索。" />
   <meta property="og:url" content="https://chein.ink/" />
-  <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('is-ready')},9000)</script>
+  <script>
+    // 手机、省流量、减少动效：不放开场，标题和按钮第一帧就在；三维画面等页面空下来再接上（见 src/home/main.js）
+    (function(){var d=document.documentElement,c=d.classList,n=navigator.connection||{},m=function(q){return window.matchMedia&&matchMedia(q).matches};
+      c.add('js');if(n.saveData||/(^|-)2g$/.test(n.effectiveType||''))c.add('save-data');
+      if(c.contains('save-data')||m('(max-width: 860px)')||m('(prefers-reduced-motion: reduce)'))c.add('is-lite','is-ready','is-booted');
+      setTimeout(function(){c.add('is-ready')},9000)})()
+  </script>
+  <!-- 首页正文只用字体子集（见 src/home/home.css 末尾）。写在这里是因为脚本可能在 home.css 到之前就量版面，那一刻只有 fonts.css 生效，会去下载整套字体 -->
+  <style>html.home,html.home body,html.home button,html.home input,html.home textarea,html.home select{font-family:"Chein Home","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}</style>
   <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <link rel="stylesheet" href="/src/home/home.css" />
 </head>
@@ -31,7 +39,7 @@
 
   <div id="boot" role="status" aria-live="polite">
     <canvas id="bootfx" aria-hidden="true"></canvas>
-    <p class="boot__line">正在接入城市信号</p>
+    <p class="boot__line">正在加载</p>
   </div>
 
   <header class="hd" id="hd">
@@ -45,8 +53,8 @@
       <a href="/about.html">合作</a>
     </nav>
     <div class="hd__side">
-      <button type="button" class="hd__lang" id="langBtn" aria-label="Switch language">EN</button>
-      <button type="button" class="hd__sound" id="soundBtn" aria-pressed="false">
+      <button type="button" class="hd__lang" id="langBtn" aria-label="EN English">EN</button>
+      <button type="button" class="hd__sound" id="soundBtn" aria-pressed="false" aria-label="声音">
         <span class="hd__bars" aria-hidden="true"><i></i><i></i><i></i></span>
         <span id="soundLabel">打开声音</span>
       </button>
@@ -55,7 +63,7 @@
   </header>
 
   <nav class="dots" aria-label="页面段落">
-    <a href="#hero" class="is-on"><span>圆环</span><i></i></a>
+    <a href="#hero" class="is-on"><span>首页</span><i></i></a>
     <a href="#street"><span>街道</span><i></i></a>
     <a href="#how"><span>怎么玩</span><i></i></a>
     <a href="#signal"><span>调频</span><i></i></a>
@@ -84,13 +92,12 @@
       <div class="hero__foot">
         <p class="hero__lead">选一个故事，走到真实的街道上。<br />门牌、倒影、橱窗里的旧物，都是线索。</p>
         <div class="hero__cta">
-          <a class="btn btn--lamp" href="/topics.html">看全部主题与游戏</a>
-          <a class="btn btn--line" href="#signal">先破解一条信号</a>
+          <a class="btn btn--lamp" href="/topics.html">看全部主题</a>
+          <a class="btn btn--line" href="#how">怎么玩</a>
         </div>
       </div>
-      <p class="hero__hint" id="ringHint">拖动圆环，点开任意一个故事</p>
       <div class="hero__fallback" aria-hidden="true"></div>
-      <a class="hero__down" href="#street" aria-label="往下，进城"><span>往下，进城</span><i></i></a>
+      <a class="hero__down" href="#street" aria-label="往下"><i></i></a>
     </section>
 
     <!-- 1 坠入 -->
@@ -100,27 +107,32 @@
     </section>
 
     <!-- 2 怎么玩：沿着一条路线走三站 -->
-    <section class="s s-how" id="how" data-scene data-snap-steps="3">
+    <section class="s s-how" id="how" data-scene>
+      <!-- 滚动停下来时页面会对齐到这两处（第二步、第三步）；第一步对齐在这一段的顶上 -->
+      <i class="how__snap" data-snap style="top:38%"></i><i class="how__snap" data-snap style="top:62%"></i>
       <div class="how__stick">
-        <h2>怎么玩</h2>
-        <ol class="how__steps" id="howSteps">
-          <li class="is-on">
-            <span class="how__n">1</span>
-            <h3>选一个故事</h3>
-            <p>八座城市，32 个主题。</p>
-          </li>
-          <li>
-            <span class="how__n">2</span>
-            <h3>走到那条街</h3>
-            <p>人到了，下一段才解锁。</p>
-          </li>
-          <li>
-            <span class="how__n">3</span>
-            <h3>在现场破案</h3>
-            <p>找到的线索，决定结局。</p>
-          </li>
-        </ol>
-        <p class="how__meta">1–4 人 · 约 90 分钟 · 随时暂停</p>
+        <div class="how__txt">
+          <h2>怎么玩</h2>
+          <ol class="how__steps" id="howSteps">
+            <li class="is-on">
+              <span class="how__n">1</span>
+              <h3>选一条路线</h3>
+              <p></p>
+            </li>
+            <li>
+              <span class="how__n">2</span>
+              <h3>到达街角，现场找线索</h3>
+              <p></p>
+            </li>
+            <li>
+              <span class="how__n">3</span>
+              <h3>解开结局，拿到勋章</h3>
+              <p>找到的线索，决定结局。</p>
+            </li>
+          </ol>
+        </div>
+        <!-- 三张图都是真的：这条路线的封面、路线上的一站（照片来源见 public/assets/stops/CREDITS.md）、小程序里的收集册 -->
+        <div class="how__media" id="howMedia" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -160,7 +172,6 @@
     <!-- 4 AI：还是那条街，镜头走到人行道上。路上的箭头、店门口的人、天气、分岔的路线都画在城里（public/city 的 chein.js） -->
     <section class="s s-ai" id="ai" data-scene>
       <div class="ai__txt">
-        <p class="ai__eyebrow">AI</p>
         <h2>同一条街，<br />多一层故事</h2>
         <ul class="ai__list" id="aiList">
           <li data-k="guide" class="is-on"><b>AI 导航</b><span class="ai__d">箭头铺在路上，带你去下一站。</span></li>
@@ -176,17 +187,16 @@
     <section class="s s-stories" id="stories" data-scene>
       <h2>正在城市里发生的故事</h2>
       <ul class="rows" id="storyRows"></ul>
-      <a class="btn btn--line rows__all" href="/topics.html">看全部主题与游戏</a>
+      <a class="btn btn--line rows__all" href="/topics.html">看全部主题</a>
       <a class="btn btn--line rows__all" href="/preset-life.html">读一段剧本：《预制人生》</a>
-      <a class="btn btn--line rows__all" href="/ip.html">平台的四种玩法</a>
+      <a class="btn btn--line rows__all" href="/ip.html">五种模式</a>
     </section>
 
     <!-- 6 城市 -->
     <section class="s s-cities" id="cities" data-scene>
-      <h2>八座城市，已经亮灯</h2>
+      <h2 id="citiesTitle">城市</h2>
       <div class="cities__wrap">
         <ul class="cities__list" id="cityList"></ul>
-        <svg class="cities__map" id="cityMap" viewBox="0 0 400 460" role="img" aria-label="八座已开放城市的相对位置"></svg>
       </div>
     </section>
 
@@ -202,7 +212,6 @@
       </div>
       <figure class="go__qr">
         <img src="/assets/miniprogram-qr.png" width="220" height="220" alt="城瘾微信小程序码" loading="lazy" />
-        <figcaption>微信扫码打开</figcaption>
       </figure>
       <p class="go__partner">想发布主题、让门店成为其中一站，或者带一支俱乐部？<a href="/build.html">看我们怎么运转</a><a href="/about.html">合作与联系</a></p>
     </section>
