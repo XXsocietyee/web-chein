@@ -69,10 +69,13 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
+        // 大库和大数据各自成块：只有用到的页面才下载，改了页面代码也不会让它们的缓存失效
         manualChunks(id) {
           if (id.includes('node_modules/three')) return 'vendor-three'
+          if (id.includes('node_modules/maplibre-gl')) return 'vendor-maplibre'
           if (id.includes('node_modules/leaflet')) return 'vendor-leaflet'
           if (id.includes('node_modules/qrcode')) return 'vendor-qrcode'
+          if (id.endsWith('src/topicmap/routes.json')) return 'data-routes'
         },
       },
       input: {

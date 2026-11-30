@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "preview": "vite --host 0.0.0.0",
-    "build": "vite build"
+    "build": "vite build",
+    "qa": "python3 scripts/qa/check-dist.py && python3 scripts/qa/check-links.py"
   },
   "dependencies": {
     "framer-motion": "^11.18.2",
