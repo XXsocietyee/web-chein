@@ -5,6 +5,7 @@ import { initSmoothScroll, initClickFeedback, initMagnet } from '../site/chrome.
 import { createSound } from './sound.js'
 import { initAI } from './ai.js'
 import { createBoot } from './bootfx.js'
+import { createDuolunFilm } from './duolun.js'
 
 const html = document.documentElement
 const $ = (s) => document.querySelector(s)
@@ -50,7 +51,7 @@ if (EN) {
   document.title = 'Chein · Turn the city into a real-world mystery game'
   const T = {
     '.skip': 'Skip to the story list',
-    '.ft__credit': 'The 3D city on this page is built on the open-source project <a href="https://github.com/huangserva/manhattan-free-roam" target="_blank" rel="noopener noreferrer">manhattan-free-roam</a> (MIT). Models generated with Tripo, CC BY 4.0. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors, ODbL.',
+    '.ft__credit': 'The Duolun Road film on this page was rendered in Blender by 城瘾. Street and building outlines © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors, ODbL.',
     '.boot__line': 'Loading',
     '.hd__nav a[href="/"]': 'Home', '.hd__nav a[href="/topics.html"]': 'Themes', '.hd__nav a[href="/ip.html"]': 'Modes', '.hd__nav a[href="/build.html"]': 'Build', '.hd__nav a[href="/about.html"]': 'Partners',
     '#soundLabel': 'Sound on', '#authLink': 'Sign in',
@@ -74,7 +75,6 @@ if (EN) {
     '#aiList li:nth-child(2) .ai__d': 'The person at the shop door knows you, and answers back.',
     '#aiList li:nth-child(3) .ai__d': 'Rain, fog and snow change the clues.',
     '#aiList li:nth-child(4) .ai__d': 'Your choices make the route fork.',
-    '.ailay__nav b': 'Next stop', '.ailay__who': 'AI shopkeeper', '.ailay__node b': 'Story branch',
     '.go__title': 'Go in.',
     '.go__lead': 'Scan with WeChat to open the mini-program.<br />Themes and passes bought here sync to your phone.',
     '.go__cta a:nth-child(1)': 'Pick a story', '.go__cta a:nth-child(2)': '30-day pass ¥39',
@@ -92,7 +92,7 @@ if (EN) {
   for (const [sel, text] of Object.entries(T)) document.querySelectorAll(sel).forEach((el) => { el.innerHTML = text })
 }
 
-const state = { T: 0, px: 0, py: 0, pointerIn: false, lightOn: false, dragging: false, tune: 0, locked: false, reduced, saveData }
+const state = { T: 0, px: 0, py: 0, pointerIn: false, lightOn: false, dragging: false, tune: 0, locked: false, reduced, saveData, noCity: true }   // noCity：world.js 只画圆环、星空和地球，不建城市
 const sound = createSound()
 let world = null
 
@@ -139,25 +139,23 @@ if (canHover) {
   rows.addEventListener('pointerleave', () => { peek.classList.remove('is-on'); live = false })
 }
 
-// ── 怎么玩：三步，用一条真的路线来讲 ──────────────────────────────────────────
-// 路线、片区、里程和站名来自 routes-lite.json；图是这条路线的封面、路线上的一站（CC0）、小程序里的收集册
-const howCards = []
+// ── 怎么玩：三步，用影片里的这条路线来讲 ──────────────────────────────────────────
+// 影片拍的是多伦路，《多伦夜稿》那条路线；名字、片区、里程和站名都来自 routes-lite.json 和 live-games.json
 {
-  const r = routes.find((x) => x.id === '9913801') || routes[0]
-  const game = byId.get(Number(r.id))
-  // 第二张图：起点之后的一站（封面拍的就是起点那栋楼，不重复）；先挑不需要署名的 CC0 照片
-  const later = r.stops.slice(1)
-  const stop = later.find((x) => x.photo && /CC0/.test(x.credit || '')) || later.find((x) => x.photo) || r.stops[0]
-  const p = document.querySelectorAll('#howSteps li p')
-  p[0].textContent = EN
-    ? `“${r.titleEn}”, ${r.areaEn.split(' · ')[0]}, ${r.cityEn}. ${r.km} km, ${r.total || r.stops.length} stops.`
-    : `《${game ? game.title : ''}》，${r.city}${r.area.split(' · ')[0]}，${r.km} 公里，${r.total || r.stops.length} 站。`
-  p[1].textContent = EN ? `The next part unlocks when you reach ${stop.en}.` : `走到${stop.zh}，下一段才解锁。`
-  const shots = [game && cover(game), stop.photo, '/assets/app/collection.webp']
-  $('#howMedia').innerHTML = shots.map((src, i) => (src
-    ? `<figure class="how__card${i === 2 ? ' how__card--app' : ''}${i === 0 ? ' is-on' : ''}"><img src="${src}" alt="" loading="lazy" decoding="async" /></figure>`
-    : '<figure class="how__card"></figure>')).join('')
-  howCards.push(...document.querySelectorAll('.how__card'))
+  const r = routes.find((x) => x.id === '9914101')
+  const game = r && byId.get(Number(r.id))
+  if (r && game) {
+    const p = document.querySelectorAll('#howSteps li p')
+    p[0].textContent = EN
+      ? `“${r.titleEn}”, ${r.areaEn.split(' · ')[0]}, ${r.cityEn}. ${r.km} km, ${r.total || r.stops.length} stops.`
+      : `《${game.title}》，${r.city}${r.area.split(' · ')[0]}，${r.km} 公里，${r.total || r.stops.length} 站。`
+    p[1].textContent = EN ? `The next part unlocks when you reach ${r.stops[0].en.replace(/^The /, 'the ')}.` : `走到${r.stops[0].zh}，下一段才解锁。`
+    const end = $('#filmEnd')
+    end.href = topicUrl(game)
+    end.innerHTML = EN
+      ? `<b>${r.titleEn}</b><span>${r.cityEn} · ${r.areaEn}</span>`
+      : `<b>《${game.title}》</b><span>${r.city} · ${r.area}</span>`
+  }
 }
 
 // ── 城市：有几座城、几条路线，都从路线数据里数 ──────────────────────────────────────────
@@ -187,14 +185,22 @@ function measure() {
   })
 }
 const steps = [...document.querySelectorAll('#howSteps li')]
+const filmEl = $('#film'), filmEnd = $('#filmEnd')
+const filmStill = html.classList.contains('film-still')      // 省流量、减少动效：只放最后一帧（index.html 头部的那段脚本定的）
+const film = createDuolunFilm({ canvas: filmEl, still: filmStill })
+if (filmStill) {
+  // 那一帧等这一段快到了再取
+  if ('IntersectionObserver' in window) new IntersectionObserver((es, io) => { if (es.some((e) => e.isIntersecting)) { film.start(); io.disconnect() } }, { rootMargin: '100% 0px' }).observe($('#how'))
+  else film.start()
+}
 const hd = $('#hd')
 let stepOn = 0
 function onScroll() {
   const y = window.scrollY
   let i = 0
   for (let k = 0; k < scenes.length; k++) if (y >= tops[k] - 1) i = k
-  // R：第几屏（0 圆环 1 街道 2 怎么玩 3 调频 4 AI 5 故事 6 城市 7 进城）+ 屏内进度。
-  // T：原来那套编号（没有 AI 那一屏），画地球和星空的 world.js 还按它走：AI 那一屏里它停在 3，之后是 R − 1。
+  // R：第几屏（0 圆环 1 街道 2 怎么玩（多伦路的影片）3 调频 4 AI 5 故事 6 城市 7 进城）+ 屏内进度。
+  // T：原来那套编号（没有 AI 那一屏），画圆环、星空和地球的 world.js 还按它走：AI 那一屏里它停在 3，之后是 R − 1。
   state.R = i + Math.min(1, Math.max(0, (y - tops[i]) / heights[i]))
   state.T = state.R <= 3 ? state.R : state.R <= 4 ? 3 : state.R - 1
   hd.classList.toggle('is-scrolled', y > 40)
@@ -204,15 +210,25 @@ function onScroll() {
     document.querySelectorAll('.dots a').forEach((a, n) => a.classList.toggle('is-on', n === sceneNow))
   }
 
-  // 三步各占这一段的哪一截：第三步要在这一屏还钉着的时候就出现（原来到 2/3 才换，那时这一屏已经快滚走了）
-  const hp = state.R - 2
-  const k = hp < 0.24 ? 0 : hp < 0.52 ? 1 : 2
+  // 多伦路的影片：这一段钉住的那一截（段高减一屏）就是整段镜头，三步各占三分之一，片尾出现这条路线的链接
+  const vh = window.innerHeight, top = tops[2] - y, bottom = top + heights[2]
+  const fp = Math.min(1, Math.max(0, -top / Math.max(1, heights[2] - vh)))
+  const fk = Math.min(1, Math.max(0, (vh - top) / (vh * 0.7))) * Math.min(1, Math.max(0, bottom / (vh * 0.6)))   // 滚进来时淡入，滚走时淡出
+  filmEl.style.opacity = fk.toFixed(3)
+  if (!filmStill) {
+    if (top < vh * 1.8) film.start()
+    if (top < vh * 1.2) film.fill()
+    film.set(fp)
+  }
+  state.hideWorld = film.ready && fk > 0.999 && top <= 0 && bottom >= vh   // 影片铺满整屏时，后面那块画布不用画
+  const k = Math.min(2, Math.floor(fp * 3))
   if (k !== stepOn) {
     stepOn = k
     steps.forEach((li, n) => li.classList.toggle('is-on', n === k))
-    howCards.forEach((el, n) => el.classList.toggle('is-on', n === k))
     sound.tick()
   }
+  const endOn = fp > 0.9
+  if (endOn !== onScroll.end) { onScroll.end = endOn; filmEnd.classList.toggle('is-on', endOn) }
 }
 measure(); onScroll()
 window.addEventListener('scroll', onScroll, { passive: true })
@@ -246,9 +262,7 @@ let touchOff = 0
 window.addEventListener('pointerdown', (e) => {
   if (e.button > 0) return
   if (e.target.closest('a, button, input, .hd, #boot, .dots')) return
-  // 在城里点一下：从探照灯照着的地方荡开一圈信号
-  if (state.T > 1.5 && state.T < 5.3 && world) { state.lightOn = true; setTimeout(() => world.ping(), 60); sound.tick() }
-  else if (world) { world.pulse(); sound.tick() }   // 城市之外：整屏轻轻亮一下
+  if (world) { world.pulse(); sound.tick() }   // 点一下：整屏轻轻亮一下
   if (state.T > 0.5) return
   if (!e.target.closest('#hero')) return
   drag = { x: e.clientX, moved: 0, v: 0, t: performance.now(), story: world && world.hovered }
@@ -435,7 +449,6 @@ function startWorld() {
       world = w; goal = 1; html.classList.add('has-world'); if (done) w.start()
       // 圆环自己转一小段再慢下来：不用写“拖动”两个字，也看得出它能转
       if (!reduced) setTimeout(() => { if (!drag && state.T < 0.3) w.fling(1.5) }, done ? 1500 : 4200)
-      // （预渲染的城市影片 film.js 已不用：城市现在是 public/city 里实时画的那一座）
     })
     .catch((err) => { console.warn('[home] 3D 世界没有启动，改用静态首页', err); fallback() })
 }
@@ -447,83 +460,8 @@ else if (lite) {
   else window.addEventListener('load', () => idle(startWorld), { once: true })
 } else startWorld()
 
-// ── 城市上空的任务标记（“选一个故事”那一步）──
-{
-  const sm = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t) }
-  const fc = $('#fcards')
-  // “选一个故事”这一步：城市上空悬着一个个任务标记（不是卡片）。每个标记钉在城里的一个位置：
-  // 一个菱形的点、一根引线、故事名和城市·时长；轮流有一个被框住，旁边出现“接受”。都是清楚的线和字。
-  fc.className = 'quests'
-  // 位置错开排：左边一列的字往右写，右边一列的字往左写，行与行不撞
-  // 右边三分之一现在放“怎么玩”的照片，标记都排在中间那一条里：左列的字往右写，右列的字往左写
-  const spots = [[40, 20, 1.0], [57, 30, 0.8], [41, 40, 0.85], [58, 50, 1.0], [40, 60, 0.9], [57, 70, 0.8], [41, 80, 1.0], [58, 90, 0.85]]
-  const quests = RING.slice(0, spots.length).map((st, i) => {
-    const a = document.createElement('a'), left = spots[i][0] > 50
-    a.href = topicUrl(st); a.tabIndex = -1; a.className = 'q' + (left ? ' q--left' : '')
-    a.style.cssText = `left:${spots[i][0]}%;top:${spots[i][1]}%;--s:${spots[i][2]};--d:${(i * 0.09).toFixed(2)}s`
-    a.dataset.depth = spots[i][2]
-    a.innerHTML = `<i class="q__pin"></i><i class="q__line"></i><span class="q__tag"><b>${st.title}</b><em>${CITY(st.city)} · ${st.duration || 90} ${L('分钟', 'min')}</em><u>${L('接受', 'Accept')} →</u></span>`
-    fc.appendChild(a)
-    return a
-  })
-  let hot = 0
-  const setHot = (n) => { hot = n; quests.forEach((q, i) => q.classList.toggle('is-hot', i === n)) }
-  setHot(0); setInterval(() => { if (!fc.matches(':hover')) setHot((hot + 1) % quests.length) }, 1900)
-  quests.forEach((q, i) => q.addEventListener('pointerenter', () => setHot(i)))
-  function layer() {
-    requestAnimationFrame(layer)
-    const T = state.T
-    const ck = sm(1.84, 1.98, T) * (1 - sm(2.08, 2.2, T))
-    fc.style.opacity = ck.toFixed(3)
-    fc.style.visibility = ck < 0.01 ? 'hidden' : 'visible'
-    fc.style.pointerEvents = ck > 0.6 ? 'auto' : 'none'
-    fc.classList.toggle('is-in', ck > 0.5)
-    if (ck > 0.01) quests.forEach((q) => { q.style.transform = `translate3d(${(-state.px * 14 * q.dataset.depth).toFixed(1)}px, ${(state.py * 9 * q.dataset.depth).toFixed(1)}px, 0)` })   // 跟着鼠标错开一点，近的动得多
-  }
-  if (!reduced) layer()
-}
-
-// ── AI 一屏：四样轮着演，贴在城里的字跟着镜头走（src/home/ai.js）──
-const ai = initAI({ EN, reduced })
-
-// ── 城市：夜里的曼哈顿（public/city，开源项目 manhattan-free-roam 的嵌入模式）。
-//    它在一个 iframe 里自己画；这里按滚动的位置告诉它该播哪个镜头的哪一刻。
-//    城市那一段（T 1.2–3.6）把上面这块画布淡掉，露出它；没加载好之前，仍然用原来生成的城市。
-{
-  const sm = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t) }
-  const frame = $('#city3d'), canvas = $('#world'), veil = document.querySelector('.veil'), shade = $('#cityshade')
-  // 一镜到底：从坠入城市一直到回到地球，只用一个连续的镜头（public/city/shots.json 第 10 个，我们自己编的），没有剪辑。
-  // 页面吸附在 2、2.33、2.67（帝国大厦跟前 → 对准那条街往下落 → 落到街面）、3（箱子跟前）、
-  // 4（走上人行道，AI 那一层出现）、5（升回楼顶，故事列表），5.9 时镜头在高空垂直往下看，接回地球。
-  const TAKE = [[1.15, 0], [2.0, 0.186], [2.33, 0.282], [2.67, 0.372], [3.0, 0.585], [3.5, 0.72], [3.86, 0.775], [3.96, 0.79], [4.25, 0.806], [4.62, 0.85], [5.0, 0.9], [5.45, 0.94], [5.9, 1]]
-  const takeAt = (T) => { let k = 0; while (k < TAKE.length - 2 && T > TAKE[k + 1][0]) k++; const a = TAKE[k], b = TAKE[k + 1]; return a[1] + (b[1] - a[1]) * Math.min(1, Math.max(0, (T - a[0]) / (b[0] - a[0]))) }
-  const dim = $('#citydim'), lay = $('#ailay')
-  let ready = false, asked = false
-  if (reduced || saveData || window.innerWidth <= 860) document.documentElement.classList.add('no-city')   // 手机和“减少动效”不加载这座城：AI 那一屏只有字
-  window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data === 'chein-city-ready') ready = true })
-  function city() {
-    requestAnimationFrame(city)
-    const R = state.R || 0
-    if (!asked && (R > 0.25 || performance.now() > 6000) && !reduced && !saveData && window.innerWidth > 860) { asked = true; frame.src = '/city/index.html?embed=1' }
-    const em = ready && frame.contentWindow && frame.contentWindow.__embed
-    if (!em) { lay.style.opacity = 0; return }
-    const k = sm(1.2, 1.45, R) * (1 - sm(5.5, 5.88, R))            // 这块画布让给城市多少
-    const aiK = sm(3.66, 3.92, R) * (1 - sm(4.22, 4.5, R))         // AI 那一层露出多少
-    em.paused = k < 0.01
-    em.shot = 10
-    em.u = takeAt(R) + (reduced ? 0 : 0.0035 * Math.sin(performance.now() / 2600) * aiK)   // 停在 AI 那一屏时，镜头前后轻轻晃
-    em.open = state.locked || R > 3.3 ? 1 : 0
-    em.ai = aiK; em.focus = ai.focus; em.weather = ai.weather
-    ai.place(em.out, aiK)
-    shade.style.opacity = (k * (0.4 + 0.6 * sm(1.7, 1.9, R)) * (1 - 0.3 * aiK)).toFixed(3)   // 俯冲那一段几乎没有字，暗得少一些；AI 那一屏也让开一点
-    dim.style.opacity = (0.5 * sm(4.5, 4.95, R) * k).toFixed(3)           // 故事列表铺满整屏：整幅画面压暗
-    frame.style.opacity = k.toFixed(3)
-    canvas.style.opacity = (1 - k).toFixed(3)
-    state.hideWorld = k > 0.995
-    if (veil) veil.style.opacity = (1 - 0.35 * k).toFixed(2)
-  }
-  city()
-}
+// ── AI 一屏：四样轮着亮（src/home/ai.js）──
+initAI({ EN, reduced })
 
 // ── 城市一屏：指到哪座城市，它的那座浮岛就靠过来 ───────────────────────────────────────
 {
