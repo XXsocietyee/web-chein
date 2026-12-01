@@ -150,8 +150,8 @@ const howCards = []
   const stop = later.find((x) => x.photo && /CC0/.test(x.credit || '')) || later.find((x) => x.photo) || r.stops[0]
   const p = document.querySelectorAll('#howSteps li p')
   p[0].textContent = EN
-    ? `“${r.titleEn}”, ${r.areaEn.split(' · ')[0]}, ${r.cityEn}. ${r.km} km, ${r.stops.length} stops.`
-    : `《${game ? game.title : ''}》，${r.city}${r.area.split(' · ')[0]}，${r.km} 公里，${r.stops.length} 站。`
+    ? `“${r.titleEn}”, ${r.areaEn.split(' · ')[0]}, ${r.cityEn}. ${r.km} km, ${r.total || r.stops.length} stops.`
+    : `《${game ? game.title : ''}》，${r.city}${r.area.split(' · ')[0]}，${r.km} 公里，${r.total || r.stops.length} 站。`
   p[1].textContent = EN ? `The next part unlocks when you reach ${stop.en}.` : `走到${stop.zh}，下一段才解锁。`
   const shots = [game && cover(game), stop.photo, '/assets/app/collection.webp']
   $('#howMedia').innerHTML = shots.map((src, i) => (src

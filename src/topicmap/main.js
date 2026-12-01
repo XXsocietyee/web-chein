@@ -146,7 +146,7 @@ if (teaser) {
   if (blocks.length) $('#teaser').innerHTML = `<section class="tm-sec tm-story" data-scene data-step="-1"><div class="tm-col">${blocks.join('')}</div></section>`
   if (nar && $('#player')) initPlayer($('#player'), nar)
   if (t.badge && t.badge.img && t.badge.name) {
-    $('#badge').innerHTML = `<div class="tm-badge"><img src="${esc(t.badge.img)}" alt="" width="96" height="96" loading="lazy" decoding="async" /><p><span class="tm-label">${L('徽章', 'Badge')}</span><b>${esc(L(t.badge.name, t.badge.nameEn || t.badge.name))}</b></p></div>`
+    $('#badge').innerHTML = `<div class="tm-badge"><img src="${esc(t.badge.img)}" alt="" width="96" height="96" loading="lazy" decoding="async" /><p><span class="tm-label">${L('勋章', 'Medal')}</span><b>${esc(L(t.badge.name, t.badge.nameEn || t.badge.name))}</b></p></div>`
     $('#badge img').addEventListener('error', () => { $('#badge').innerHTML = '' })   // 图没到位就不留空框
   }
 }

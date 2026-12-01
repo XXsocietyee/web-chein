@@ -16,7 +16,7 @@ const lite = Object.values(routes).map((r) => ({
   city: r.city, cityEn: r.cityEn,
   titleEn: r.titleEn,
   area: r.area, areaEn: r.areaEn,
-  km: r.km, mins: r.mins,
+  km: r.km, mins: r.mins, total: r.total,
   stops: (r.stops || []).map((s, i) => {
     const ph = (photos[r.id] || {})[i]
     return { zh: s.zh, en: s.en, ...(ph ? { photo: ph.src, credit: ph.credit, page: ph.page } : {}) }
