@@ -404,6 +404,9 @@ html:not(.js) #boot { display: none; }
   #soundLabel { display: none; }
   .hd__nav { gap: 14px; font-size: 13px; }
   .hd__nav { margin-left: 4px; }
+  /* 顶栏永远一行：右边的语言、声音、登录不收缩也不折行（导航的收缩和横向滑动在 src/site/nav.css 里） */
+  .hd__side { flex: none; white-space: nowrap; }
+  .hd__side > * { flex: none; }
   .hd__login { height: 34px; padding: 0 14px; }
   .veil {
     background:
@@ -426,6 +429,19 @@ html:not(.js) #boot { display: none; }
   .ft__cols { grid-template-columns: 1fr; }
   .ft__nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (max-width: 430px) {
+  .hd { padding: 0 16px; }
+  .hd__nav { margin-left: 0; }
+  .hd__login { padding: 0 12px; }
+  /* 英文导航可能比留给它的宽度长：右边缘淡出，提示还能往右滑 */
+  .en .hd__nav { padding-right: 18px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent); }
+}
+/* 360 宽：中文五项也要一眼看全（选择器多写一层，是为了压过后加载的 nav.css 里的间距） */
+@media (max-width: 380px) {
+  .hd .hd__nav { gap: 8px; }
+  .hd .hd__login { padding: 0 10px; }
+}
+
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

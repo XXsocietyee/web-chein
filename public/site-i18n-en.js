@@ -85,7 +85,7 @@
     '平台': 'Platform',
     '成员在店里的消费，和店家当面结算。': 'Whatever members spend in a shop is settled with the shop in person.',
     '自己的俱乐部': 'Your own club',
-    '成员申请加入，由你审批。一个账号最多建 2 个。': 'Members apply and you approve them. One account can run up to 2 clubs.',
+    '成员申请加入，由你审批。': 'Members apply and you approve them.',
     '没有固定路线': 'No fixed route',
     '自由探索没有顺序，想先去哪家店都行。': 'Free explore has no order. Go to any shop first.',
     '到店不用等人': 'No waiting at the door',

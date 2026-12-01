@@ -246,7 +246,7 @@ window.__siteContent = {
         description: '加入或创建俱乐部，围绕同一主题组织成员、活动和城市路线。',
         image: '/assets/case-citywalk/bund-walk.jpg',
         thumb: '/assets/case-citywalk/peoples-square-night.jpg',
-        link: '/build.html#club',
+        link: '/clubs.html',
         color: '#89D0FF'
       },
       {
@@ -408,8 +408,8 @@ window.__siteContent = {
         { name: '地点打卡', category: '到点确认', description: '到达地点后完成打卡与内容解锁。', image: '/assets/chengyin-illustrations/route-core.svg', background: '#96c2ad', link: '/capabilities.html' },
         { name: '彩蛋收集', category: '探索反馈', description: '在路线中发现并收集隐藏内容。', image: '/assets/chengyin-illustrations/b05.webp', background: '#d8d2c4', link: '/capabilities.html' },
         { name: '线索与提示', category: '任务辅助', description: '围绕当前进度获得线索与提示。', image: '/assets/chengyin-illustrations/b09.webp', background: '#dec779', link: '/capabilities.html' },
-        { name: '俱乐部', category: '同好组织', description: '加入或创建俱乐部并组织主题活动。', image: '/assets/chengyin-illustrations/ip-club-world.svg', background: '#9fb9da', link: '/build.html#club' },
-        { name: '组队协作', category: '多人参与', description: '邀请伙伴共同参与城市探索。', image: '/assets/chengyin-illustrations/b11.webp', background: '#dba5a1', link: '/build.html#club' },
+        { name: '俱乐部', category: '同好组织', description: '加入或创建俱乐部并组织主题活动。', image: '/assets/chengyin-illustrations/ip-club-world.svg', background: '#9fb9da', link: '/clubs.html' },
+        { name: '组队协作', category: '多人参与', description: '邀请伙伴共同参与城市探索。', image: '/assets/chengyin-illustrations/b11.webp', background: '#dba5a1', link: '/clubs.html' },
         { name: '商家合作', category: '城市节点', description: '让真实商家成为主题与路线的一部分，支持在线申请入驻。', image: '/assets/chengyin-illustrations/b03.webp', background: '#92bfbe', link: '/merchant.html' },
         { name: '社区内容', category: '发现与分享', description: '围绕城市、主题与活动发布内容。', image: '/assets/chengyin-illustrations/b10.webp', background: '#b3bce0', link: '/capabilities.html' },
         { name: '成长等级', category: '探索记录', description: '持续记录参与和成长进度。', image: '/assets/chengyin-illustrations/b12.webp', background: '#b9cb94', link: '/capabilities.html' },
