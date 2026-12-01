@@ -38,6 +38,7 @@ def header(cur):
     </a>
     <nav class="hd__nav" aria-label="主导航" data-en-label="Main">
       {a('/', '首页', 'Home', 'home')}
+      {a('/topics.html', '主题', 'Themes', 'topics')}
       {a('/ip.html', '模式', 'Modes', 'ip')}
       {a('/build.html', '构建', 'Build', 'build')}
       {a('/about.html', '合作', 'Partner', 'about')}
@@ -64,8 +65,8 @@ FOOTER = '''  <footer class="ft">
         </div>
         <div>
           <h3 data-en="Partner">合作</h3>
-          <a href="/build.html" data-en="How we work">我们怎么运转</a>
-          <a href="/about.html" data-en="Partner and contact">合作与联系</a>
+          <a href="/build.html" data-en="How a theme is built">主题怎么做</a>
+          <a href="/about.html" data-en="Partner">合作入口</a>
           <a href="/login.html?redirect=%2Fworkspace.html" data-en="Creator and merchant console">创作者与商家后台</a>
         </div>
         <div>
@@ -96,8 +97,6 @@ SHOW = {
     'ai': ('wide', 'AR', '', ''),         # 实景 + AI 那一层（见 ARVIEW）
     'games': ('ptr', 'build-games', '夜里，一个人举着手机拍脚下的车流', 'At night, someone films the traffic below on a phone'),
     'merchant': ('pr', None, '', ''),     # 配的是可以换人、换颜色的 AI 角色转台（见 AICFG）：商家可以配置自己的 AI 形象
-    'architecture': ('ptr', 'build-architecture', '夜里的高架路，车灯从楼群之间穿过', 'An elevated road at night, headlights between the towers'),
-    'spaces': ('pr', 'build-spaces', '透过外白渡桥的钢梁，看见陆家嘴', 'Lujiazui seen through the trusses of Waibaidu Bridge'),
     'labs': ('wide', 'build-labs', '黄昏的外滩，天际线亮成金色', 'The Bund at golden hour, the skyline lit gold'),
 }
 
@@ -128,8 +127,6 @@ ARVIEW = '''<figure class="arv rv" aria-label="实景上的 AI：路面上的导
         <video muted loop playsinline preload="none" poster="/assets/video/build-ar.jpg" data-play><source src="/assets/video/build-ar.mp4" type="video/mp4" /></video>
         <svg class="arv__nav" viewBox="0 0 1230 528" preserveAspectRatio="none" aria-hidden="true"><polyline style="--i:0" points="558.0,540.0 640.0,505.6 722.0,540.0" stroke-width="11.0"/><polyline style="--i:1" points="559.1,525.2 632.2,494.5 705.4,525.2" stroke-width="9.9"/><polyline style="--i:2" points="560.2,510.5 624.5,483.5 688.8,510.5" stroke-width="8.8"/><polyline style="--i:3" points="561.4,495.8 616.8,472.5 672.1,495.8" stroke-width="7.8"/><polyline style="--i:4" points="562.5,481.0 609.0,461.5 655.5,481.0" stroke-width="6.7"/><polyline style="--i:5" points="563.6,466.2 601.2,450.4 638.9,466.2" stroke-width="5.6"/><polyline style="--i:6" points="564.8,451.5 593.5,439.4 622.2,451.5" stroke-width="4.5"/><polyline style="--i:7" points="565.9,436.8 585.8,428.4 605.6,436.8" stroke-width="3.5"/><polyline style="--i:8" points="567.0,422.0 578.0,417.4 589.0,422.0" stroke-width="2.4"/><path class="arv__door" d="M392 288 h22 M392 288 v22 M506 288 h-22 M506 288 v22 M392 452 h22 M392 452 v-22 M506 452 h-22 M506 452 v-22"/></svg>
         <div class="arv__npc" aria-hidden="true"><i class="arv__sprite"></i><span class="arv__voice"><i></i><i></i><i></i><i></i><i></i></span></div>
-        <p class="arv__tag arv__tag--nav" data-en="AI guide">AI 导航</p>
-        <p class="arv__tag arv__tag--npc" data-en="AI shopkeeper">AI 店主</p>
       </figure>'''
 
 # 每段的三个要点：图标 + 几个字（原来写在段落里）。图标是手画的细线图标。
@@ -152,20 +149,17 @@ IC = {
     'code': '<path d="M9 8l-4 4 4 4M15 8l4 4-4 4M13 5.500l-2 13"/>',
 }
 FACTS = {
-    'how': [('check', '审核后上架', 'Reviewed before listing'), ('sync', '官网、小程序、App 同步', 'Synced across web, mini-program and app'), ('refund', '未核销全额退款', 'Full refund if unredeemed')],
+    'how': [('sync', '官网和小程序同步在售', 'On sale on the website and the mini-program alike'), ('refund', '未核销可以申请退款', 'Refund on request if unredeemed')],
     'ai': [('pin', 'AI 导航：路面上带路', 'AI guide: arrows on the road'), ('bot', 'AI 店主：在店门口等你', 'AI shopkeeper: waiting at the door'), ('wave', '天气和时段会改变剧情', 'Weather and time of day change the plot'), ('scan', '拍照识别线索', 'Photo recognition of clues'), ('doc', '剧本持续修订', 'Scripts keep being revised')],
     'games': [('film', '影视、游戏、品牌', 'Films, games, brands'), ('tag', '独立定价上架', 'Listed at its own price'), ('doc', '合作按项目商定', 'Terms agreed per project')],
     'merchant': [('scan', '到店扫码，店员核销', 'Scan at the shop, staff confirm'), ('grid', '后台管订单与核销', 'Orders and redemptions in the console'), ('bot', '可配置游戏关卡和 AI 形象', 'Configure a game level and AI avatar')],
-    'architecture': [('pin', '50 米定位围栏', '50-metre geofences'), ('branch', '分支剧情', 'Branching plots'), ('wave', '实时声光反馈', 'Live sound and light')],
-    'spaces': [('city', '上海、杭州、南京、西安……', 'Shanghai, Hangzhou, Nanjing, Xi’an…'), ('people', '独立空间与探索社群', 'Independent venues and communities')],
-    'labs': [('pad', '六款可以直接玩', 'Six playable samples'), ('code', '开源作品，作者与许可已注明', 'Open source, authors and licences credited'), ('bot', '商家可配置 AI 形象', 'Businesses can configure an AI avatar')],
+    'labs': [('pad', '六款示例可以直接玩', 'Six samples you can play now'), ('code', '开源作品，作者与许可已注明', 'Open source, authors and licences credited')],
 }
 
 def row(no, id_, label, label_en, h, h_en, p, p_en, link, link_zh, link_en, img, alt):
     lay, vid, alt_zh, alt_en = SHOW[id_]
     facts = ('<ul class="pg-facts">' + ''.join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{IC[ic]}</svg><span data-en="{en}">{zh}</span></li>' for ic, zh, en in FACTS[id_]) + '</ul>') if FACTS[id_] else ''
     text = f'''<div class="pg-txt rv">
-        <p class="pg-row__no"><span>{no}</span> / <span data-en="{label_en}">{label}</span></p>
         <h2 data-en="{h_en}">{h}</h2>
         <p class="pg-one" data-en="{p_en}">{p}</p>{facts}
         <a class="pg-link" href="{link}"><span data-en="{link_en}">{link_zh}</span><i aria-hidden="true">→</i></a>
@@ -176,6 +170,60 @@ def row(no, id_, label, label_en, h, h_en, p, p_en, link, link_zh, link_en, img,
       {body}
     </section>'''
 
+# 构建页第二屏：一个主题怎么做出来（地点 → 章节 → 玩法 → 发布）。左边一张示意地图跟着右边四步一步步长出来
+# （src/build-motion.js 切换 is-1 … is-4；样式在 src/styles/build-motion.css）。
+# 每一步的说法都来自创作者工作台（creators.html）里真实有的东西：地图打点、50 米围栏、章节标题与开场剧情、
+# 点位的谜题 / 打卡要求 / 剧情提示、须到点打卡或纯线上剧情、手机端试玩、票价、组队人数上限、商家承接、先审后发。
+MK_NODES = [  # x, y, 第几章, 须到点打卡?
+    (60, 420, 1, True), (150, 330, 1, True), (240, 330, 1, False),
+    (330, 240, 2, True), (420, 240, 2, False),
+    (330, 150, 3, True), (510, 60, 3, True),
+]
+MK_PATHS = ['M60 420H150V330H240', 'M240 330V240H420', 'M420 240V150H330V60H510']
+MK_STEPS = [
+    ('地点', 'Places',
+     '在地图上点一下，落一个点位。每个点位有名字、地址、坐标和停留时间，围栏 50 米。',
+     'Tap the map to drop a stop. Each stop has a name, an address, coordinates and a stay time, inside a 50-metre geofence.'),
+    ('章节', 'Chapters',
+     '把点位编进章节。每一章有标题，和一段进入时给玩家看的开场剧情。',
+     'Group the stops into chapters. Each chapter has a title and an opening story shown as players enter.'),
+    ('玩法', 'Play',
+     '给每个点位写谜题、打卡要求或剧情提示。可以要求到点打卡，也可以是纯线上剧情。写完先在手机上试玩。',
+     'Give each stop a puzzle, a check-in task or a story hint. A stop can require being there, or stay online-only. Then test-play it on a phone.'),
+    ('发布', 'Publish',
+     '定票价和组队人数上限，选择是否开放给商家承接。提交后先审核，通过再上线。',
+     'Set the ticket price and the team size, and choose whether businesses can host stops. Every theme is reviewed before it goes live.'),
+]
+
+def make():
+    streets = ''.join(f'<path d="M{x} -40V520"/>' for x in range(-30, 600, 90)) + ''.join(f'<path d="M-60 {y}H630"/>' for y in range(-30, 520, 90))
+    nodes = ''.join(
+        f'<g class="mk-nd mk-nd--c{c}{"" if on else " mk-nd--off"}" style="--i:{i}" transform="translate({x} {y})">'
+        f'<circle class="mk-nd__fence" r="26"/><circle class="mk-nd__dot" r="7"/><rect class="mk-nd__off" x="-7" y="-7" width="14" height="14" transform="rotate(45)"/></g>'
+        for i, (x, y, c, on) in enumerate(MK_NODES))
+    paths = ''.join(f'<path class="mk-ch mk-ch--c{i + 1}" pathLength="1" d="{d}"/>' for i, d in enumerate(MK_PATHS))
+    full = MK_PATHS[0] + ''.join(p[p.index('V'):] if p[0] == 'M' else p for p in MK_PATHS[1:])
+    rail = ''.join(f'<a href="#make-{i + 1}" data-en="{en}">{zh}</a>' for i, (zh, en, _, _) in enumerate(MK_STEPS))
+    steps = ''.join(
+        f'<li class="mk__step" id="make-{i + 1}"><h3><i aria-hidden="true">{i + 1}</i><span data-en="{en}">{zh}</span></h3><p data-en="{p_en}">{p}</p></li>'
+        for i, (zh, en, p, p_en) in enumerate(MK_STEPS))
+    return f"""    <section class="mk is-1 is-2 is-3 is-4" id="make">
+      <h2 class="mk__h rv" data-en="How a theme is built">一个主题怎么做出来</h2>
+      <div class="mk__body">
+        <div class="mk__stage">
+          <svg class="mk__map" viewBox="-20 -10 600 500" role="img" aria-label="一条路线的示意图：七个点位，分成三章" data-en-label="Diagram of a route: seven stops in three chapters">
+            <g class="mk-streets">{streets}<path class="mk-river" d="M-60 150C120 110 180 250 330 420S560 470 640 400"/></g>
+            <g class="mk-chs">{paths}</g>
+            <g class="mk-nds">{nodes}</g>
+            <circle class="mk-run" r="6" style="offset-path:path('{full}')"/>
+          </svg>
+          <nav class="mk__rail" aria-label="四步" data-en-label="Four steps">{rail}</nav>
+        </div>
+        <ol class="mk__steps">{steps}</ol>
+      </div>
+      <a class="pg-link mk__go rv" href="/login.html?redirect=%2Fworkspace.html"><span data-en="Open the creator console">打开创作者工作台</span><i aria-hidden="true">→</i></a>
+    </section>"""
+
 GAMES = 6  # 小游戏数量，改了 games-catalog.js 记得同步
 
 BUILD_ROWS = [
@@ -183,7 +231,7 @@ BUILD_ROWS = [
    '一张地图，四类人一起把它做满', 'One map, filled in by four kinds of people',
    '创作者写路线，商家提供地点，俱乐部带队，玩家去走。',
    'Creators write the routes, businesses provide the places, clubs lead the groups, and players walk them.',
-   '/ip.html', '看平台的四种玩法', 'See the four ways to play', '/assets/editorial/row-01-creator-studio.webp', '创作者在地图上编排路线'),
+   '/ip.html', '看五种模式', 'See the five modes', '/assets/editorial/row-01-creator-studio.webp', '创作者在地图上编排路线'),
   ('02', 'ai', 'AI', 'AI',
    'AI 写进了每一个故事', 'AI is written into every story',
    '真实的街是底，AI 是叠在上面的一层。',
@@ -199,29 +247,19 @@ BUILD_ROWS = [
    '入驻后，你的店出现在地图上，可以被主题路线选为一站。',
    'Once you join, your shop appears on the map and a theme route can pick it as a stop.',
    '/login.html?redirect=%2Fmerchant.html', '登录商家后台，开始入驻', 'Sign in to the merchant console', '/assets/editorial/row-02-merchant-space.webp', '一家合作门店的室内'),
-  ('04', 'architecture', '空间引擎', 'Spatial engine',
-   '多章节地理围栏引擎', 'A multi-chapter geofence engine',
-   '每一场实景游戏，都跑在同一套引擎上。',
-   'Every on-site game runs on one engine.',
-   '/topics.html', '查看 32+ 实景主题与互动游戏', 'See 32+ on-site themes and games', '/assets/editorial/stage-city-motherboard.webp', '城瘾真实城市探索空间'),
-  ('05', 'spaces', '真实的城市', 'Real places',
-   '真实街区与建筑即舞台', 'Real streets and buildings are the stage',
-   '真实的街区就是舞台，我们与独立空间和城市探索社群一起运营。',
-   'Real neighbourhoods are the stage. We run them with independent venues and city-walking communities.',
-   '/ip.html#orient', '翻开城市故事', 'Open the city stories', '/assets/editorial/row-03-urban-club.webp', '黄昏薄雾拱廊下的城市探索同行者'),
   ('06', 'labs', '游戏关卡', 'Game levels',
    '线上游戏，是主题里的一关', 'An online game is a level inside a theme',
-   '线上游戏会成为城市主题里的关卡，商家可以配置自己的游戏。',
-   'Online games become levels inside a city theme, and a business can configure its own.',
+   '商家可以给自己的店配一关。',
+   'A business can set up a level for its own shop.',
    '/labs.html', '去玩示例关卡', 'Play the sample levels', '/assets/editorial/row-04-reality-labs.webp', '暗调混凝土美术馆中的棱镜光束装置'),
 ]
 
 def build():
     rows = '\n\n'.join(row(f'{i + 1:02d}', *r[1:]) for i, r in enumerate(BUILD_ROWS))   # 编号按顺序重新排
-    return head('构建 · 城瘾怎么运转', 'Build · How Chein works',
-                '城瘾怎么运转：创作者、商家、俱乐部与玩家怎么一起把一张城市地图做满，AI 角色、AI 向导和天气系统怎么进到故事里，其他游戏与 IP 怎么合作，门店怎么接入。', 'build.html') + f'''
+    return head('构建 · 城瘾', 'Build · Chein',
+                '一个城瘾主题怎么做出来：在地图上落点位，编成章节，写玩法，审核后发布。也讲 AI 角色、其他游戏与 IP 的合作、门店接入。', 'build.html') + f'''
 <body class="pg-video pg-quiet">
-  <a class="skip" href="#how" data-en="Skip to the content">跳到正文</a>
+  <a class="skip" href="#make" data-en="Skip to the content">跳到正文</a>
   <div class="pg-bgv" aria-hidden="true"></div>
 {header('build')}
 
@@ -232,35 +270,30 @@ def build():
         <span aria-hidden="true" data-en="a story you can take part in">成为可以参与的故事</span>
       </h1>
       <div class="pg-foot">
-        <p class="pg-lead" data-en="Chein is a platform for games played in real places. Creators write the stories, businesses provide the places, clubs lead the groups, and players walk the story through real streets.">城瘾是一个实景游戏平台。创作者写故事，商家提供地点，俱乐部带队，玩家在真实的街道上把故事走完。</p>
+        <p class="pg-lead" data-en="Chein is a platform for games played on real streets.">城瘾是一个实景游戏平台，游戏在真实的街道上进行。</p>
         <div class="pg-cta">
-          <a class="btn btn--lamp" href="#how" data-en="How we work">我们怎么运转</a>
-          <a class="btn btn--line" href="/topics.html" data-en="Browse all themes and games">浏览全部游戏与城市主题</a>
+          <a class="btn btn--lamp" href="#make" data-en="How a theme is built">主题怎么做</a>
+          <a class="btn btn--line" href="/topics.html" data-en="All themes">看全部主题</a>
         </div>
       </div>
-      <p class="pg-down" aria-hidden="true"><span data-en="Scroll">向下滚动</span><i></i></p>
     </section>
 
-    <section class="pg-band rv" aria-label="几个数字" data-en-label="A few numbers" data-shot="river" data-side="center" data-dim="0.4">
-      <div><b>06+</b><span data-en="cities live">已落地真实探索城市</span></div>
-      <div><b>32+</b><span data-en="themes on sale, in sync with the mini-program">小程序与官网同步在售主题</span></div>
-      <div><b>{GAMES}</b><span data-en="sample game levels you can play now">可以直接玩的示例关卡</span></div>
-      <div><b>V2</b><span data-en="multi-chapter geofence engine">多章节地理围栏空间引擎</span></div>
-    </section>
+{make()}
 
 {rows}
 
     <section class="pg-end rv" data-shot="river" data-side="center" data-dim="0.45">
       <h2 data-en="Want to publish a theme, join as a merchant&lt;br&gt;or start a city club?">想发布主题、成为合作商家<br />或发起城市俱乐部？</h2>
       <div class="pg-cta">
-        <a class="btn btn--lamp" href="/login.html?redirect=%2Fworkspace.html" data-en="Sign in to the console">登录进入工作台后台</a>
-        <a class="btn btn--line" href="/about.html" data-en="Partner and contact">合作与联系</a>
+        <a class="btn btn--lamp" href="/login.html?redirect=%2Fworkspace.html" data-en="Open the console">进入工作台</a>
+        <a class="btn btn--line" href="/about.html" data-en="Partner">合作入口</a>
       </div>
     </section>
   </main>
 
 {FOOTER}
   <script type="module" src="/src/site/page.js"></script>
+  <script type="module" src="/src/build-motion.js"></script>
 </body>
 </html>
 '''
@@ -269,8 +302,8 @@ CITIES = [('上海', 'Shanghai'), ('杭州', 'Hangzhou'), ('南京', 'Nanjing'),
 
 def about():
     cities = ''.join(f'<a href="/topics.html?city={zh}" data-en="{en}">{zh}</a>' for zh, en in CITIES)
-    return head('合作与联系 · 城瘾', 'Partner and contact · Chein',
-                '想加入俱乐部、与城市主题合作，或让你的门店成为路线节点——商家入驻、俱乐部合作、客服与企业公示都在这里。', 'about.html') + f'''
+    return head('合作 · 城瘾', 'Partner · Chein',
+                '写主题、让门店成为路线上的一站、带俱乐部：合作入口、小程序二维码和企业公示都在这里。', 'about.html') + f'''
 <body data-sky="1">
   <a class="skip" href="#contact" data-en="Skip to the content">跳到正文</a>
   <!-- 背景：悬在空中的城（src/site/skycity.js）。文字在哪一边，旁边就压暗一些 -->
@@ -280,51 +313,47 @@ def about():
 
   <main class="pg">
     <section class="pg-hero" data-shot="bund" data-side="left" data-dim="0">
-      <h1 class="pg-title" aria-label="合作与联系：把你的店、你的队伍、你的故事接进这张地图" data-en-label="Partner and contact">
+      <h1 class="pg-title" aria-label="把你的店和队伍接进这张地图" data-en-label="Connect your shop, your team and your story">
         <span aria-hidden="true" data-en="Connect your shop,">把你的店和队伍</span>
         <span aria-hidden="true" data-en="your team and your story">接进这张地图</span>
       </h1>
       <div class="pg-foot">
-        <p class="pg-lead" data-en="Join a club, connect your shop, or bring your story into the city. Partnerships start here.">加入俱乐部、接入门店，或把你的故事带进城市。合作从这里开始。</p>
+        <p class="pg-lead" data-en="Write a theme, make your shop a stop on a route, or lead a club.">写一个主题，让门店成为路线上的一站，或者带一支俱乐部。</p>
         <div class="pg-cta">
-          <a class="btn btn--lamp" href="#contact" data-en="Ways to work with us">合作入口</a>
-          <a class="btn btn--line" href="/build.html" data-en="How we work">我们怎么运转</a>
+          <a class="btn btn--lamp" href="#contact" data-en="Ways in">合作入口</a>
+          <a class="btn btn--line" href="/build.html" data-en="How a theme is built">主题怎么做</a>
         </div>
       </div>
-      <p class="pg-down" aria-hidden="true"><span data-en="Scroll">向下滚动</span><i></i></p>
     </section>
 
     <section class="pg-two" id="contact" data-shot="street" data-side="center" data-dim="0.6">
       <div class="rv">
-        <h2 data-en="Three ways in">三个入口</h2>
-        <p data-en="To buy a theme, apply as a merchant or file a complaint, use the shortcuts below.">如需购买主题、申请商家入驻或提交投诉举报，请使用下方快捷入口。</p>
+        <h2 data-en="Ways in">合作入口</h2>
         <div class="pg-doors">
-          <a href="/merchant.html"><span><small data-en="Apply after signing in">登录后申请 · EDI 合作</small><strong data-en="Merchant onboarding and shop console">商家入驻与店铺后台</strong></span><i aria-hidden="true">→</i></a>
-          <a href="/clubs.html"><span><small data-en="Apply after signing in">登录后申请 · 主理人生态</small><strong data-en="Clubs and hosts">俱乐部与主理人合作</strong></span><i aria-hidden="true">→</i></a>
-          <a href="/support.html"><span><small data-en="Handled online">在线受理</small><strong data-en="Support · complaints · help centre">客服 · 投诉 · 帮助中心</strong></span><i aria-hidden="true">→</i></a>
+          <a href="/login.html?redirect=%2Fworkspace.html"><strong data-en="Creators: publish a theme">创作者：发布主题</strong><i aria-hidden="true">→</i></a>
+          <a href="/merchant.html"><strong data-en="Businesses: join and run your shop">商家：入驻与店铺后台</strong><i aria-hidden="true">→</i></a>
+          <a href="/clubs.html"><strong data-en="Clubs and hosts">俱乐部与主理人</strong><i aria-hidden="true">→</i></a>
+          <a href="/support.html"><strong data-en="Support and complaints">客服与投诉</strong><i aria-hidden="true">→</i></a>
         </div>
       </div>
       <div class="rv">
-        <h2 data-en="Cities already live">已经开放的城市</h2>
-        <p data-en="City walks · themed events · clubs · merchant partnerships">城市探索 · 主题活动 · 俱乐部 · 商家合作</p>
+        <h2 data-en="Cities already open">已经开放的城市</h2>
         <div class="pg-cities">{cities}</div>
-        <div class="pg-qr">
-          <img src="/assets/miniprogram-qr.png" width="112" height="112" alt="用微信扫描，打开城瘾小程序" />
-          <p><strong data-en="One account on three surfaces: website · mini-program · iOS app">三端同步体验（官网 · 小程序 · iOS App）</strong><span data-en="On a phone, scan the code with WeChat to open the Chein mini-program. The website already supports sign-in, ticket purchase and merchant onboarding; the iOS app is on its way to the App Store.">手机请用微信扫描左侧二维码打开「城瘾」小程序；网页端已支持登录、购票与商家入驻；iOS App（Questify / 城瘾）上架同步中。</span></p>
-        </div>
       </div>
     </section>
 
-    <section class="pg-two" id="company" data-shot="river" data-side="center" data-dim="0.65">
+    <section class="pg-two pg-two--contact" id="company" data-shot="river" data-side="center" data-dim="0.65">
       <div class="rv">
-        <h2 data-en="Company details">企业公示</h2>
-        <p data-en="Shanghai Chengyin Technology Co., Ltd. publishes its registration and contact details as required by law.">上海城瘾科技有限公司依法公示主体资质与联系方式。</p>
+        <h2 data-en="Contact">联系</h2>
+        <div class="pg-qr">
+          <img src="/assets/miniprogram-qr.png" width="168" height="168" alt="城瘾小程序二维码" data-en-alt="QR code of the Chein mini-program" />
+          <p data-en="Scan with WeChat to open the Chein mini-program.">微信扫码，打开城瘾小程序。</p>
+        </div>
+      </div>
+      <div class="rv">
         <dl class="pg-facts">
           <div><dt data-en="Operator">运营主体</dt><dd>上海城瘾科技有限公司</dd></div>
-          <div><dt data-en="Domain">网站域名</dt><dd>chein.ink</dd></div>
-          <div><dt data-en="Registered address">注册地址</dt><dd data-en="To be added once the business licence is verified">待企业营业执照核实后补充</dd></div>
-          <div><dt data-en="Phone / email">客服电话 / 邮箱</dt><dd data-en="To be added once the official support line is connected (service hours 10:00–20:00)">待企业官方客服专线接入后补充（服务时间 10:00–20:00）</dd></div>
-          <div><dt data-en="Business licence">营业执照与主体公示</dt><dd data-en="Shanghai Chengyin Technology Co., Ltd. (business registration and basic compliance filing complete)">上海城瘾科技有限公司（已完成工商登记与基础合规报备）</dd></div>
+          <div><dt data-en="Website">网站</dt><dd>chein.ink</dd></div>
           <div><dt data-en="ICP filing">ICP 备案号</dt><dd><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">沪ICP备2026043558号-1</a></dd></div>
           <div><dt data-en="Telecom licence">增值电信业务许可</dt><dd data-en="ICP / EDI licence (application in progress)">ICP / EDI 经营许可证（申报中）</dd></div>
         </dl>

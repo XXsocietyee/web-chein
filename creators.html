@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>城瘾创作者工作台 · 地图路线与多章节主题编辑器</title>
-  <meta name="description" content="城瘾网页版地图路线与多章节主题编辑器：支持在暗色交互地图上点击打点、编排多章节剧情与谜题、配置商家承接与直接发布主题。" />
+  <title>创作者 · 城瘾</title>
+  <meta name="description" content="在真实地图上放点位，分章节写剧情和谜题。审核通过后，玩家就能去走。" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#05070e" />
@@ -43,20 +43,65 @@
 </head>
 <body class="cy-portal" data-theme="creators">
   <div class="cy-cosmos"></div>
+  <main class="pt-page" data-cy-pitch>
+    <header class="pt-hero">
+      <div>
+        <h1 class="cy-h1 pt-h1">把一条街<br>写成一场游戏</h1>
+        <p class="pt-lead">在真实地图上放点位，分章节写剧情和谜题。审核通过后，玩家就能去走。</p>
+        <a class="cy-btn cy-btn--primary pt-cta" href="/login.html?redirect=%2Fcreators.html">登录，开始创作</a>
+      </div>
+      <figure class="pt-hero__art">
+        <div class="pt-phone"><img src="/assets/app/editor.webp" width="540" height="1169" alt="城瘾小程序里的主题编辑页" decoding="async" /></div>
+      </figure>
+    </header>
+    <section class="pt-band pt-who">
+      <h2>适合谁</h2>
+      <ul>
+        <li>熟悉一片街区的人</li>
+        <li>会写故事、会出谜题的人</li>
+        <li>想把作品带进城市的影视、游戏和品牌团队</li>
+      </ul>
+    </section>
+    <section class="pt-band pt-get">
+      <h2>你得到什么</h2>
+      <ul>
+        <li><h3>地图编辑器</h3><p>在地图上点一下，就是一个点位。拖动可以改位置。</p></li>
+        <li><h3>分章节写</h3><p>每一章有开场剧情，每个点位有自己的谜题。</p></li>
+        <li><h3>手机试玩</h3><p>发布前，先在手机画面里走一遍。</p></li>
+        <li><h3>草稿不丢</h3><p>草稿自动存在本机，也可以导出和导入。</p></li>
+      </ul>
+    </section>
+    <section class="pt-band pt-steps">
+      <h2>三步开始</h2>
+      <ol>
+        <li><h3>登录</h3><p>用手机号登录，打开编辑器。</p></li>
+        <li><h3>放点位，写章节</h3><p>给每个点位写上剧情和谜题。</p></li>
+        <li><h3>提交审核</h3><p>通过后在官网和小程序上架。城市路线属于平台内容。</p></li>
+      </ol>
+    </section>
+    <section class="pt-join">
+      <div>
+        <h2>扫码看看小程序，<br>或者现在登录</h2>
+        <a class="cy-btn cy-btn--primary pt-cta" href="/login.html?redirect=%2Fcreators.html">登录，开始创作</a>
+      </div>
+      <div class="pt-join__qr"><img src="/assets/miniprogram-qr.png" width="430" height="430" alt="城瘾小程序码" loading="lazy" decoding="async" /></div>
+    </section>
+  </main>
+
+  <div data-cy-office hidden>
   <main class="cy-main">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px;">
       <div>
-        <p class="cy-eyebrow">QUEST STUDIO V2 · 地图路线与多章节主题编辑器</p>
         <h1 class="cy-h1" style="margin-bottom:6px;">创作多章节城市探索主题</h1>
-        <p class="cy-lead" style="margin-bottom:0;">在真实地图上点击打点规划路线，编排多章节剧情与谜题，配置票价与商家承接，直接对接 <code>/api/topic/v2/create</code>。</p>
+        <p class="cy-lead" style="margin-bottom:0;">在真实地图上放点位，分章节写剧情和谜题。</p>
       </div>
       <div id="authBanner"></div>
     </div>
 
     <div class="cy-tabs" id="studioTabs">
-      <button class="cy-tab is-active" data-tab="editor" type="button">1. 地图路线编辑器（V2 多章节）</button>
-      <button class="cy-tab" data-tab="myList" type="button">2. 我发布的主题库</button>
-      <button class="cy-tab" data-tab="guide" type="button">3. 创作规范与分成机制</button>
+      <button class="cy-tab is-active" data-tab="editor" type="button">编辑器</button>
+      <button class="cy-tab" data-tab="myList" type="button">我发布的主题</button>
+      <button class="cy-tab" data-tab="guide" type="button">创作规范</button>
     </div>
 
     <!-- TAB 1: 多章节 + 地图路线编辑器 -->
@@ -143,7 +188,7 @@
             <div class="cy-msg" id="studioMsg" style="margin-bottom:14px;"></div>
             <div style="display:flex;flex-wrap:wrap;gap:12px;">
               <button class="cy-btn cy-btn--ghost" id="saveDraftBtn" type="button">保存草稿</button>
-              <button class="cy-btn cy-btn--primary" id="publishTopicBtn" type="button">正式发布主题（V2）</button>
+              <button class="cy-btn cy-btn--primary" id="publishTopicBtn" type="button">发布主题</button>
               <button class="cy-btn cy-btn--ghost" id="simPlayBtn" type="button">▶ 手机端模拟试玩</button>
               <button class="cy-btn cy-btn--ghost" id="exportJsonBtn" type="button">导出 JSON</button>
               <label class="cy-btn cy-btn--ghost" style="cursor:pointer;">导入 JSON<input id="importJsonInput" type="file" accept=".json" style="display:none;" /></label>
@@ -155,7 +200,7 @@
         <aside style="position:sticky;top:88px;display:grid;gap:18px;">
           <div class="cy-card cy-hud-frame">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
-              <p class="cy-eyebrow" style="margin:0;display:inline-flex;align-items:center;gap:6px;"><i class="cy-pulse-dot"></i> TACTICAL MAP · 单击打点 / 拖拽改坐标</p>
+              <p class="cy-eyebrow" style="margin:0;display:inline-flex;align-items:center;gap:6px;">单击放点位，拖动改位置</p>
               <span class="cy-badge cy-badge--accent" id="routeStats">0 点位 · 0.0 km</span>
             </div>
             <form id="geoSearchForm" style="display:flex;gap:8px;margin-bottom:10px;">
@@ -164,7 +209,7 @@
             </form>
             <div id="routeMap" class="cy-map-box"></div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-family:var(--cy-mono);font-size:11px;color:rgba(255,255,255,0.5);">
-              <span id="mapTelemetry">CURSOR: 31.2116°N, 121.4384°E · GEOFENCE 50M</span>
+              <span id="mapTelemetry">31.2116°N, 121.4384°E</span>
               <span id="autosaveBadge">本地自动保存已开启</span>
             </div>
           </div>
@@ -181,7 +226,7 @@
     <section id="tab-myList" hidden>
       <div class="cy-card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-          <h2 style="margin:0;font-size:20px;color:#fff;">我发布的主题（<code>/api/topic/list</code>）</h2>
+          <h2 style="margin:0;font-size:20px;color:#fff;">我发布的主题</h2>
           <button class="cy-btn cy-btn--ghost cy-btn--sm" id="refreshMyBtn" type="button">刷新列表</button>
         </div>
         <div id="myTopicsWrap" class="cy-grid" style="gap:14px;">
@@ -194,10 +239,10 @@
     <section id="tab-guide" hidden>
       <div class="cy-grid cy-grid--2">
         <div class="cy-card">
-          <h2 style="margin:0 0 12px;font-size:20px;color:#fff;">为什么使用 V2 多章节地图编辑器？</h2>
-          <p class="cy-muted">参照国际城市探索平台（Questo）及开源地理路线编辑器架构，城瘾网页工作台支持将多个真实地标串联成连续剧情章节：</p>
+          <h2 style="margin:0 0 12px;font-size:20px;color:#fff;">分章节的地图编辑器</h2>
+          <p class="cy-muted">把几个真实地标连成一条分章节的路线：</p>
           <ul style="color:var(--cy-mut);font-size:14px;line-height:1.9;padding-left:18px;">
-            <li><strong>真实地理围栏点位：</strong>每个点位绑定经纬度，支持到点 GPS 打卡（<code>locationRequired=true</code>）或线上纯剧情分支（<code>false</code>）。</li>
+            <li><strong>真实地理围栏点位：</strong>每个点位绑定经纬度，可以要求玩家走到那里，也可以只做线上剧情。</li>
             <li><strong>商家节点招商：</strong>开启「开放商家节点承接」后，合作门店可在商家工作台报名承接对应章节站点。</li>
           </ul>
         </div>
@@ -208,12 +253,13 @@
       </div>
     </section>
   </main>
+  </div>
 
   <!-- 手机端模拟试玩弹窗（Phone Frame Preview） -->
   <dialog id="simDialog" class="cy-dialog" closedby="any" aria-label="手机端模拟试玩">
     <div class="cy-card" style="background:#070709;border-color:rgba(255,255,255,.25);max-width:390px;margin:auto;padding:22px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-        <span style="font-family:var(--cy-mono);font-size:11px;color:rgba(255,255,255,.5);">PLAYER SIMULATOR · 手机端试玩</span>
+        <span style="font-family:var(--cy-mono);font-size:11px;color:rgba(255,255,255,.5);">手机试玩</span>
         <button id="closeSimBtn" type="button" class="cy-btn cy-btn--ghost cy-btn--sm">关闭</button>
       </div>
       <div id="simBody" style="min-height:260px;display:grid;gap:12px;"></div>
@@ -262,7 +308,8 @@
 
     // 初始化 Leaflet 免费暗色反转 OpenStreetMap（无需 API Key）
     const map = L.map('routeMap').setView(CITY_CENTERS.shanghai, 15);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    // 未登录时这一页只显示介绍，编辑器不显示，不去拉地图瓦片
+    if (getToken()) L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; OpenStreetMap contributors',
       maxZoom: 19,
     }).addTo(map);
@@ -639,7 +686,7 @@
     document.getElementById('simPlayBtn').addEventListener('click', () => {
       simSteps = [];
       state.chapters.forEach((ch) => {
-        if (ch.story) simSteps.push({ chName: ch.name, title: '章节开场剧情', text: ch.story, meta: 'STORY BLOCK' });
+        if (ch.story) simSteps.push({ chName: ch.name, title: '章节开场剧情', text: ch.story, meta: '剧情' });
         ch.nodes.forEach((nd, i) => {
           simSteps.push({
             chName: ch.name,

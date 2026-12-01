@@ -54,10 +54,10 @@
     <nav class="stage__idx" id="idx" aria-label="选择卡片" data-en-label="Choose a card"></nav>
     <div class="stage__ctl">
       <button type="button" id="prev" aria-label="上一张" data-en-label="Previous card">←</button>
-      <span id="count">01 / 05</span>
+      <span id="count" aria-live="polite">01 / 05</span>
       <button type="button" id="next" aria-label="下一张" data-en-label="Next card">→</button>
     </div>
-    <p class="stage__hint"><span data-en="Scroll down to step into this card">往下滑，走进这张卡片</span><i aria-hidden="true"></i></p>
+    <button type="button" class="stage__enter" id="enter" aria-label="走进这张卡片" data-en-label="Step into this card"><i aria-hidden="true"></i></button>
   </div>
 
   <main id="chapter"></main>
@@ -69,7 +69,7 @@
     <div style="position:relative;z-index:5;padding:120px 24px;max-width:640px">
       <h1>同一座城，五种进法</h1>
       <p>城市定向：跟着一个故事，一站一站走完一条真实的路线。自由探索：没有路线，只有一包门店卡。城市大富翁：把城市当棋盘，和别的队伍争地盘。迷雾探索：地图一开始盖着雾，你走到哪里，哪里才亮。IP 入城：熟悉的影视、游戏、角色与品牌走进真实城市。</p>
-      <p><a href="/topics.html">看全部主题与游戏</a></p>
+      <p><a href="/topics.html?type=themes">看全部主题</a></p>
     </div>
   </noscript>
 

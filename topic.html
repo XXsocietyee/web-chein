@@ -57,18 +57,21 @@
       </div>
     </section>
 
+    <!-- 开场、人物、试听：teasers.json 里有这个主题的数据才生成 -->
+    <div id="teaser"></div>
+
     <!-- 每个地点一屏，由 main.js 按数据生成 -->
     <div id="stops"></div>
 
     <section class="tm-sec tm-end" data-scene data-step="end">
       <div class="tm-col">
+        <div id="badge"></div>
         <h2 class="tm-h2" id="endTitle" data-en="The clues only show up on the street.">线索到了街上才出现。</h2>
-        <p class="tm-hint" id="endNote"></p>
         <ol class="tm-how">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span data-en="Order online">在线下单</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-10.5a6.5 6.5 0 0 0-13 0C5.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg><span data-en="Walk there">走到那条街</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4M8 12h8"/></svg><span data-en="Solve on site">在现场解谜</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L5 11l4 4"/><path d="M5 11h9a5 5 0 0 1 0 10h-3"/></svg><span data-en="Full refund if unused">没核销全额退</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L5 11l4 4"/><path d="M5 11h9a5 5 0 0 1 0 10h-3"/></svg><span data-en="Full refund if unused">未使用全额退</span></li>
         </ol>
         <details class="tm-notes" id="notes" hidden><summary><span data-en="Before you go">出发前须知</span><i aria-hidden="true">+</i></summary><p id="notesText"></p></details>
         <div class="tm-cta">
@@ -80,13 +83,18 @@
     </section>
   </main>
 
-  <!-- 路线条：整条街拉直了看，地点按真实的距离排开 -->
-  <div class="tm-strip" id="strip" aria-hidden="true">
-    <div class="tm-strip__head"><span id="stripName"></span><span id="stripAt"></span></div>
-    <svg viewBox="0 0 400 34" preserveAspectRatio="none" id="stripSvg"></svg>
+  <!-- 底栏：路线条（整条街拉直了看）和购买。手机上贴着屏幕底边，一直在 -->
+  <div class="tm-dock" id="dock">
+    <div class="tm-strip" id="strip" aria-hidden="true">
+      <div class="tm-strip__head"><span id="stripName"></span><span id="stripAt"></span></div>
+      <svg viewBox="0 0 400 34" preserveAspectRatio="none" id="stripSvg"></svg>
+    </div>
+    <div class="tm-bar" id="bar">
+      <ul class="tm-bar__facts" id="barFacts"></ul>
+      <a class="btn btn--lamp" data-buy href="/topics.html"><span data-en="Buy">购买</span> <b id="barPrice"></b></a>
+    </div>
+    <p class="mapcredit tm-credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a></p>
   </div>
-
-  <p class="mapcredit tm-credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a></p>
 
 <noscript><div style="position:relative;z-index:5;padding:120px 24px;max-width:640px"><p>这一页需要打开 JavaScript 才能看到地图。<a href="/topics.html">全部主题</a></p></div></noscript>
 

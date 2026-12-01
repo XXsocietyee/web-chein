@@ -1,11 +1,12 @@
-/* 城瘾官网共享站壳 —— 单一事实源:主导航 / 右上角登录 / 频道二级子导航 / 页脚。
-   一级导航：首页、IP、构建、合作 + 右上角 登录/我的（2026-11-26 业主确认）。主题与游戏列表只从首页点进去。 */
+/* 城瘾官网共享站壳 —— 主导航 / 右上角语言与登录 / 频道二级子导航 / 页脚。
+   一级导航和 src/site/chrome.js 保持一致：首页、主题、模式、构建、合作 + 右侧 EN 与 登录/我的。 */
 (function () {
   var NAV = [
-    { label: '首页', href: '/', match: ['/', '/index.html', '/topics.html', '/topic.html', '/pass.html', '/capabilities.html', '/checkout.html', '/payment.html'] },
-    { label: '模式', href: '/ip.html', match: ['/ip.html', '/ip.html', '/preset-life.html'] },
+    { label: '首页', href: '/', match: ['/', '/index.html'] },
+    { label: '主题', href: '/topics.html', match: ['/topics.html', '/topic.html', '/topic-map.html', '/pass.html', '/capabilities.html', '/checkout.html', '/payment.html'] },
+    { label: '模式', href: '/ip.html', match: ['/ip.html', '/preset-life.html'] },
     { label: '构建', href: '/build.html', match: ['/build.html', '/labs.html', '/d20.html'] },
-    { label: '合作', href: '/about.html', match: ['/about.html', '/support.html', '/help.html', '/terms.html', '/privacy.html'] }
+    { label: '合作', href: '/about.html', match: ['/about.html', '/creators.html', '/merchant.html', '/clubs.html', '/support.html', '/help.html', '/terms.html', '/privacy.html'] }
   ];
 
   // 仅登录态工作台与帮助合规页保留轻量子导航；公开的 build.html / labs.html / topics.html 零顶部 Tab
@@ -78,6 +79,10 @@
     });
   }
 
+  // 这三页未登录时显示公开介绍（页面里的 .pt-page），登录后才换成后台
+  function pitchEl() { return document.querySelector('[data-cy-pitch]'); }
+  function officeEl() { return document.querySelector('[data-cy-office]'); }
+
   function currentPath() {
     var p = location.pathname.replace(/\/$/, '') || '/';
     return p === '' ? '/' : p;
@@ -91,9 +96,9 @@
   function siteLang() {
     try { return localStorage.getItem('chein_lang') === 'en' ? 'en' : 'zh'; } catch (e) { return 'zh'; }
   }
-  function langButton() {
-    return '<button type="button" class="cy-header__lang" id="cyLangBtn" aria-label="Switch language" ' +
-      'style="background:none;border:0;color:inherit;font:inherit;font-size:13px;opacity:.74;cursor:pointer;padding:10px 4px;margin-right:10px;">' +
+  function langButton(extraClass) {
+    return '<button type="button" class="cy-header__lang' + (extraClass ? ' ' + extraClass : '') + '" data-cy-lang ' +
+      'aria-label="' + (siteLang() === 'en' ? '切换到中文' : 'Switch to English') + '" data-noi18n>' +
       (siteLang() === 'en' ? '中文' : 'EN') + '</button>';
   }
 
@@ -114,11 +119,10 @@
           '<a class="cy-header__pill" href="/account.html">我的 ▾</a>' +
           '<div class="cy-auth-dropdown">' +
             '<a href="/account.html">我的家</a>' +
-            '<a href="/creators.html">发布主题工作台</a>' +
-            '<a href="/merchant.html">商家入驻与店铺后台</a>' +
-            '<a href="/clubs.html">俱乐部与主理人后台</a>' +
-            '<a href="/orders.html">我的订单中心</a>' +
-            '<a href="/account.html">账号与安全设置</a>' +
+            '<a href="/creators.html">发布主题</a>' +
+            '<a href="/merchant.html">我的店铺</a>' +
+            '<a href="/clubs.html">俱乐部</a>' +
+            '<a href="/orders.html">订单与通行证</a>' +
             '<button type="button" id="cyQuickLogout" style="color:#EB8280;">退出登录</button>' +
           '</div>' +
         '</div></div>'
@@ -135,15 +139,14 @@
       backHtml +
       '<button class="cy-burger" aria-label="菜单" aria-expanded="false" aria-controls="cyNav">' +
         '<span></span><span></span><span></span></button>' +
-      '<nav class="cy-nav" id="cyNav" aria-label="主导航">' + links + mobileAuth + '</nav>' +
+      '<nav class="cy-nav" id="cyNav" aria-label="主导航">' + links + mobileAuth + langButton('cy-nav-mobile-lang') + '</nav>' +
       actionsHtml;
-    var langBtn = header.querySelector('#cyLangBtn');
-    if (langBtn) {
+    header.querySelectorAll('[data-cy-lang]').forEach(function (langBtn) {
       langBtn.addEventListener('click', function () {
         try { localStorage.setItem('chein_lang', siteLang() === 'en' ? 'zh' : 'en'); } catch (e) {}
         location.reload();
       });
-    }
+    });
     var backBtn = header.querySelector('#cyHeaderBack');
     if (backBtn) {
       backBtn.addEventListener('click', function () {
@@ -193,29 +196,37 @@
 
   function enforceAuthGate() {
     var path = currentPath();
-    if (PROTECTED_PAGES.indexOf(path) === -1 || hasToken()) return false;
+    if (PROTECTED_PAGES.indexOf(path) === -1) return false;
+    var pitch = pitchEl();
+    var office = officeEl();
+    if (hasToken()) {
+      // 已登录：公开介绍让位给后台
+      document.documentElement.classList.add('cy-authed');
+      if (pitch) pitch.remove();
+      if (office) office.hidden = false;
+      return false;
+    }
+    if (pitch) {
+      // 未登录：只看公开介绍，后台留在页面里但不显示
+      if (office) office.hidden = true;
+      return true;
+    }
     var main = document.querySelector('main');
     if (!main) return false;
     var titleMap = {
-      '/workspace.html': '城瘾创作者 · 商家 · 俱乐部工作台',
-      '/creators.html': '发布主题地图工作台',
-      '/merchant.html': '商家入驻与店铺管理后台',
-      '/clubs.html': '俱乐部与主理人管理后台',
-      '/orders.html': '我的订单与核销记录',
-      '/account.html': '账号与安全中心'
+      '/workspace.html': '工作台',
+      '/orders.html': '订单与通行证',
+      '/account.html': '我的家'
     };
     var redirect = encodeURIComponent(location.pathname + location.search);
-    main.className = 'cy-main';
-    main.style.cssText = 'min-height:78vh;display:flex;align-items:center;justify-content:center;padding:120px 6vw 80px;';
+    main.className = 'cy-main cy-gate';
     main.innerHTML =
-      '<section style="max-width:560px;width:100%;border-top:1px solid rgba(255,255,255,0.16);padding-top:36px;">' +
-        '<p style="font-family:var(--cy-mono,monospace);font-size:11px;letter-spacing:0.12em;color:rgba(255,255,255,0.46);margin:0 0 18px;text-transform:uppercase;">AUTH REQUIRED · 登录后开放后台</p>' +
-        '<h1 style="font-size:clamp(30px,4vw,46px);font-weight:400;line-height:1.15;color:#fff;margin:0 0 16px;">' + (titleMap[path] || '城瘾后台工作台') + '</h1>' +
-        '<p style="font-size:15px;line-height:1.75;color:rgba(255,255,255,0.56);margin:0 0 32px;">为保障平台创作者、合作门店与俱乐部主理人的数据安全，发布主题表单、商家入驻与店铺后台、俱乐部管理以及订单中心均在登录后开放。</p>' +
-        '<div style="display:flex;flex-wrap:wrap;gap:12px;">' +
-          '<a class="cy-btn cy-btn--primary" href="/login.html?redirect=' + redirect + '">立即登录进入后台 →</a>' +
-          '<a class="cy-btn cy-btn--ghost" href="/register.html?redirect=' + redirect + '">注册城瘾账号</a>' +
-          '<a class="cy-btn cy-btn--ghost" href="/build.html">返回城瘾蓝图</a>' +
+      '<section class="cy-gate__box">' +
+        '<h1 class="cy-gate__title">' + (titleMap[path] || '工作台') + '</h1>' +
+        '<p class="cy-gate__text">这一页登录后才能看。</p>' +
+        '<div class="cy-gate__actions">' +
+          '<a class="cy-btn cy-btn--primary" href="/login.html?redirect=' + redirect + '">登录</a>' +
+          '<a class="cy-btn cy-btn--ghost" href="/register.html?redirect=' + redirect + '">注册</a>' +
         '</div>' +
       '</section>';
     return true;
@@ -246,17 +257,16 @@
     var loggedIn = hasToken();
     var footer = document.createElement('footer');
     footer.className = 'cy-footer';
-    var buildLinks = loggedIn
-      ? '<a href="/build.html">城瘾蓝图</a>' +
-        '<a href="/labs.html">3D & VR 互动实验场</a>' +
-        '<a href="/workspace.html">进入工作台后台</a>'
-      : '<a href="/build.html">城瘾蓝图</a>' +
-        '<a href="/labs.html">3D & VR 互动实验场</a>' +
-        '<a href="/login.html?redirect=%2Fworkspace.html">登录创作者与商家后台</a>';
+    var buildLinks =
+      '<a href="/creators.html">创作者</a>' +
+      '<a href="/merchant.html">商家</a>' +
+      '<a href="/clubs.html">俱乐部</a>' +
+      '<a href="/build.html">我们怎么运转</a>' +
+      (loggedIn ? '<a href="/workspace.html">工作台</a>' : '');
     var accountLinks = loggedIn
       ? '<a href="/terms.html">服务条款</a>' +
         '<a href="/privacy.html">隐私政策</a>' +
-        '<a href="/workspace.html">控制台总览</a>'
+        '<a href="/account.html">我的家</a>'
       : '<a href="/terms.html">服务条款</a>' +
         '<a href="/privacy.html">隐私政策</a>' +
         '<a href="/login.html">登录 / 注册</a>';
@@ -264,13 +274,13 @@
       '<div class="cy-footer__top">' +
         '<div>' +
           '<div class="cy-footer__brand">城瘾</div>' +
-          '<p class="cy-footer__tag">把城市变成一场真人解谜游戏。城市探索 · 3D & VR 互动 · 商家与俱乐部生态。</p>' +
+          '<p class="cy-footer__tag">把城市变成一场真人解谜游戏。</p>' +
         '</div>' +
         '<div class="cy-footer__cols">' +
           '<div class="cy-footer__col"><h4>玩</h4>' +
-            '<a href="/topics.html">游戏与城市主题</a>' +
-            '<a href="/pass.html">30天通行证</a>' +
-            '<a href="/ip.html">城市故事档案</a></div>' +
+            '<a href="/topics.html">城市主题</a>' +
+            '<a href="/pass.html">30 天通行证</a>' +
+            '<a href="/ip.html">五种模式</a></div>' +
           '<div class="cy-footer__col"><h4>合作</h4>' + buildLinks + '</div>' +
           '<div class="cy-footer__col"><h4>联系与支持</h4>' +
             '<a href="/about.html">联系我们与企业公示</a>' +
@@ -280,7 +290,7 @@
         '</div>' +
       '</div>' +
       '<div class="cy-footer__bottom">' +
-        '<span>&copy; 2026 上海城瘾科技有限公司 · 城瘾 hub</span>' +
+        '<span>&copy; 2026 上海城瘾科技有限公司</span>' +
         '<span class="cy-footer__meta">' +
           '<a href="https://chein.ink" target="_blank" rel="noopener noreferrer">chein.ink</a>' +
           '<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">沪ICP备2026043558号-1</a>' +
@@ -360,7 +370,7 @@
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(data.url).then(function () {
-          window.cyToast('已复制任务链接，发给队友即可一起组队');
+          window.cyToast('链接已复制');
           window.cyPlayTick('success');
         }).catch(function () {
           window.cyToast('链接：' + data.url);
@@ -602,16 +612,16 @@
 
     // 4. 全局 Cmd/Ctrl + K 命令面板（支持 ↑/↓/↵ 键盘选择 + `>` 隐藏终端模式）
     var CMD_ITEMS = [
-      { label: '探索首页', tag: 'HOME', href: '/' },
-      { label: '主题活动商城（按城市筛选）', tag: 'SHOP', href: '/topics.html' },
-      { label: '30 天城市探索通行证 ¥39', tag: 'PASS', href: '/pass.html' },
-      { label: '创作者地图工作台（发布多章节主题）', tag: 'STUDIO', href: '/creators.html' },
-      { label: '商家工作台与入驻申请', tag: 'MERCHANT', href: '/merchant.html' },
-      { label: '俱乐部中心与主理人', tag: 'CLUBS', href: '/clubs.html' },
-      { label: '五种模式与预制人生', tag: 'IP', href: '/ip.html' },
-      { label: '3D 互动实验场（纸飞机 / 记忆粒子 / 探照灯）', tag: 'LABS', href: '/labs.html' },
-      { label: '我的订单中心', tag: 'ORDERS', href: '/orders.html' },
-      { label: '客服投诉与帮助退款规则', tag: 'SUPPORT', href: '/support.html' }
+      { label: '首页', href: '/' },
+      { label: '城市主题', href: '/topics.html' },
+      { label: '30 天通行证', href: '/pass.html' },
+      { label: '五种模式', href: '/ip.html' },
+      { label: '我们怎么运转', href: '/build.html' },
+      { label: '创作者', href: '/creators.html' },
+      { label: '商家', href: '/merchant.html' },
+      { label: '俱乐部', href: '/clubs.html' },
+      { label: '订单与通行证', href: '/orders.html' },
+      { label: '客服与投诉举报', href: '/support.html' }
     ];
     var dlg = document.createElement('dialog');
     dlg.className = 'cy-dialog';
@@ -619,11 +629,7 @@
     dlg.setAttribute('aria-label', '快捷跳转命令面板');
     dlg.innerHTML =
       '<div class="cy-cmdk-box">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">' +
-          '<span style="font-family:\'DM Mono\',monospace;font-size:11px;color:rgba(255,255,255,0.45);letter-spacing:0.1em;">CHEIN OS · QUICK JUMP (输入 > 进入终端)</span>' +
-          '<span style="font-family:\'DM Mono\',monospace;font-size:11px;color:rgba(255,255,255,0.45);">↑↓ 选择 · ↵ 进入 · ESC</span>' +
-        '</div>' +
-        '<input id="cyCmdInput" class="cy-cmdk-input" type="search" placeholder="输入关键词跳转，或输入 > status / > shanghai..." autocomplete="off" />' +
+        '<input id="cyCmdInput" class="cy-cmdk-input" type="search" placeholder="想去哪一页" aria-label="想去哪一页" autocomplete="off" />' +
         '<div id="cyCmdList" class="cy-cmdk-list"></div>' +
       '</div>';
     document.body.appendChild(dlg);
@@ -637,47 +643,15 @@
       items.forEach(function (el, i) { el.classList.toggle('is-selected', i === selectedIdx); });
     }
 
-    function runTerminalCmd(raw) {
-      var cmd = raw.slice(1).trim().toLowerCase();
-      if (cmd === 'status' || cmd === 'ping') {
-        window.cyToast('CHEIN OS v2.6 · 节点在线：上海 / 杭州 / 西安 / 三亚 · 延迟 18ms');
-      } else if (cmd === 'shanghai' || cmd === '上海') {
-        location.href = '/topics.html?city=' + encodeURIComponent('上海');
-      } else if (cmd === 'hangzhou' || cmd === '杭州') {
-        location.href = '/topics.html?city=' + encodeURIComponent('杭州');
-      } else if (cmd === 'xian' || cmd === '西安') {
-        location.href = '/topics.html?city=' + encodeURIComponent('西安');
-      } else if (cmd === 'sanya' || cmd === '三亚') {
-        location.href = '/topics.html?city=' + encodeURIComponent('三亚');
-      } else if (cmd === 'pass') {
-        location.href = '/pass.html';
-      } else if (cmd === 'audio' || cmd === 'sfx') {
-        toggleSfx();
-      } else {
-        window.cyToast('可用指令：> status · > shanghai · > hangzhou · > xian · > pass · > audio');
-      }
-      dlg.close();
-    }
-
     function renderCmd(q) {
       var kw = (q || '').trim().toLowerCase();
       selectedIdx = 0;
-      if (kw.charAt(0) === '>') {
-        cmdList.innerHTML =
-          '<button type="button" class="cy-cmdk-item is-selected" data-term="1" style="width:100%;background:none;border:0;text-align:left;cursor:pointer;">' +
-            '<span>执行终端指令：' + kw.replace(/[<>&"]/g, '') + '</span><span>EXEC ↵</span>' +
-          '</button>' +
-          '<div style="padding:8px 12px;font-family:\'DM Mono\',monospace;font-size:11px;color:rgba(255,255,255,0.42);">支持指令：> status / > shanghai / > hangzhou / > xian / > pass / > audio</div>';
-        var termBtn = cmdList.querySelector('[data-term]');
-        if (termBtn) termBtn.addEventListener('click', function () { runTerminalCmd(kw); });
-        return;
-      }
       var list = CMD_ITEMS.filter(function (it) {
-        return !kw || it.label.toLowerCase().indexOf(kw) !== -1 || it.tag.toLowerCase().indexOf(kw) !== -1;
+        return !kw || it.label.toLowerCase().indexOf(kw) !== -1 || it.href.indexOf(kw) !== -1;
       });
       cmdList.innerHTML = list.map(function (it, idx) {
-        return '<a class="cy-cmdk-item' + (idx === 0 ? ' is-selected' : '') + '" href="' + it.href + '"><span>' + it.label + '</span><span>' + it.tag + '</span></a>';
-      }).join('') || '<div style="padding:12px;color:rgba(255,255,255,0.45);font-size:13px;">未找到匹配入口</div>';
+        return '<a class="cy-cmdk-item' + (idx === 0 ? ' is-selected' : '') + '" href="' + it.href + '"><span>' + it.label + '</span><span aria-hidden="true">→</span></a>';
+      }).join('') || '<div class="cy-cmdk-empty">没有这一页</div>';
     }
 
     function openCmdK() {
@@ -700,11 +674,7 @@
         selectedIdx = (selectedIdx - 1 + items.length) % items.length;
         syncSelected();
       } else if (e.key === 'Enter') {
-        var val = cmdInput.value.trim();
-        if (val.charAt(0) === '>') {
-          e.preventDefault();
-          runTerminalCmd(val);
-        } else if (items[selectedIdx]) {
+        if (items[selectedIdx]) {
           e.preventDefault();
           items[selectedIdx].click();
         }
@@ -1049,17 +1019,14 @@
       }
     }
 
-    // 6. 左下角 Diegetic OS 节点状态与微音效开关
+    // 6. 左下角：界面音效开关和快捷跳转
+    function sfxLabel() { return sfxOn ? '音效 开' : '音效 关'; }
     var dock = document.createElement('div');
     dock.className = 'cy-os-dock';
-    dock.setAttribute('aria-label', '城瘾系统状态栏');
     dock.innerHTML =
-      '<span class="cy-os-dot" aria-hidden="true"></span>' +
-      '<span>SHANGHAI NODE · ONLINE</span>' +
+      '<button type="button" class="cy-os-btn" id="cySfxToggle" aria-pressed="' + String(sfxOn) + '">' + sfxLabel() + '</button>' +
       '<span class="cy-os-sep" aria-hidden="true"></span>' +
-      '<button type="button" class="cy-os-btn" id="cySfxToggle" aria-pressed="' + String(sfxOn) + '">SFX:' + (sfxOn ? 'ON' : 'OFF') + '</button>' +
-      '<span class="cy-os-sep" aria-hidden="true"></span>' +
-      '<button type="button" class="cy-os-btn" id="cyDockCmd">⌘K</button>';
+      '<button type="button" class="cy-os-btn" id="cyDockCmd" aria-label="快捷跳转">⌘K</button>';
     document.body.appendChild(dock);
 
     var sfxBtn = dock.querySelector('#cySfxToggle');
@@ -1067,13 +1034,8 @@
       sfxOn = !sfxOn;
       try { localStorage.setItem('chein_sfx', sfxOn ? '1' : '0'); } catch (e) {}
       sfxBtn.setAttribute('aria-pressed', String(sfxOn));
-      sfxBtn.textContent = 'SFX:' + (sfxOn ? 'ON' : 'OFF');
-      if (sfxOn) {
-        window.cyPlayTick('success');
-        window.cyToast('已开启界面触感微音效');
-      } else {
-        window.cyToast('已关闭界面微音效');
-      }
+      sfxBtn.textContent = sfxLabel();
+      if (sfxOn) window.cyPlayTick('success');
     }
     sfxBtn.addEventListener('click', toggleSfx);
     dock.querySelector('#cyDockCmd').addEventListener('click', openCmdK);
