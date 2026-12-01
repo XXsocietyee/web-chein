@@ -190,31 +190,8 @@ html:not(.js) #boot { display: none; }
 .street__line { font-size: clamp(32px, 5.2vw, 78px); font-weight: 500; line-height: 1.16; letter-spacing: 0.01em; }
 .street__sub { margin-top: clamp(16px, 2.4vh, 28px); font-size: clamp(14px, 1.1vw, 17px); color: rgba(241, 237, 228, 0.72); }
 
-/* ── 2 怎么玩 ─────────────────────────────── */
-.s-how { height: 330vh; }
-.how__stick {
-  position: sticky; top: 0; height: 100vh; height: 100svh;
-  display: flex; flex-direction: column; justify-content: center;
-}
-.how__stick h2 { margin-bottom: clamp(18px, 4vh, 40px); }
-.how__steps { max-width: 30em; display: grid; gap: clamp(18px, 3.6vh, 34px); }
-.how__steps li {
-  display: grid; grid-template-columns: 52px 1fr; column-gap: 8px;
-  opacity: 0.26; transition: opacity 0.5s var(--ease);
-}
-.how__steps li.is-on { opacity: 1; }
-.how__n {
-  grid-row: span 2; font-size: 30px; font-weight: 300; line-height: 1.1; font-variant-numeric: tabular-nums;
-  color: var(--fog); transition: color 0.5s;
-}
-.how__steps li.is-on .how__n { color: var(--signal); }
-.how__steps h3 { font-size: clamp(18px, 1.6vw, 24px); font-weight: 500; line-height: 1.3; }
+/* ── 2 怎么玩：钉在屏幕上的多伦路影片，三步叠在上面（样式在本文件靠后的“多伦路影片”一节）─────────────────────────────── */
 .how__stick, .signal__box { text-shadow: 0 1px 18px rgba(4, 6, 11, 0.9); }
-.how__steps p { grid-column: 2; margin-top: 4px; color: rgba(241, 237, 228, 0.74); font-size: 14px; line-height: 1.8; }
-.how__meta {
-  max-width: 30em; margin-top: clamp(20px, 4vh, 40px); padding-top: 16px;
-  border-top: 1px solid var(--rule); font-size: 14px; color: var(--fog);
-}
 
 /* ── 3 调频 ─────────────────────────────── */
 .s-signal { min-height: 112vh; display: flex; align-items: center; }
@@ -394,8 +371,6 @@ html:not(.js) #boot { display: none; }
 .dots a.is-on i { width: 22px; background: var(--lamp); }
 .dots:hover span, .dots a:focus-visible span { opacity: 1; transform: none; }
 .dots a.is-on span { color: var(--paper); }
-.how__torch { max-width: 30em; margin-top: 8px; font-size: 13px; color: var(--signal); opacity: 0.8; }
-@media (hover: none) { .how__torch { display: none; } }
 @media (max-width: 900px) { .dots { display: none; } }
 
 /* ── 窄屏 ─────────────────────────────── */
@@ -496,25 +471,12 @@ html.lenis { scroll-behavior: auto !important; }
 .geo { position: absolute; left: 0; top: 0; opacity: 0; padding: 4px 10px 5px; font-size: 12px; letter-spacing: 0.08em; white-space: nowrap; color: #0a0a0a; background: rgba(242, 239, 232, 0.92); border-radius: 3px; will-change: transform, opacity; }
 .geo::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 26px; background: rgba(242, 239, 232, 0.8); }
 
-/* ── 第十八轮：漂浮的故事卡片、飞进去的那扇窗、地球取代平面的城市图 ─────────────────────────────── */
-.fcards { position: fixed; inset: 0; z-index: 1; opacity: 0; visibility: hidden; transform-origin: 70% 50%; perspective: 900px; }
-.fcards a { position: absolute; width: calc(150px * var(--s)); aspect-ratio: 3 / 4; margin: calc(-100px * var(--s)) 0 0 calc(-75px * var(--s)); z-index: var(--z); border-radius: 10px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(241, 237, 228, 0.18); filter: brightness(calc(0.55 + 0.45 * var(--s))) blur(calc((1.05px - 1px * var(--s)) * 3)); animation: fdrift 7s ease-in-out var(--d) infinite alternate; transition: filter 0.3s, transform 0.3s; }
-.fcards a:hover { filter: none; z-index: 20; }
-.fcards img { width: 100%; height: 100%; object-fit: cover; }
-.fcards span { position: absolute; left: 8px; right: 8px; bottom: 8px; font-family: var(--display); font-size: calc(13px * var(--s)); line-height: 1.25; text-shadow: 0 1px 10px #000; }
-@keyframes fdrift { from { transform: translate3d(0, -14px, 0) rotateY(-9deg) rotateX(3deg); } to { transform: translate3d(0, 16px, 0) rotateY(8deg) rotateX(-2deg); } }
-.win { position: fixed; inset: 0; z-index: 1; opacity: 0; visibility: hidden; overflow: hidden; background: #000; }
-.win canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* ── 第十八轮：地球取代平面的城市图 ─────────────────────────────── */
 .cities__map { display: none; }
 html.is-playing { overflow: hidden; }
-@media (max-width: 860px) { .fcards a { width: calc(110px * var(--s)); } }
 
-/* ── 第二十轮：城市换成开源的夜景曼哈顿（iframe，在画布下面）；宝箱放在调频那一屏 ─────────────────────────────── */
-.city3d { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; z-index: 0; opacity: 0; pointer-events: none; background: #050607; }
+/* ── 页脚的署名 ─────────────────────────────── */
 #world { transition: none; }
-/* 城市很亮（广告牌、橱窗），左侧压一层暗，文字才读得清 */
-.cityshade { position: fixed; inset: 0; z-index: 0; opacity: 0; pointer-events: none; background: linear-gradient(90deg, rgba(5, 6, 7, 0.86) 0%, rgba(5, 6, 7, 0.62) 30%, rgba(5, 6, 7, 0.12) 58%, rgba(5, 6, 7, 0) 72%), linear-gradient(0deg, rgba(5, 6, 7, 0.5) 0%, rgba(5, 6, 7, 0) 26%); }
-@media (max-width: 860px) { .cityshade { background: linear-gradient(0deg, rgba(5, 6, 7, 0.9) 0%, rgba(5, 6, 7, 0.55) 55%, rgba(5, 6, 7, 0.2) 100%); } }
 .ft__credit { margin-top: 28px; font-size: 12px; line-height: 1.6; color: var(--fog); opacity: 0.8; }
 .ft__credit a { text-decoration: underline; text-underline-offset: 3px; }
 .ft__credit a:hover { color: var(--paper); }
@@ -525,8 +487,7 @@ html.is-playing { overflow: hidden; }
 .cities__list li.is-hot { transform: translateX(8px); }
 .cities__list li.is-hot .cities__name { color: var(--signal); }
 
-/* ── AI 一屏（2026-11-28 重做）：没有自己的底色和画框，背后就是那条街。左边一个标题和四个名字，
-   路上的箭头、店门口的人、天气、分岔的路线都画在城里；贴在它们旁边的字在 .ailay 里，跟着镜头走。 ───── */
+/* ── AI 一屏：左边一个标题和四个名字，轮着亮 ─────────────────────────────── */
 .s-ai { min-height: 100vh; display: flex; align-items: center; padding-block: 15vh; }
 .ai__txt { width: min(340px, 100%); }
 .ai__eyebrow { margin: 0 0 16px; font-size: 13px; letter-spacing: 0.22em; color: var(--signal); }
@@ -540,69 +501,9 @@ html.is-playing { overflow: hidden; }
 .ai__list li.is-on b { color: var(--signal); }
 .ai__d { display: block; max-height: 0; overflow: hidden; opacity: 0; font-size: 14px; line-height: 1.65; color: rgba(241, 237, 228, 0.78); transition: max-height 0.5s var(--ease), opacity 0.4s, margin 0.5s var(--ease); }
 .ai__list li.is-on .ai__d { max-height: 3.4em; opacity: 1; margin-top: 5px; }
-.ai__chips { display: flex; gap: 8px; margin: 26px 0 0 16px; opacity: 0.35; transition: opacity 0.4s; }
-.ai__txt[data-focus="weather"] .ai__chips, .ai__chips:hover { opacity: 1; }
-.ai__chips button { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; border: 0; background: rgba(241, 237, 228, 0.1); color: rgba(241, 237, 228, 0.8); cursor: pointer; transition: background 0.35s, color 0.35s, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
-.ai__chips svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.ai__chips button:hover { transform: scale(1.1); }
-.ai__chips button.is-on { background: var(--paper); color: #0a0a0a; }
-html.no-city .ai__chips { display: none; }
-.ailay { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0; visibility: hidden; }
-.ailay > * { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity 0.5s; will-change: transform; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.8); }
-.ailay > .is-on { opacity: 1; }
-.ailay__tag { display: flex; align-items: baseline; gap: 9px; padding-left: 16px; white-space: nowrap; font-size: 12px; letter-spacing: 0.16em; color: var(--signal); }
-.ailay__tag::before { content: ""; position: absolute; left: 0; top: 50%; width: 7px; height: 7px; margin-top: -4px; transform: rotate(45deg); background: currentColor; }
-.ailay__tag b { font-weight: 500; }
-.ailay__tag em { font-style: normal; font-size: 18px; letter-spacing: 0.04em; color: var(--paper); font-variant-numeric: tabular-nums; }
-.ailay__node { color: var(--lamp); }
-.ailay__say { width: 250px; padding: 0 0 14px 16px; }
-.ailay__say::before { content: ""; position: absolute; left: 0; top: 2px; bottom: 0; width: 1px; background: linear-gradient(180deg, #4fd6a8, rgba(79, 214, 168, 0)); }
-.ailay__who { display: block; font-size: 11px; letter-spacing: 0.2em; color: #4fd6a8; }
-.ailay__say p { margin: 7px 0 0; min-height: 3em; font-size: 17px; line-height: 1.5; color: var(--paper); }
-.ailay__say p::after { content: ""; display: inline-block; width: 7px; height: 1em; margin-left: 3px; vertical-align: -0.15em; background: #4fd6a8; animation: ai-caret 0.9s steps(2) infinite; }
-@keyframes ai-caret { 50% { opacity: 0; } }
-.citydim { position: fixed; inset: 0; z-index: 0; opacity: 0; pointer-events: none; background: #050607; }
 @media (max-width: 860px) { .ai__txt { width: 100%; } }
-@media (prefers-reduced-motion: reduce) { .ailay__say p::after { animation: none; } }
 
-/* ── “选一个故事”：城市上空的任务标记（2026-11-28，代替原来那些发虚的卡片）─────────────────────── */
-.quests { position: fixed; inset: 0; z-index: 1; opacity: 0; visibility: hidden; }
-.q { position: absolute; display: block; color: var(--paper); text-decoration: none; will-change: transform; }
-.q > * { opacity: 0; transition: opacity 0.5s var(--ease) var(--d), transform 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) var(--d); }
-.quests.is-in .q > * { opacity: 1; }
-/* 钉在城里的那个点：一个菱形，外面一圈慢慢放大的波 */
-.q__pin { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; background: var(--lamp); transform: rotate(45deg) scale(0); }
-.quests.is-in .q__pin { transform: rotate(45deg) scale(calc(0.7 + 0.3 * var(--s))); }
-.q__pin::after { content: ""; position: absolute; inset: -7px; border: 1px solid var(--lamp); opacity: 0; animation: q-ping 2.4s ease-out infinite; animation-delay: var(--d); }
-@keyframes q-ping { 0% { transform: scale(0.5); opacity: 0.9; } 100% { transform: scale(2.4); opacity: 0; } }
-/* 引线：从点斜着往上，再横过去 */
-.q__line { position: absolute; left: 0; bottom: 0; width: 74px; height: 38px; border-bottom: 0; background: linear-gradient(var(--paper), var(--paper)) left 28px top 0 / 46px 1px no-repeat; transform-origin: 0 100%; }
-.q__line::before { content: ""; position: absolute; left: 0; bottom: 0; width: 47px; height: 1px; background: var(--paper); transform-origin: 0 50%; transform: rotate(-53.6deg); opacity: 0.8; }
-.q--left .q__line { left: auto; right: 0; transform: scaleX(-1); transform-origin: 100% 100%; }
-.q__tag { position: absolute; left: 80px; bottom: 24px; white-space: nowrap; display: grid; gap: 2px; transform: translateX(-8px); }
-.quests.is-in .q__tag { transform: none; }
-.q--left .q__tag { left: auto; right: 80px; text-align: right; }
-.q__tag b { font-weight: 500; font-size: calc(12px + 3px * var(--s)); letter-spacing: 0.06em; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9), 0 0 2px #000; }
-.q__tag em { font-style: normal; font-size: 11px; letter-spacing: 0.08em; color: rgba(241, 237, 228, 0.72); font-variant-numeric: tabular-nums; text-shadow: 0 1px 8px #000; }
-.q__tag u { text-decoration: none; font-size: 12px; letter-spacing: 0.12em; color: var(--lamp); max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.4s var(--ease), opacity 0.3s; }
-/* 轮到的那一个：四个角被框住，名字变亮，出现“接受” */
-.q.is-hot { z-index: 3; }
-.q.is-hot .q__pin { background: var(--signal); }
-.q.is-hot .q__pin::before { content: ""; position: absolute; inset: -14px; background:
-  linear-gradient(var(--signal), var(--signal)) 0 0 / 8px 1.5px no-repeat, linear-gradient(var(--signal), var(--signal)) 0 0 / 1.5px 8px no-repeat,
-  linear-gradient(var(--signal), var(--signal)) 100% 100% / 8px 1.5px no-repeat, linear-gradient(var(--signal), var(--signal)) 100% 100% / 1.5px 8px no-repeat,
-  linear-gradient(var(--signal), var(--signal)) 100% 0 / 8px 1.5px no-repeat, linear-gradient(var(--signal), var(--signal)) 100% 0 / 1.5px 8px no-repeat,
-  linear-gradient(var(--signal), var(--signal)) 0 100% / 8px 1.5px no-repeat, linear-gradient(var(--signal), var(--signal)) 0 100% / 1.5px 8px no-repeat; animation: q-lock 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
-@keyframes q-lock { from { inset: -30px; opacity: 0; } to { inset: -14px; opacity: 1; } }
-.q.is-hot .q__tag b { color: var(--signal); }
-.q.is-hot .q__tag u { max-height: 20px; opacity: 1; }
-.q:not(.is-hot) .q__tag em { opacity: 0.75; }
-@media (max-width: 860px) { .q:nth-child(n + 6) { display: none; } .q__tag b { font-size: 12px; } }
-@media (prefers-reduced-motion: reduce) { .q__pin::after { animation: none; } }
-.ailay__nav { padding: 0 0 14px; }
-.ailay__nav::before { left: 50%; top: auto; bottom: 0; margin: 0 0 0 -3px; }
-
-/* ── 首页 1130：首屏、怎么玩的三张图、城市、轻量模式（只有 index.html 用到这些类）─────────────────────────────── */
+/* ── 首页 1130：首屏、城市、轻量模式（只有 index.html 用到这些类）─────────────────────────────── */
 /* 开场那行字只留给读屏 */
 .boot__line { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); bottom: 0; }
 /* 圆环：能拖，光标说话；提示文字拿掉了 */
@@ -618,41 +519,64 @@ html.no-city .ai__chips { display: none; }
 /* 调频的杂音用系统等宽字：这些符号不在站点字体子集里，否则会把 0.9 MB 的整套字体拉下来 */
 .tuner__text .x { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 
-/* 怎么玩：左边三步，右边跟着换的三张真图 */
-.how__stick { flex-direction: row; align-items: center; justify-content: space-between; gap: clamp(24px, 6vw, 96px); }
-.how__txt { flex: 0 1 30em; min-width: 0; }
-.how__media { position: relative; flex: 0 0 auto; width: min(27vw, 46vh, 400px); aspect-ratio: 3 / 4; margin-right: clamp(0px, 5vw, 80px); }
-.how__card {
-  position: absolute; inset: 0; margin: 0; overflow: hidden; border-radius: 18px;
-  background: var(--ink); box-shadow: 0 0 0 1px rgba(241, 237, 228, 0.14), 0 30px 80px rgba(0, 0, 0, 0.55);
-  opacity: 0; transform: translate3d(0, 28px, 0) rotate(2.4deg) scale(0.95);
-  transition: opacity 0.6s var(--ease), transform 0.9s var(--ease);
+/* ── 多伦路影片（2026-12-01）：“怎么玩”这一段钉在屏幕上约两屏半，画布铺满，跟着滚动播；
+   三步叠在画面左下角，一次只亮一步，各占三分之一；片尾出现这条路线的链接。
+   省流量、减少动效（html.film-still）和没有脚本时：不钉住、不播，只有一帧画面，三步全部列出来 ───── */
+.s-how { height: 360vh; padding-inline: 0; }
+.how__stick {
+  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 96px var(--pad) clamp(40px, 9vh, 96px);
 }
-.how__card.is-on { opacity: 1; transform: none; }
-.how__card img { width: 100%; height: 100%; object-fit: cover; }
-.how__card--app { inset: 0 13%; border-radius: 28px; }
-.how__card--app img { object-position: 50% 0; }
-
-.how__steps li { opacity: 0.5; }
-.how__steps li.is-on { opacity: 1; }
+.film { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; opacity: 0; }
+noscript .film { opacity: 1; }
+html:not(.js) canvas.film { display: none; }
+/* 画面的上沿淡进页面的底色里：这一段滚进来时没有一条硬边，顶栏也压得住 */
+.how__stick::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 24%; z-index: 1; pointer-events: none; background: linear-gradient(180deg, #050607 0%, rgba(5, 6, 7, 0.72) 34%, rgba(5, 6, 7, 0) 100%); }
+/* 字压在画面上：左下角压暗一块，白线不抢字 */
+.how__stick::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(0deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.62) 24%, rgba(0, 0, 0, 0) 52%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 46%);
+}
+.how__txt { position: relative; z-index: 1; width: min(100%, 34em); }
+.how__stick h2 { font-family: var(--font); font-size: 15px; font-weight: 500; letter-spacing: 0.08em; color: rgba(241, 237, 228, 0.72); margin-bottom: clamp(10px, 1.8vh, 18px); }
+.how__steps { display: grid; }
+.how__steps li {
+  grid-area: 1 / 1; display: grid; grid-template-columns: auto 1fr; column-gap: 18px; align-content: start; align-items: baseline;
+  opacity: 0; visibility: hidden; transform: translate3d(0, 14px, 0);
+  transition: opacity 0.45s var(--ease), transform 0.7s var(--ease), visibility 0s linear 0.45s;
+}
+.how__steps li.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: 0.12s, 0.12s, 0s; }
+.how__n { font-size: clamp(26px, 3.3vw, 46px); font-weight: 300; line-height: 1.18; font-variant-numeric: tabular-nums; color: var(--signal); }
+.how__steps h3 { font-family: var(--display); font-size: clamp(26px, 3.3vw, 46px); font-weight: 600; line-height: 1.18; text-wrap: balance; }
+.how__steps p { grid-column: 2; margin-top: 10px; min-height: 1.8em; color: rgba(241, 237, 228, 0.8); font-size: 15px; line-height: 1.8; }
+.film__end { margin-top: clamp(16px, 3vh, 28px); gap: 10px; text-shadow: none; opacity: 0; visibility: hidden; transition: opacity 0.5s var(--ease), visibility 0s linear 0.5s, background-color 0.2s, transform 0.25s var(--ease); }
+.film__end.is-on { opacity: 1; visibility: visible; transition-delay: 0s; }
+.film__end b { font-weight: 500; }
+.film__end span { opacity: 0.62; }
 .how__snap { position: absolute; left: 0; width: 1px; height: 0; pointer-events: none; }
+
+.film-still .s-how, html:not(.js) .s-how { height: auto; }
+.film-still .how__stick, html:not(.js) .how__stick { position: relative; height: auto; min-height: 100vh; min-height: 100svh; }
+.film-still .how__stick::after, html:not(.js) .how__stick::after { background: linear-gradient(0deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.7) 45%, rgba(0, 0, 0, 0.1) 80%), linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 46%); }
+.film-still .how__steps, html:not(.js) .how__steps { gap: clamp(14px, 2.6vh, 24px); }
+.film-still .how__steps li, html:not(.js) .how__steps li { grid-area: auto; opacity: 1; visibility: visible; transform: none; transition: none; }
+.film-still .how__steps h3, .film-still .how__n, html:not(.js) .how__steps h3, html:not(.js) .how__n { font-size: clamp(20px, 2vw, 28px); }
+.film-still .how__steps p, html:not(.js) .how__steps p { margin-top: 4px; min-height: 0; }
+.film-still .how__steps p:empty, html:not(.js) .how__steps p:empty { display: none; }
+.film-still .film__end, html:not(.js) .film__end { opacity: 1; visibility: visible; }
 
 /* 城市：只有名字和路线数 */
 .cities__list li { grid-template-columns: 1fr auto; }
 .cities__count { font-variant-numeric: tabular-nums; }
 
 @media (max-width: 760px) {
-  .how__stick { flex-direction: column; align-items: stretch; justify-content: center; gap: clamp(14px, 2.6svh, 24px); padding-top: 64px; }
-  .how__txt { display: contents; }
-  .how__stick h2 { order: 0; margin-bottom: 0; }
-  .how__media { order: 1; width: 100%; height: min(32svh, 280px); aspect-ratio: auto; margin: 0; }
-  .how__steps { order: 2; gap: clamp(10px, 2svh, 18px); }
-  .how__steps li { grid-template-columns: 40px 1fr; }
-  .how__n { font-size: 26px; }
-  .how__card { border-radius: 14px; transform: translate3d(0, 16px, 0) scale(0.97); }
-  .how__card--app { inset: 0; border-radius: 14px; }
-  .how__card--app img { object-position: 50% 46%; }
-  .quests { display: none; }          /* 手机上这一屏放不下照片再加一层任务标记 */
+  .how__stick { padding-top: 72px; padding-bottom: clamp(28px, 6svh, 56px); }
+  .how__stick::after { background: linear-gradient(0deg, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.74) 30%, rgba(0, 0, 0, 0) 62%); }
+  .how__steps li { column-gap: 12px; }
+  .how__steps p { min-height: 3.6em; }
   /* 没有 WebGL 或省流量：三张封面排在标题和按钮之间 */
   .no-webgl .hero__fallback { position: static; order: 1; width: 100%; gap: 10px; margin-block: auto; }
   .no-webgl .hero__foot { order: 2; }
