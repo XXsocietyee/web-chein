@@ -39,7 +39,7 @@
 .script-cases-head h2 {
   margin: 0;
   color: #fff;
-  font-family: "Instrument Serif", serif;
+  font-family: "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
   font-size: clamp(54px, 7vw, 124px);
   font-weight: 400;
   line-height: .9;
@@ -145,7 +145,7 @@
 .script-case-card h3 {
   margin: 0 0 18px;
   color: #fff;
-  font-family: "Instrument Serif", serif;
+  font-family: "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
   font-size: clamp(64px, 9vw, 138px);
   font-weight: 400;
   line-height: .82;
@@ -210,7 +210,7 @@
   display: none;
   background: #fff;
   color: #1a1a1a;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
 }
 
 .script-reader.open { display: block; }
@@ -339,7 +339,7 @@ body.script-reader-open { overflow: hidden !important; }
 .reader-index-title {
   margin: 0;
   color: #1a1a1a;
-  font-family: "Instrument Serif", serif;
+  font-family: "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
   font-size: clamp(48px, 6vw, 80px);
   font-weight: 400;
   line-height: .88;

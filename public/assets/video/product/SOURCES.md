@@ -1,6 +1,6 @@
 # Product clips (silent loops)
 
-8-second silent excerpts from 城瘾's own finished product films (上海城瘾科技有限公司, 2026-10; project folder `chein-video-production`).
+8-second silent excerpts (1920 px, H.264 ≤3.5 Mbit/s) from 城瘾's own finished product films (上海城瘾科技有限公司, 2026-10; project folder `chein-video-production`).
 `*-en` are cut from the English masters (`最终英文/`), `*-zh` from the Chinese masters (`06-最终中文/`), at the same moment.
 Footage in those films is Pexels / Mixkit stock (licences allow use inside edited productions; the clips are not offered as stock).
 Audio is removed: some films used temporary music or internal-review voices.

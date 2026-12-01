@@ -21,7 +21,7 @@
       if(c.contains('save-data')||m('(max-width: 860px)')||m('(prefers-reduced-motion: reduce)'))c.add('is-lite','is-ready','is-booted');
       setTimeout(function(){c.add('is-ready')},9000)})()
   </script>
-  <!-- 首页正文只用字体子集（见 src/home/home.css 末尾）。写在这里是因为脚本可能在 home.css 到之前就量版面，那一刻只有 fonts.css 生效，会去下载整套字体 -->
+  <!-- 首页只用字体子集（HarmonyOS Sans SC 三个字重，见 src/home/home.css 里的 “Chein Home”）。写在这里是因为脚本可能在 home.css 到之前就量版面，那一刻只有 fonts.css 生效，会去下载整套字体 -->
   <style>html.home,html.home body,html.home button,html.home input,html.home textarea,html.home select{font-family:"Chein Home","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}</style>
   <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <link rel="stylesheet" href="/src/home/home.css" />

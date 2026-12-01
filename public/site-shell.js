@@ -130,13 +130,8 @@
 
     var header = document.createElement('header');
     header.className = 'cy-header';
-    var showBack = path !== '/' && path !== '/index.html';
-    var backHtml = showBack
-      ? '<button type="button" class="cy-header__back" id="cyHeaderBack" aria-label="返回上一页">← 返回</button>'
-      : '';
     header.innerHTML =
       '<a class="cy-header__logo" href="/" aria-label="城瘾首页"><img src="/assets/logo-header.png" width="41" height="36" alt="城瘾"></a>' +
-      backHtml +
       '<button class="cy-burger" aria-label="菜单" aria-expanded="false" aria-controls="cyNav">' +
         '<span></span><span></span><span></span></button>' +
       '<nav class="cy-nav" id="cyNav" aria-label="主导航">' + links + mobileAuth + langButton('cy-nav-mobile-lang') + '</nav>' +
@@ -147,17 +142,6 @@
         location.reload();
       });
     });
-    var backBtn = header.querySelector('#cyHeaderBack');
-    if (backBtn) {
-      backBtn.addEventListener('click', function () {
-        if (history.length > 1 && document.referrer && document.referrer.indexOf(location.origin) === 0) {
-          history.back();
-        } else {
-          location.href = '/';
-        }
-      });
-    }
-
     var burger = header.querySelector('.cy-burger');
     var nav = header.querySelector('.cy-nav');
     burger.addEventListener('click', function () {

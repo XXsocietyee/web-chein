@@ -188,16 +188,11 @@
 .pg-video .pg-row h2 { font-size: clamp(30px, 4vw, 60px); line-height: 1.12; }
 .pg-video .pg-row--pr .pg-txt, .pg-video .pg-row--ptr .pg-txt { flex-basis: 560px; max-width: 560px; }
 
-/* ── 第二十轮：构建页不再用和文字无关的视频。底是一块很暗的、慢慢呼吸的光，每一段后面压一个很大的序号 ── */
+/* ── 第二十轮：构建页不再用和文字无关的视频。底是一块很暗的、慢慢呼吸的光 ── */
 .pg-quiet .pg-bgv { background:
   radial-gradient(60vw 50vh at 82% 12%, rgba(255, 90, 54, 0.10), transparent 70%),
   radial-gradient(50vw 60vh at 8% 88%, rgba(255, 200, 87, 0.07), transparent 70%), #050607; animation: breathe 14s ease-in-out infinite alternate; }
-.pg-quiet .pg-bgv::after { background: repeating-linear-gradient(90deg, rgba(242, 239, 232, 0.035) 0 1px, transparent 1px calc(100% / 12)); }
 @keyframes breathe { from { filter: brightness(0.85); } to { filter: brightness(1.2); } }
-.pg-quiet .pg-row { position: relative; overflow: hidden; }
-.pg-quiet .pg-row::before { content: attr(data-no); position: absolute; right: var(--pad); top: 50%; transform: translateY(-50%); font-family: var(--display); font-weight: 600; font-size: clamp(180px, 30vw, 460px); line-height: 0.8; color: rgba(242, 239, 232, 0.04); pointer-events: none; z-index: -1; }
-.pg-quiet .pg-row--ptr::before { right: auto; left: var(--pad); }
-.pg-quiet .pg-row--wide::before { right: 50%; transform: translate(50%, -50%); }
 .pg-quiet .pg-row { border-top: 1px solid rgba(242, 239, 232, 0.07); }
 @media (prefers-reduced-motion: reduce) { .pg-quiet .pg-bgv { animation: none; } }
 
@@ -208,8 +203,6 @@
 .pg-vid--wide { flex: none; width: min(1080px, 100%); max-width: none; aspect-ratio: 21 / 9; margin-top: clamp(36px, 6vh, 64px); }
 .pg-row--ptr { justify-content: space-between; gap: clamp(28px, 5vw, 88px); }
 .pg-video .pg-row--pr .pg-txt, .pg-video .pg-row--ptr .pg-txt { flex: 0 1 460px; max-width: 460px; }
-/* 段落上的大号数字去掉了，回到原来的版式 */
-.pg-quiet .pg-row::before, .pg-quiet .pg-row::after { content: none !important; }
 @media (max-width: 860px) { .pg-vid, .pg-vid--wide { flex: none; width: 100%; max-width: none; aspect-ratio: 16 / 10; margin-top: 24px; } .pg-row--ptr .pg-vid { order: 2; } }
 
 /* ── 构建页 AI 一段：一个 3D 转台（.aicast），角色可以换人、换颜色；控件只有箭头、色块和两个图标 ─────────── */
@@ -253,8 +246,6 @@
 .pg-facts svg { border: 0; padding: 0; width: 22px; height: 22px; border-radius: 0; }
 .aicast__nav, .aicast__tg button { border-color: transparent !important; }
 
-/* 构建页的背景动起来：一段夜里车流的俯拍跟着滚动走（.pg-bgv 里的画布），压得很暗，字还是最前面 */
-.pg-quiet .pg-bgv canvas { opacity: 1; filter: brightness(0.34) saturate(0.6) contrast(1.1); }
 
 /* ── 2026-11-30：合作页收紧。入口只有一行字；联系一段是小程序码 + 企业公示 ───────────────── */
 .pg-doors strong { margin-top: 0; font-size: clamp(18px, 1.7vw, 22px); }
@@ -293,3 +284,38 @@
   .pg-film video { object-position: 38% 50%; }
   .pg-film::after { background: linear-gradient(180deg, rgba(5, 6, 7, 0.82) 0%, rgba(5, 6, 7, 0.35) 34%, rgba(5, 6, 7, 0.25) 50%, rgba(5, 6, 7, 0.88) 78%, #050607 100%); }
 }
+
+/* ── 2026-12-01：每一段有自己的底（构建、合作两页）。往下滚的时候，底色在近黑 / 暖炭灰 / 冷墨蓝之间换，
+   每段一两块很大的柔光，颜色取自这一段的产品片；通栏的两段用那段片子的封面，糊掉、压暗（public/assets/bg/，
+   scripts/gen-section-bg.py 生成）。段与段之间一条细线。字在最暗的一层上，正文对比度都在 7:1 以上。 ── */
+.pg-video { --bg-black: #050607; --bg-warm: #16110d; --bg-ink: #0a121f; }
+.pg-quiet .pg-bgv::after { background: none; }
+.pg-video :is(.pg-row, .pg-two, .pg-end) { position: relative; isolation: isolate; border-top: 1px solid rgba(241, 237, 228, 0.09); }
+.pg-video :is(.pg-row, .pg-two, .pg-end)::before { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none; background: var(--sec-bg, var(--bg-black)); }
+.pg-video .pg-end::before { inset: 0 calc(var(--pad) * -1); }
+.pg-video .pg-end { border-top: 0; }
+.pg-video .pg-end::after { content: ""; position: absolute; top: 0; left: calc(var(--pad) * -1); right: calc(var(--pad) * -1); height: 1px; background: rgba(241, 237, 228, 0.09); }
+/* 模糊剧照那一层：上下两头收进这一段的底色里，中间透出片子的颜色 */
+.pg-video .pg-row[data-still]::before { background:
+  linear-gradient(180deg, var(--still-tint) 0%, var(--still-veil) 30%, var(--still-veil) 70%, var(--still-tint) 100%),
+  var(--still) center / cover no-repeat, var(--still-tint); }
+.pg-video .ft { background: #050607; border-top: 1px solid rgba(241, 237, 228, 0.09); }
+
+/* 构建 */
+#how { --sec-bg: radial-gradient(64vw 78vh at 86% 34%, rgba(255, 200, 87, 0.15), transparent 68%), radial-gradient(46vw 60vh at 0% 100%, rgba(255, 90, 54, 0.09), transparent 70%), var(--bg-warm); }
+#ai { --still: url("/assets/bg/collect.jpg"); --still-tint: #070a12; --still-veil: rgba(7, 10, 18, 0.78); }
+#games { --sec-bg: radial-gradient(60vw 80vh at 14% 44%, rgba(132, 164, 255, 0.17), transparent 68%), radial-gradient(40vw 50vh at 100% 0%, rgba(79, 214, 168, 0.06), transparent 70%), var(--bg-ink); }
+.pg-video #merchant { --sec-bg: radial-gradient(56vw 76vh at 84% 50%, rgba(79, 214, 168, 0.10), transparent 68%), radial-gradient(44vw 56vh at 6% 10%, rgba(255, 200, 87, 0.08), transparent 70%), var(--bg-black); }
+#labs { --still: url("/assets/bg/library.jpg"); --still-tint: #120c0a; --still-veil: rgba(18, 12, 10, 0.72); }
+.pg-video .pg-end { --sec-bg: radial-gradient(70vw 90% at 50% 120%, rgba(255, 90, 54, 0.16), transparent 70%), var(--bg-warm); }
+/* 合作 */
+.pg-about #creators { --sec-bg: radial-gradient(60vw 80vh at 84% 46%, rgba(255, 200, 87, 0.12), transparent 68%), radial-gradient(40vw 50vh at 0% 0%, rgba(132, 164, 255, 0.08), transparent 70%), var(--bg-ink); }
+.pg-about #merchants { --still: url("/assets/bg/merchant.jpg"); --still-tint: #100d08; --still-veil: rgba(16, 13, 8, 0.66); }
+.pg-about #clubs { --sec-bg: radial-gradient(60vw 80vh at 84% 50%, rgba(232, 131, 111, 0.17), transparent 68%), radial-gradient(40vw 56vh at 4% 96%, rgba(255, 200, 87, 0.06), transparent 70%), var(--bg-black); }
+.pg-about #contact { --sec-bg: radial-gradient(50vw 100% at 0% 0%, rgba(255, 200, 87, 0.08), transparent 70%), var(--bg-warm); }
+.pg-about #company { --sec-bg: radial-gradient(54vw 100% at 100% 100%, rgba(132, 164, 255, 0.10), transparent 70%), var(--bg-ink); }
+
+/* ── 2026-12-01：字重。标题 Bold；入口、要点这些小标题 Medium；压在暗底上的正文从 Regular 提到 Medium ── */
+.pg-title, .en .pg-title, .pg-row h2, .pg-end h2, .pg-two h2, .pg-card h2, .pg-band b { font-weight: 700; }
+.pg-doors strong, .pg-qr strong, .pg-link, .pg-cities a, .pg-facts dt { font-weight: 500; }
+.pg-lead, .pg-one, .pg-row p, .pg-facts li, .pg-two > div > p, .pg-qr p { font-weight: 500; }
