@@ -267,7 +267,7 @@ def build():
   <div class="pg-bgv" aria-hidden="true"></div>
 {header('build')}
 
-  <main class="pg pg--signal" data-clip="traffic">
+  <main class="pg pg--signal">
     <section class="pg-hero">
       <h1 class="pg-title" aria-label="让每一条街道，成为可以参与的故事" data-en-label="Make every street a story you can take part in">
         <span aria-hidden="true" data-en="Make every street">让每一条街道</span>

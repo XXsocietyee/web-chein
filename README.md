@@ -47,7 +47,6 @@ Third-party material keeps its own licence. The details are next to the files:
 - 3D city: [manhattan-free-roam](https://github.com/huangserva/manhattan-free-roam) (MIT code, ODbL map data, CC BY 4.0 Tripo models) — `public/city/SOURCES.md`
 - Maps: © OpenStreetMap contributors (ODbL); tiles from OpenFreeMap
 - Stop photos: Wikimedia Commons, credited per photo — `public/assets/stops/CREDITS.md`
-- 合作 skyline photo: Alexkom000, CC BY 4.0 — `public/assets/sky/SOURCES.md`
 - Characters: Quaternius, CC0 — `public/assets/chars/SOURCES.md`
 - Video: `public/assets/video/SOURCES.md`, `public/assets/scrub/SOURCES.md`
 - Fonts: Glow Sans SC, Bodoni Moda, Inter (SIL OFL), HarmonyOS Sans SC — licences in `public/assets/fonts/`
