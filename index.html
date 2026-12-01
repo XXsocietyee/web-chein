@@ -16,10 +16,8 @@
   <meta property="og:url" content="https://chein.ink/" />
   <script>
     // 手机、省流量、减少动效：不放开场，标题和按钮第一帧就在；三维画面等页面空下来再接上（见 src/home/main.js）
-    // 省流量、减少动效（film-still）：多伦路的影片不跟着滚动播，只放一帧
     (function(){var d=document.documentElement,c=d.classList,n=navigator.connection||{},m=function(q){return window.matchMedia&&matchMedia(q).matches};
       c.add('js');if(n.saveData||/(^|-)2g$/.test(n.effectiveType||''))c.add('save-data');
-      if(c.contains('save-data')||m('(prefers-reduced-motion: reduce)'))c.add('film-still');
       if(c.contains('save-data')||m('(max-width: 860px)')||m('(prefers-reduced-motion: reduce)'))c.add('is-lite','is-ready','is-booted');
       setTimeout(function(){c.add('is-ready')},9000)})()
   </script>
@@ -31,7 +29,11 @@
 <body>
   <a class="skip" href="#stories">跳到城市主题列表</a>
 
-  <!-- 世界：圆环、星空和地球画在这块固定的画布上；多伦路的影片在“怎么玩”那一段自己的画布里 -->
+  <!-- 世界：整页只有这一块画布，所有文字都在它上面的 DOM 里 -->
+  <!-- 夜里的曼哈顿：开源项目 manhattan-free-roam（见 public/city/SOURCES.md），镜头由滚动来推 -->
+  <iframe class="city3d" id="city3d" title="" aria-hidden="true" tabindex="-1" loading="lazy"></iframe>
+  <div class="cityshade" id="cityshade" aria-hidden="true"></div>
+  <div class="citydim" id="citydim" aria-hidden="true"></div>
   <canvas id="world" aria-hidden="true"></canvas>
   <div class="veil" aria-hidden="true"></div>
 
@@ -72,6 +74,15 @@
     <a href="#go"><span>进城</span><i></i></a>
   </nav>
 
+  <!-- 故事卡片：选故事的时候漂在城市上空 -->
+  <div class="fcards" id="fcards" aria-hidden="true"></div>
+  <!-- AI 一屏：贴在城里那几样东西上的字（位置由城市画面算好传回来，见 src/home/ai.js） -->
+  <div class="ailay" id="ailay" aria-hidden="true">
+    <div class="ailay__tag ailay__nav"><b>下一站</b><em>120 m</em></div>
+    <div class="ailay__say"><span class="ailay__who">AI 店主</span><p id="aiSay"></p></div>
+    <div class="ailay__tag ailay__node"><b>剧情分支</b></div>
+  </div>
+
   <main>
     <!-- 0 圆环 -->
     <section class="s s-hero" id="hero" data-scene>
@@ -96,14 +107,11 @@
       <p class="street__sub">城瘾把它们写在真实的地点上，等你走过去。</p>
     </section>
 
-    <!-- 2 怎么玩：一段预先渲染好的多伦路（《多伦夜稿》那条路线），钉在屏幕上，跟着滚动一帧一帧播；三步各占三分之一，最后落在这条路线的链接上。
-         帧在 public/assets/film/duolun/（张数从 manifest.json 读），播放见 src/home/duolun.js -->
+    <!-- 2 怎么玩：沿着一条路线走三站 -->
     <section class="s s-how" id="how" data-scene>
-      <!-- 滚动停下来时页面会对齐到这两处（第二步、片尾）；第一步对齐在这一段的顶上 -->
-      <i class="how__snap" data-snap style="top:36%"></i><i class="how__snap" data-snap style="top:69%"></i>
+      <!-- 滚动停下来时页面会对齐到这两处（第二步、第三步）；第一步对齐在这一段的顶上 -->
+      <i class="how__snap" data-snap style="top:38%"></i><i class="how__snap" data-snap style="top:62%"></i>
       <div class="how__stick">
-        <canvas class="film" id="film" aria-hidden="true"></canvas>
-        <noscript><img class="film" src="/assets/film/duolun/0001.webp" width="1280" height="720" alt="" /></noscript>
         <div class="how__txt">
           <h2>怎么玩</h2>
           <ol class="how__steps" id="howSteps">
@@ -123,8 +131,9 @@
               <p>找到的线索，决定结局。</p>
             </li>
           </ol>
-          <a class="btn btn--lamp film__end" id="filmEnd" href="/topic.html?id=9914101"><b>《多伦夜稿》</b><span>上海 · 虹口 · 多伦路</span></a>
         </div>
+        <!-- 三张图都是真的：这条路线的封面、路线上的一站（照片来源见 public/assets/stops/CREDITS.md）、小程序里的收集册 -->
+        <div class="how__media" id="howMedia" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -161,7 +170,7 @@
       </div>
     </section>
 
-    <!-- 4 AI：四样轮着亮（src/home/ai.js） -->
+    <!-- 4 AI：还是那条街，镜头走到人行道上。路上的箭头、店门口的人、天气、分岔的路线都画在城里（public/city 的 chein.js） -->
     <section class="s s-ai" id="ai" data-scene>
       <div class="ai__txt">
         <h2>同一条街，<br />多一层故事</h2>
@@ -171,6 +180,7 @@
           <li data-k="weather"><b>实时天气</b><span class="ai__d">下雨、起雾、落雪，线索跟着变。</span></li>
           <li data-k="script"><b>分支剧本</b><span class="ai__d">你的选择，让路线分岔。</span></li>
         </ul>
+        <div class="ai__chips" id="aiChips"></div>
       </div>
     </section>
 
@@ -241,7 +251,7 @@
         </div>
       </nav>
     </div>
-    <p class="ft__credit">首页的多伦路影片由城瘾用 Blender 渲染；街道与建筑轮廓数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> 贡献者，ODbL。</p>
+    <p class="ft__credit">首页的 3D 城市基于开源项目 <a href="https://github.com/huangserva/manhattan-free-roam" target="_blank" rel="noopener noreferrer">manhattan-free-roam</a>（MIT）；模型由 Tripo 生成，CC BY 4.0；地图数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> 贡献者，ODbL。</p>
     <div class="ft__legal">
       <span>&copy; 2026 上海城瘾科技有限公司</span>
       <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">沪ICP备2026043558号-1</a>
