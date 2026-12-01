@@ -65,7 +65,7 @@ FOOTER = '''  <footer class="ft">
         </div>
         <div>
           <h3 data-en="Partner">合作</h3>
-          <a href="/build.html" data-en="How a theme is built">主题怎么做</a>
+          <a href="/build.html" data-en="Build">构建</a>
           <a href="/about.html" data-en="Partner">合作入口</a>
           <a href="/login.html?redirect=%2Fworkspace.html" data-en="Creator and merchant console">创作者与商家后台</a>
         </div>
@@ -208,7 +208,7 @@ BUILD_ROWS = [
 def build():
     rows = '\n\n'.join(row(*r) for r in BUILD_ROWS)
     return head('构建 · 城瘾', 'Build · Chein',
-                '一个城瘾主题怎么做出来：在地图上落点位，编成章节，写玩法，审核后发布。也讲玩法模组、模板库、门店接入和 IP 合作。', 'build.html') + f'''
+                '城瘾能给一个主题加什么：照片留言、玩法模组、模板库、门店接入和 IP 合作。', 'build.html') + f'''
 <body class="pg-video pg-quiet">
   <a class="skip" href="#how" data-en="Skip to the content">跳到正文</a>
   <div class="pg-bgv" aria-hidden="true"></div>
@@ -223,7 +223,7 @@ def build():
       <div class="pg-foot">
         <p class="pg-lead" data-en="Chein is a platform for games played on real streets. Creators write the routes, shops host the stops, clubs bring the group, and players walk it.">城瘾是一个实景游戏平台，游戏在真实的街道上进行。创作者写路线，商家提供地点，俱乐部带队，玩家去走。</p>
         <div class="pg-cta">
-          <a class="btn btn--lamp" href="#how" data-en="How a theme is built">主题怎么做</a>
+          <a class="btn btn--lamp" href="#how" data-en="What you can add">能加什么</a>
           <a class="btn btn--line" href="/topics.html" data-en="All themes">看全部主题</a>
         </div>
       </div>
@@ -303,7 +303,7 @@ def about():
         <p class="pg-lead" data-en="Write a theme, make your shop a stop on a route, or run a club.">写一个主题，让门店成为路线上的一站，或者带一支俱乐部。</p>
         <div class="pg-cta">
           <a class="btn btn--lamp" href="#creators" data-en="Ways to partner">合作入口</a>
-          <a class="btn btn--line" href="/build.html" data-en="How a theme is built">主题怎么做</a>
+          <a class="btn btn--line" href="/build.html" data-en="Build">构建</a>
         </div>
       </div>
     </section>
