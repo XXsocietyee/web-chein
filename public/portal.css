@@ -883,7 +883,8 @@ body.cy-portal .auth-foot { position: static; width: fit-content; max-width: 100
   body.cy-portal .auth-split { grid-template-columns: 1fr; padding: 92px 18px 110px; }
   body.cy-portal .auth-visual { display: none; }
   body.cy-portal .auth-box { padding: 26px 20px 22px; }
-  body.cy-portal .auth-foot { font-size: 12px; gap: 16px; padding: 10px 16px; }
+  body.cy-portal .auth-foot { font-size: 12px; gap: 8px 16px; padding: 10px 16px; white-space: normal; flex-wrap: wrap; text-align: center; }
+  body.cy-portal .auth-split > * { min-width: 0; }
 }
 
 /* ── 2026-11-27 第十九轮：登录之后。侧栏用人话、不要“控制台”腔；我的家是一个安静的首页，不是一排彩色方块 ── */
