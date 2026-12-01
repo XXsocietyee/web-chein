@@ -20,11 +20,9 @@
   <link rel="stylesheet" href="/src/home/home.css" />
   <link rel="stylesheet" href="/src/site/site.css" />
 </head>
-<body data-sky="1">
-  <a class="skip" href="#contact" data-en="Skip to the content">跳到正文</a>
-  <!-- 背景：悬在空中的城（src/site/skycity.js）。文字在哪一边，旁边就压暗一些 -->
-  <canvas id="sky" class="field" aria-hidden="true"></canvas>
-  <div class="sky-shade" aria-hidden="true"></div>
+<body class="pg-video pg-quiet pg-about">
+  <a class="skip" href="#creators" data-en="Skip to the content">跳到正文</a>
+  <div class="pg-bgv" aria-hidden="true"></div>
   <header class="hd" id="hd">
     <a class="hd__logo" href="/" aria-label="城瘾首页" data-en-label="Chein home">
       <img src="/assets/logo-header.png" width="41" height="36" alt="城瘾" />
@@ -43,41 +41,68 @@
   </header>
 
   <main class="pg">
-    <section class="pg-hero" data-shot="bund" data-side="left" data-dim="0">
-      <h1 class="pg-title" aria-label="把你的店和队伍接进这张地图" data-en-label="Connect your shop, your team and your story">
-        <span aria-hidden="true" data-en="Connect your shop,">把你的店和队伍</span>
-        <span aria-hidden="true" data-en="your team and your story">接进这张地图</span>
+    <!-- 第一屏：整幅的产品片（周末品牌片里的一段），上面压一层从左、从下来的暗色，标题才读得清 -->
+    <section class="pg-hero pg-hero--film">
+      <div class="pg-film" aria-hidden="true"><video muted loop playsinline preload="none" poster="/assets/video/product/weekend-zh.jpg" data-en-poster="/assets/video/product/weekend-en.jpg" aria-hidden="true" data-play><source src="/assets/video/product/weekend-zh.mp4" data-en-src="/assets/video/product/weekend-en.mp4" type="video/mp4" /></video></div>
+      <h1 class="pg-title" aria-label="把你的店和队伍接进这张地图" data-en-label="Put your shop and your crew on the map">
+        <span aria-hidden="true" data-en="Put your shop and">把你的店和队伍</span>
+        <span aria-hidden="true" data-en="your crew on the map">接进这张地图</span>
       </h1>
       <div class="pg-foot">
-        <p class="pg-lead" data-en="Write a theme, make your shop a stop on a route, or lead a club.">写一个主题，让门店成为路线上的一站，或者带一支俱乐部。</p>
+        <p class="pg-lead" data-en="Write a theme, make your shop a stop on a route, or run a club.">写一个主题，让门店成为路线上的一站，或者带一支俱乐部。</p>
         <div class="pg-cta">
-          <a class="btn btn--lamp" href="#contact" data-en="Ways in">合作入口</a>
+          <a class="btn btn--lamp" href="#creators" data-en="Ways to partner">合作入口</a>
           <a class="btn btn--line" href="/build.html" data-en="How a theme is built">主题怎么做</a>
         </div>
       </div>
     </section>
 
-    <section class="pg-two" id="contact" data-shot="street" data-side="center" data-dim="0.6">
-      <div class="rv">
-        <h2 data-en="Ways in">合作入口</h2>
-        <div class="pg-doors">
-          <a href="/login.html?redirect=%2Fworkspace.html"><strong data-en="Creators: publish a theme">创作者：发布主题</strong><i aria-hidden="true">→</i></a>
-          <a href="/merchant.html"><strong data-en="Businesses: join and run your shop">商家：入驻与店铺后台</strong><i aria-hidden="true">→</i></a>
-          <a href="/clubs.html"><strong data-en="Clubs and hosts">俱乐部与主理人</strong><i aria-hidden="true">→</i></a>
-          <a href="/support.html"><strong data-en="Support and complaints">客服与投诉</strong><i aria-hidden="true">→</i></a>
-        </div>
+    <section class="pg-row pg-row--pr" id="creators">
+      <div class="pg-txt rv">
+        <h2 data-en="Creators: write a theme">创作者：写一个主题</h2>
+        <p class="pg-one" data-en="Place stops on a real map, then write the story and puzzles chapter by chapter. Once it passes review, players can go walk it.">在真实地图上放点位，分章节写剧情和谜题。审核通过后，玩家就能去走。</p>
+        <a class="pg-link" href="/login.html?redirect=%2Fworkspace.html"><span data-en="Open the creator console">打开创作者工作台</span><i aria-hidden="true">→</i></a>
       </div>
-      <div class="rv">
-        <h2 data-en="Cities already open">已经开放的城市</h2>
-        <div class="pg-cities"><a href="/topics.html?city=上海" data-en="Shanghai">上海</a><a href="/topics.html?city=杭州" data-en="Hangzhou">杭州</a><a href="/topics.html?city=南京" data-en="Nanjing">南京</a><a href="/topics.html?city=天津" data-en="Tianjin">天津</a><a href="/topics.html?city=西安" data-en="Xi’an">西安</a><a href="/topics.html?city=厦门" data-en="Xiamen">厦门</a></div>
+      <figure class="pg-vid pg-vid--pr rv"><img src="/assets/video/product/create-zh.jpg" data-en-src="/assets/video/product/create-en.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="主题编辑器的一屏" data-en-alt="A screen from the theme editor" /></figure>
+    </section>
+
+    <section class="pg-row pg-row--ptr" id="merchants">
+      <figure class="pg-vid pg-vid--ptr rv"><video muted loop playsinline preload="none" poster="/assets/video/product/merchant-zh.jpg" data-en-poster="/assets/video/product/merchant-en.jpg" aria-label="咖啡馆里的盲猜游戏：尝一口，选答案，猜中的人上排行榜" data-en-label="A guessing game in a café: taste, pick an answer, and the right guess goes on the leaderboard" data-play><source src="/assets/video/product/merchant-zh.mp4" data-en-src="/assets/video/product/merchant-en.mp4" type="video/mp4" /></video></figure>
+      <div class="pg-txt rv">
+        <h2 data-en="Shops: become a stop on a route">商家：让店成为路线上的一站</h2>
+        <p class="pg-one" data-en="Once you join, your shop shows up on the map. You can add a game of your own, like a café guessing game where the right answer puts a player on the leaderboard.">入驻后，你的店出现在地图上。还可以给店配一个小游戏，比如咖啡馆里的盲猜，猜中的人上排行榜。</p>
+        <a class="pg-link" href="/merchant.html"><span data-en="Sign up your shop">商家入驻</span><i aria-hidden="true">→</i></a>
       </div>
     </section>
 
-    <section class="pg-two pg-two--contact" id="company" data-shot="river" data-side="center" data-dim="0.65">
+    <section class="pg-row pg-row--pr" id="clubs">
+      <div class="pg-txt rv">
+        <h2 data-en="Clubs: get a group out the door">俱乐部：带一队人出门</h2>
+        <p class="pg-one" data-en="Start a club, set up a free-explore session, and take your members out.">建一个俱乐部，发起自由探索，带成员出门。</p>
+        <a class="pg-link" href="/clubs.html"><span data-en="See the clubs">看俱乐部</span><i aria-hidden="true">→</i></a>
+      </div>
+      <figure class="pg-vid pg-vid--pr rv"><video muted loop playsinline preload="none" poster="/assets/video/product/club-zh.jpg" data-en-poster="/assets/video/product/club-en.jpg" aria-label="俱乐部列表：一张张俱乐部卡片，可以加入，也可以约下一场" data-en-label="The club list: club cards you can join and plan the next outing with" data-play><source src="/assets/video/product/club-zh.mp4" data-en-src="/assets/video/product/club-en.mp4" type="video/mp4" /></video></figure>
+    </section>
+
+    <section class="pg-two" id="contact">
+      <div class="rv">
+        <h2 data-en="Cities with themes today">现在有主题的城市</h2>
+        <div class="pg-cities"><a href="/topics.html?city=上海" data-en="Shanghai">上海</a><a href="/topics.html?city=杭州" data-en="Hangzhou">杭州</a><a href="/topics.html?city=南京" data-en="Nanjing">南京</a><a href="/topics.html?city=天津" data-en="Tianjin">天津</a><a href="/topics.html?city=西安" data-en="Xi’an">西安</a><a href="/topics.html?city=厦门" data-en="Xiamen">厦门</a></div>
+      </div>
+      <div class="rv">
+        <h2 data-en="Help">帮助</h2>
+        <div class="pg-doors">
+          <a href="/support.html"><strong data-en="Support and complaints">客服与投诉</strong><i aria-hidden="true">→</i></a>
+          <a href="/help.html"><strong data-en="Help and refund rules">帮助与退款规则</strong><i aria-hidden="true">→</i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="pg-two pg-two--contact" id="company">
       <div class="rv">
         <h2 data-en="Contact">联系</h2>
         <div class="pg-qr">
-          <img src="/assets/miniprogram-qr.png" width="168" height="168" alt="城瘾小程序二维码" data-en-alt="QR code of the Chein mini-program" />
+          <img src="/assets/miniprogram-qr.png" width="168" height="168" alt="城瘾小程序二维码" data-en-alt="QR code for the Chein mini-program" />
           <p data-en="Scan with WeChat to open the Chein mini-program.">微信扫码，打开城瘾小程序。</p>
         </div>
       </div>
@@ -86,7 +111,7 @@
           <div><dt data-en="Operator">运营主体</dt><dd>上海城瘾科技有限公司</dd></div>
           <div><dt data-en="Website">网站</dt><dd>chein.ink</dd></div>
           <div><dt data-en="ICP filing">ICP 备案号</dt><dd><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">沪ICP备2026043558号-1</a></dd></div>
-          <div><dt data-en="Telecom licence">增值电信业务许可</dt><dd data-en="ICP / EDI licence (application in progress)">ICP / EDI 经营许可证（申报中）</dd></div>
+          <div><dt data-en="Telecom license">增值电信业务许可</dt><dd data-en="ICP / EDI license (application in progress)">ICP / EDI 经营许可证（申报中）</dd></div>
         </dl>
       </div>
     </section>

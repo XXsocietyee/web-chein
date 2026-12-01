@@ -2,12 +2,13 @@
 // 想讲的是“虚拟和现实叠在一起”：
 //   · 人物是“正在被做出来的”：一道扫描线从脚往上走，线以下已经是实体，线以上还是白色线框
 //   · 一张沙盘：真实的街区（苏州河口到外滩，OpenStreetMap）画成细线的微缩模型，路线和站点是琥珀色
-//   · 背后是真实的外滩夜景照片（现实），桌上是它的线框（虚拟）
+//   · 背后不放城市照片：一间暗的影棚，雾和天气改它的颜色
 //   story（首页）：AI 角色（扫描成形 + 一圈“性格”刻度）、AI 向导（沙盘上带路的光点）、天气、剧本（分支在被改写）
 //   config（构建页）：转台上的角色可以换人、换颜色，每次换人重新扫描成形
-// 模型：Quaternius（CC0）；夜景：Poly Haven Shanghai Bund（CC0）。见 public/assets/chars/SOURCES.md。
+// 模型：Quaternius（CC0），见 public/assets/chars/SOURCES.md。环境反射用 three 自带的 RoomEnvironment。
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 
 const loader = new GLTFLoader(), cache = new Map()
 const load = (name) => { if (!cache.has(name)) cache.set(name, loader.loadAsync(`/assets/chars/${name}.glb`)); return cache.get(name) }
@@ -93,14 +94,11 @@ export async function mountAIStage(el, { mode = 'story', reduced = false } = {})
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(mode === 'story' ? 32 : 28, 1, 0.1, 120)
   const bg = new THREE.Color(0x05070a); scene.background = bg
   scene.fog = new THREE.Fog(bg, 30, 90)
-  // 光：冷白的主光，背后一道偏冷的轮廓光；反射来自那张真实的外滩夜景
+  // 光：冷白的主光，背后一道偏冷的轮廓光；反射来自一间中性的影棚（three 自带的 RoomEnvironment，不是哪座城市的照片）
   const hemi = new THREE.HemisphereLight(0xcfe0f2, 0x0c0a08, 0.35); scene.add(hemi)
   const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(3, 6, 5); scene.add(key)
   const rim = new THREE.DirectionalLight(0xbfd8ff, 1.6); rim.position.set(-5, 2, -6); scene.add(rim)
-  new THREE.TextureLoader().load('/assets/chars/bund-env.jpg', (t) => {
-    t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace
-    const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromEquirectangular(t).texture; scene.environmentIntensity = 0.7; t.dispose(); pm.dispose()
-  })
+  { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.45; pm.dispose() }
   const mixers = [], tick = []
   let T = 0
 
@@ -132,16 +130,7 @@ export async function mountAIStage(el, { mode = 'story', reduced = false } = {})
   const scanRing = new THREE.Mesh(new THREE.TorusGeometry(0.66, 0.006, 6, 96), new THREE.MeshBasicMaterial({ color: AMBER, transparent: true, opacity: 0, depthWrite: false })); scanRing.rotation.x = Math.PI / 2; scene.add(scanRing)
 
   if (mode === 'story') {
-    // ── 背后：真实的陆家嘴夜景（现实）──
-    {
-      const RR = 34, lon = [-28, 104], lat = [0.8, 27], rad = Math.PI / 180, yH = -2.2
-      const geo = new THREE.CylinderGeometry(RR, RR, RR * (Math.tan(lat[1] * rad) - Math.tan(lat[0] * rad)), 64, 1, true, Math.PI - (lon[1] - lon[0]) * rad / 2, (lon[1] - lon[0]) * rad)
-      const tex = new THREE.TextureLoader().load('/assets/chars/bund-plate.webp'); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; tex.wrapS = THREE.RepeatWrapping; tex.repeat.x = -1
-      const sky = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, transparent: true, opacity: 0, depthWrite: false, toneMapped: false }))
-      sky.position.y = yH + RR * (Math.tan(lat[1] * rad) + Math.tan(lat[0] * rad)) / 2; sky.rotation.y = 0.05; sky.renderOrder = -1; scene.add(sky)
-      const K = { clear: 0.8, rain: 0.5, snow: 0.6, fog: 0.0 }
-      tick.push((t, dt) => { sky.material.opacity += (K[weather] - sky.material.opacity) * (1 - Math.exp(-dt * 2.4)) })
-    }
+    // 背后不放城市照片：就是暗的影棚底色加雾（天气会改它的颜色）
     // 地上两圈很淡的线，给整个场面一个“地面”
     scene.add(line([...circle(4.4, 0), ...circle(6.4, 0)], 0xffffff, 0.1))
 

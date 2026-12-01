@@ -15,7 +15,5 @@
 
 ## 背景和环境光
 
-| 文件 | 来源 | 许可 |
-| --- | --- | --- |
-| bund-plate.webp | Poly Haven「Shanghai Bund」HDRI（Greg Zaal 摄，2018 年，外滩观景平台，北纬 31.2417 东经 121.486），从 16k 原片裁出陆家嘴一段；压了曝光，把偏紫的天调成蓝灰，江边人群那一截裁掉并压黑 — polyhaven.com/a/shanghai_bund | CC0 |
-| bund-env.jpg | 同一张全景缩小到 1024 像素，用作 3D 画面的环境光和反射 | CC0 |
+2026-12-01 起不再用照片：外滩夜景那两张（bund-plate.webp / bund-env.jpg，Poly Haven CC0）已删除。
+环境反射改用 three 自带的 RoomEnvironment（一间中性的影棚），背后是暗的底色加雾（`src/site/aichar.js`）。

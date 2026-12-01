@@ -201,22 +201,6 @@
 .pg-quiet .pg-row { border-top: 1px solid rgba(242, 239, 232, 0.07); }
 @media (prefers-reduced-motion: reduce) { .pg-quiet .pg-bgv { animation: none; } }
 
-/* ── 合作页：悬在空中的城做背景；文字在哪一边，哪一边压暗 ─────────────────────────────── */
-body[data-sky] { background: #04070a; }
-#sky { opacity: 0; transition: opacity 1.4s var(--ease); }
-.sky-ready #sky { opacity: 1; }
-.sky-shade { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-.sky-shade::before, .sky-shade::after { content: ""; position: absolute; inset: 0; transition: opacity 0.9s var(--ease); }
-.sky-shade::before { background: linear-gradient(90deg, rgba(4, 7, 10, 0.9) 0%, rgba(4, 7, 10, 0.7) 28%, rgba(4, 7, 10, 0.2) 50%, rgba(4, 7, 10, 0) 64%), linear-gradient(180deg, rgba(4, 7, 10, 0.6) 0%, rgba(4, 7, 10, 0) 16%); }
-.sky-shade::after { background: linear-gradient(270deg, rgba(4, 7, 10, 0.9) 0%, rgba(4, 7, 10, 0.7) 28%, rgba(4, 7, 10, 0.2) 50%, rgba(4, 7, 10, 0) 64%), linear-gradient(180deg, rgba(4, 7, 10, 0.6) 0%, rgba(4, 7, 10, 0) 16%); opacity: 0; }
-body[data-skyside="right"] .sky-shade::before { opacity: 0; }
-body[data-skyside="right"] .sky-shade::after { opacity: 1; }
-body[data-skyside="center"] .sky-shade::before { opacity: 0.55; }
-body[data-skyside="center"] .sky-shade::after { opacity: 0.55; }
-/* 合作页的背景已经在文字那一侧压暗了，段落后面那团椭圆的暗影不再需要 */
-body[data-sky] .pg-foot::before, body[data-sky] .pg-lead::before { display: none; }
-body[data-sky] .pg-txt::before, body[data-sky] .pg-two > div::before { display: none; }
-
 /* ── 构建页：每一段旁边一段实拍（.pg-vid）。pr 在右、ptr 在左、wide 是标题下面一条宽幅 ───────────────── */
 .pg-vid { margin: 0; position: relative; flex: 0 1 46%; max-width: 620px; border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 3; background: #0b0d0e; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(241, 237, 228, 0.1); }
 .pg-vid video { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(0.82) contrast(1.04) brightness(0.9); }
@@ -269,27 +253,6 @@ body[data-sky] .pg-txt::before, body[data-sky] .pg-two > div::before { display: 
 .pg-facts svg { border: 0; padding: 0; width: 22px; height: 22px; border-radius: 0; }
 .aicast__nav, .aicast__tg button { border-color: transparent !important; }
 
-/* ── 构建页：实景 + AI（.arv）。底下是实拍的街，上面是路面箭头、店门口的全息店主 ───────────────── */
-.arv { margin: clamp(36px, 6vh, 64px) 0 0; position: relative; width: min(1120px, 100%); aspect-ratio: 1230 / 528; border-radius: 16px; overflow: hidden; background: #0b0d0e; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); }
-.arv video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.8); }
-.arv__nav { position: absolute; inset: 0; width: 100%; height: 100%; }
-.arv__nav polyline { fill: none; stroke: #ffc857; stroke-linecap: round; stroke-linejoin: round; opacity: 0.16; animation: arv-go 1.9s linear infinite; animation-delay: calc(var(--i) * 0.2s); }
-@keyframes arv-go { 0%, 100% { opacity: 0.16; } 12% { opacity: 1; } 40% { opacity: 0.16; } }
-.arv__door { fill: none; stroke: #ffc857; stroke-width: 2; animation: arv-door 2.4s ease-in-out infinite; }
-@keyframes arv-door { 50% { opacity: 0.35; } }
-.arv__npc { position: absolute; left: 36.5%; top: 85%; height: 28%; aspect-ratio: 144 / 191; transform: translate(-50%, -100%); }
-.arv__sprite { position: absolute; inset: 0; background: url("/assets/fx/npc-holo.png") 0 0 / 2400% 100% no-repeat; animation: arv-wave 2s steps(24, jump-none) infinite; filter: drop-shadow(0 0 10px rgba(255, 200, 87, 0.7)); }
-@keyframes arv-wave { to { background-position: 100% 0; } }
-.arv__npc::after { content: ""; position: absolute; left: 50%; bottom: -3%; width: 90%; height: 9%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 200, 87, 0.6), transparent); }
-.arv__voice { position: absolute; left: 96%; top: 2%; display: flex; align-items: center; gap: 2.5px; height: 20px; padding: 0 9px; border-radius: 11px 11px 11px 3px; background: rgba(8, 10, 12, 0.78); }
-.arv__voice i { width: 2.5px; height: 11px; border-radius: 2px; background: #ffc857; animation: aic-bar 0.7s ease-in-out infinite alternate; }
-.arv__voice i:nth-child(2) { animation-delay: -0.5s; } .arv__voice i:nth-child(3) { animation-delay: -0.2s; } .arv__voice i:nth-child(4) { animation-delay: -0.6s; } .arv__voice i:nth-child(5) { animation-delay: -0.35s; }
-@keyframes aic-bar { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
-.arv__tag { position: absolute; margin: 0; font-size: 11.5px; letter-spacing: 0.14em; color: #ffc857; text-shadow: 0 1px 8px #000; }
-.arv__tag--nav { left: 60%; bottom: 9%; }
-.arv__tag--npc { left: 32%; top: 47%; }
-.pg-row--wide .pg-facts { flex-wrap: wrap; }
-@media (prefers-reduced-motion: reduce) { .arv__nav polyline, .arv__sprite, .arv__door, .arv__voice i { animation: none; } .arv__nav polyline { opacity: 0.7; } }
 /* 构建页的背景动起来：一段夜里车流的俯拍跟着滚动走（.pg-bgv 里的画布），压得很暗，字还是最前面 */
 .pg-quiet .pg-bgv canvas { opacity: 1; filter: brightness(0.34) saturate(0.6) contrast(1.1); }
 
@@ -310,3 +273,23 @@ body[data-sky] .pg-txt::before, body[data-sky] .pg-two > div::before { display: 
 }
 /* 构建页：通栏那一段的要点在窄屏上竖排 */
 .pg-hero .pg-lead { font-size: clamp(15px, 1.25vw, 18px); }
+
+/* ── 2026-12-01：画面换成自家的产品片（16:9，画面里有界面和字，所以不裁、不压色）。合作页第一屏是整幅的片子 ── */
+.pg-vid, .pg-vid--wide { aspect-ratio: 16 / 9; }
+.pg-vid { flex: 0 1 52%; max-width: 720px; }
+.pg-vid--wide { flex: none; max-width: none; }
+.pg-vid video, .pg-vid img { width: 100%; height: 100%; object-fit: cover; display: block; filter: none; }
+.pg-vid::after { background: none; }
+@media (max-width: 860px) { .pg-vid, .pg-vid--wide { flex: none; width: 100%; max-width: none; aspect-ratio: 16 / 9; } }
+.pg-hero--film { overflow: hidden; isolation: isolate; }
+.pg-film { position: absolute; inset: 0; z-index: -1; background: #050607; }
+.pg-film video { width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; display: block; }   /* 靠右对齐：片子里的线索卡片在右边，不要被裁掉 */
+.pg-film::after { content: ""; position: absolute; inset: 0; background:
+  linear-gradient(90deg, rgba(5, 6, 7, 0.86) 0%, rgba(5, 6, 7, 0.6) 34%, rgba(5, 6, 7, 0.12) 62%, rgba(5, 6, 7, 0) 80%),
+  linear-gradient(180deg, rgba(5, 6, 7, 0.72) 0%, rgba(5, 6, 7, 0) 22%, rgba(5, 6, 7, 0) 52%, rgba(5, 6, 7, 0.82) 86%, #050607 100%); }
+.pg-about .pg-hero .pg-foot::before { display: none; }
+.pg-about .pg-two > div::before { display: none; }
+@media (max-width: 860px) {
+  .pg-film video { object-position: 38% 50%; }
+  .pg-film::after { background: linear-gradient(180deg, rgba(5, 6, 7, 0.82) 0%, rgba(5, 6, 7, 0.35) 34%, rgba(5, 6, 7, 0.25) 50%, rgba(5, 6, 7, 0.88) 78%, #050607 100%); }
+}

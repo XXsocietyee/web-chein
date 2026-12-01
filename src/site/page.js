@@ -1,10 +1,9 @@
-// 构建、合作等内页：顶栏 + 随滚动变化的真实地图背景（平面 / 实景可切换）+ 滚动播放的视频。
+// 构建、合作等内页：顶栏 + 随滚动变化的真实地图背景（平面 / 实景可切换）+ 滚到眼前才播的产品片。
 // <body data-field="5" data-city="nyc"> 选地图的读法和城市（见 field.js）。
 // 段落上的 data-side="left|right|center" 表示文字在哪一侧：地图往另一侧让。
 import { initChrome, EN } from './chrome.js'
 import { createField, mountStyleSwitch } from './field.js'
 import { initScrub, initVideoBackdrop } from './scrub.js'
-import { createSkyFloat } from './skyfloat.js'
 
 initChrome()
 initScrub()
@@ -15,17 +14,6 @@ const cityName = document.body.dataset.city || 'nyc'
 const field = canvas ? createField(canvas, { cityA: cityName, cityB: cityName, mode, tilt: 1 }) : null
 if (canvas && !field) document.documentElement.classList.add('no-webgl')
 mountStyleSwitch(field, { en: EN })
-// <body data-sky="1">：背景是悬在云海上的城（src/site/skyfloat.js）——一张真实的香港夜景照片做成的图像效果，
-// 跟着页面滚动往前推，鼠标带一点视差。以前那版 Blender 渲染的穿行镜头（scripts/blender/skycity.py）不再用。
-let sky = null
-if (document.body.dataset.sky && document.getElementById('sky')) {
-  sky = createSkyFloat(document.getElementById('sky'), { reduced: matchMedia('(prefers-reduced-motion: reduce)').matches, onReady: () => document.documentElement.classList.add('sky-ready') })
-  if (!sky) document.documentElement.classList.add('no-webgl')
-  const credit = document.createElement('p'); credit.className = 'mapcredit'
-  credit.innerHTML = (EN ? 'Photo: ' : '照片：') + '<a href="https://commons.wikimedia.org/wiki/File:2024-12-27_View_of_Central_and_Sheung_Wan_from_Kowloon_Public_Pier_at_night_2.jpg" target="_blank" rel="noopener">Alexkom000</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>' + (EN ? ' · cut out and composited' : ' · 经裁切与合成')
-  document.body.appendChild(credit)
-}
-
 const plates = [...document.querySelectorAll('.pg-plate, .phone')]
 const sections = [...document.querySelectorAll('[data-side]')]
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -43,12 +31,6 @@ function onScroll() {
     const tilt = y < vh * 0.8 ? 1 - smooth(y / (vh * 0.8)) : (side === 'center' ? 0.55 : side === 'right' ? 0.3 : 0)
     field.set({ ax: cam[0], ay: cam[1], bx: cam[0], by: cam[1], prog: p, tilt, dim: dimK * smooth(y / vh), shift: wide ? (side === 'left' ? 0.3 : side === 'right' ? -0.3 : 0) : 0, span: wide ? 0.26 : 0.34 })
   }
-  if (sky) {
-    let side = 'left', bd = 1e9, dimK = 0.45
-    for (const el of sections) { const r = el.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - vh / 2); if (d < bd) { bd = d; side = el.dataset.side; dimK = el.dataset.dim ? +el.dataset.dim : 0.45 } }
-    document.body.dataset.skyside = side
-    sky.set({ p, shift: vw > 860 ? (side === 'left' ? 1 : side === 'right' ? -1 : 0) : 0, dim: dimK * smooth(y / vh) })
-  }
   if (!reduced) {
     plates.forEach((el, i) => {
       const r = el.getBoundingClientRect()
@@ -63,11 +45,13 @@ window.addEventListener('resize', onScroll)
 onScroll()
 setInterval(onScroll, 500)   // 路线数据是异步到的，到了以后镜头要归位
 
-// 段落旁边的实拍：滚到眼前才开始放，离开就停（省电，也不抢流量）
+// 段落旁边的产品片：只有封面先到（preload="none"），滚到眼前才下载、才播，离开就停。
+// 系统设了“减少动态效果”或浏览器开了省流量（Save-Data）时不播，只留封面。
 {
   const vids = [...document.querySelectorAll('video[data-play]')]
-  if (vids.length && 'IntersectionObserver' in window) {
-    const vo = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting && !reduced) { v.preload = 'auto'; v.play().catch(() => {}) } else v.pause() }), { threshold: 0.25 })
+  const saveData = !!(navigator.connection && navigator.connection.saveData)
+  if (vids.length && 'IntersectionObserver' in window && !reduced && !saveData) {
+    const vo = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting) v.play().catch(() => {}); else v.pause() }), { threshold: 0.25 })
     vids.forEach((v) => vo.observe(v))
   }
 }
