@@ -29,7 +29,16 @@ def subset(src, out, text, extra=()):
 
 subset('GlowSansSC-Normal-Light.otf', 'GlowSansSC-Light.woff2', cjk + latin)
 subset('GlowSansSC-Normal-Book.otf', 'GlowSansSC-Book.woff2', cjk + latin)
-subset('BodoniModa.ttf', 'BodoniModa.woff2', latin)
+# Bodoni Moda 原件是可变字体（字重 400–900）。标题在样式里写的是 600，中文那一半（未来荧黑）不管写多少都用细的一档；
+# 英文和数字也照此办理：把字重钉死在 500（光学尺寸那根轴留着），fonts.css 里按荧黑的两段字重范围各登记一次。
+# 以前只登记了 500 这一个字重，标题写 600 时浏览器选中的是“100–600 的荧黑”，里面没有拉丁字，英文和数字就掉到系统字体上去了。
+from fontTools.ttLib import TTFont
+from fontTools.varLib import instancer
+BODONI_WGHT = 500
+pinned = instancer.instantiateVariableFont(TTFont(os.path.join(SRC, 'BodoniModa.ttf')), {'wght': BODONI_WGHT})
+pinned.save(os.path.join(SRC, 'BodoniModa.pinned.tmp.ttf'))
+subset('BodoniModa.pinned.tmp.ttf', 'BodoniModa.woff2', latin)
+os.remove(os.path.join(SRC, 'BodoniModa.pinned.tmp.ttf'))
 subset('Inter.ttf', 'Inter.woff2', latin)
 
 # ── 正文字体 HarmonyOS Sans SC：每个字重拆成两份 ──────────────────────────────────────────
@@ -38,7 +47,6 @@ subset('Inter.ttf', 'Inter.woff2', latin)
 #   · 原来那一整份留着当后备：页面上出现了文案之外的字（接口返回的名字、用户输入）时，浏览器才去下。
 # 做法是 unicode-range：后声明的规则优先，所以每个 @font-face 先写“整份”，再写“本站用字”。
 # fonts.css 由 scripts/fonts-src/fonts.template.css 生成，别直接改 public 里的那份。
-from fontTools.ttLib import TTFont
 def ranges(cps):
     cps = sorted(cps); out = []; i = 0
     while i < len(cps):
