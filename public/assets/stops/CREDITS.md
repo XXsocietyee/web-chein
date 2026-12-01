@@ -1,6 +1,8 @@
 # 各站照片的来源
 
-全部来自 Wikimedia Commons，按各自的许可使用（署名见下；CC BY-SA 的照片若再修改发布，须用同样的许可）。
+除标为“项目自有”的两张（9914601-0、9914601-2，上海城瘾科技有限公司实地街拍，不授予开放许可）外，全部来自 Wikimedia Commons，按各自的许可使用（署名见下；CC BY-SA 的照片若再修改发布，须用同样的许可）。
+
+表中 9914001-0 及以后各行为 2026-12-01 新增，取自游戏内容库的站点图：在原图基础上做过缩放、裁切（为避免剧透裁去了匾额、路牌、盾徽等），9914001-2 另对井圈刻字做了局部虚化。
 
 | 文件 | 标题 | 作者 | 许可 | 来源 |
 | --- | --- | --- | --- | --- |
@@ -35,3 +37,25 @@
 | 9914001-6.webp | 杭州. 吴山（吴山第一峰. 三茅观：于谦读书处）. - panoramio (1).jpg | Panoramio 用户（见来源页） | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:%E6%9D%AD%E5%B7%9E._%E5%90%B4%E5%B1%B1%EF%BC%88%E5%90%B4%E5%B1%B1%E7%AC%AC%E4%B8%80%E5%B3%B0._%E4%B8%89%E8%8C%85%E8%A7%82%EF%BC%9A%E4%BA%8E%E8%B0%A6%E8%AF%BB%E4%B9%A6%E5%A4%84%EF%BC%89._-_panoramio_(1).jpg |
 | 9913301-5.webp | 天津太古洋行大楼.jpg | TJAchi-STUDIO | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E6%B4%A5%E5%A4%AA%E5%8F%A4%E6%B4%8B%E8%A1%8C%E5%A4%A7%E6%A5%BC.jpg |
 | 9913301-4.webp | 天津四行储蓄会大楼.jpg | TJArchi-Studio | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E6%B4%A5%E5%9B%9B%E8%A1%8C%E5%82%A8%E8%93%84%E4%BC%9A%E5%A4%A7%E6%A5%BC.jpg |
+| 9914001-0.webp | 杭州鼓楼.jpg | 钉钉 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:%E6%9D%AD%E5%B7%9E%E9%BC%93%E6%A5%BC.jpg |
+| 9914001-1.webp | 20260625 Hu Qing Yu Tang 01.jpg | Windmemories | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:20260625_Hu_Qing_Yu_Tang_01.jpg |
+| 9914001-2.webp | 20260906 Qiantang Di-Yi Jing.jpg | Yumeto | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:20260906_Qiantang_Di-Yi_Jing.jpg |
+| 9914001-3.webp | The Original Site of Zhang Xiaoquan Scissors Store 2014-11.JPG | 猫猫的日记本 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:The_Original_Site_of_Zhang_Xiaoquan_Scissors_Store_2014-11.JPG |
+| 9914001-4.webp | The Old Site of Baodashen 2014-11.JPG | 猫猫的日记本 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:The_Old_Site_of_Baodashen_2014-11.JPG |
+| 9913001-1.webp | 20260407 West gate of Dapeng.jpg | Yumeto | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:20260407_West_gate_of_Dapeng.jpg |
+| 9913301-1.webp | British Concession - Former Hongkong and Shanghai Bank Corporation 1925 IMG 4602.jpg | Bjoertvedt | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:British_Concession_-_Former_Hongkong_and_Shanghai_Bank_Corporation_1925_IMG_4602.jpg |
+| 9913301-2.webp | 天津花旗银行大楼.jpg | TJArchi-Studio | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E6%B4%A5%E8%8A%B1%E6%97%97%E9%93%B6%E8%A1%8C%E5%A4%A7%E6%A5%BC.jpg |
+| 9913301-3.webp | 天津麦加利银行大楼.jpg | TJArchi-Studio | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E6%B4%A5%E9%BA%A6%E5%8A%A0%E5%88%A9%E9%93%B6%E8%A1%8C%E5%A4%A7%E6%A5%BC.jpg |
+| 9913401-0.webp | 茂根大楼.jpg | TJAchi-STUDIO | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:%E8%8C%82%E6%A0%B9%E5%A4%A7%E6%A5%BC.jpg |
+| 9913401-1.webp | 常德道107号.jpg | Xrdtj | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:%E5%B8%B8%E5%BE%B7%E9%81%93107%E5%8F%B7.jpg |
+| 9913401-2.webp | 常德道89-91号.jpg | Xrdtj | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:%E5%B8%B8%E5%BE%B7%E9%81%9389-91%E5%8F%B7.jpg |
+| 9913401-3.webp | 常德道83号.jpg | Xrdtj | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:%E5%B8%B8%E5%BE%B7%E9%81%9383%E5%8F%B7.jpg |
+| 9913401-4.webp | 常德道71号.jpg | Xrdtj | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:%E5%B8%B8%E5%BE%B7%E9%81%9371%E5%8F%B7.jpg |
+| 9913501-1.webp | Former Kincheng Banking Corporation Building Shanghai.JPG | Livelikerw | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Former_Kincheng_Banking_Corporation_Building_Shanghai.JPG |
+| 9913501-3.webp | Former Shun Pao Building Shanghai.JPG | Livelikerw | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Former_Shun_Pao_Building_Shanghai.JPG |
+| 9913601-2.webp | Shanghai Telecom Museum.JPG | Livelikerw | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Shanghai_Telecom_Museum.JPG |
+| 9913601-6.webp | General Post Office Building, Shanghai 20250501-1.jpg | Suicasmo | CC0 | https://commons.wikimedia.org/wiki/File:General_Post_Office_Building,_Shanghai_20250501-1.jpg |
+| 9914201-0.webp | Happiness Alley Shanghai.jpeg | Szalai.laci | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Happiness_Alley_Shanghai.jpeg |
+| 9914601-0.webp | 永嘉路陕西南路口，2026-11 实地街拍 | 上海城瘾科技有限公司 | 项目自有 | 本站自有，无外部来源页 |
+| 9914601-1.webp | 慎成里总弄.jpg | Antigng | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:%E6%85%8E%E6%88%90%E9%87%8C%E6%80%BB%E5%BC%84.jpg |
+| 9914601-2.webp | 永嘉路 309 号嘉澜庭入口，2026-11 实地街拍 | 上海城瘾科技有限公司 | 项目自有 | 本站自有，无外部来源页 |
