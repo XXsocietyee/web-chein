@@ -110,6 +110,9 @@
   transform:translate3d(var(--mx,0px), var(--my,0px), 0) scale(0.95);
 }
 .cy-nav-mobile-auth{display:none;}
+/* 顶栏一行：右上角的语言与登录不收缩、不折行 */
+.cy-header__actions{ white-space:nowrap; flex:none; }
+.cy-header__actions > *{ flex:none; }
 .cy-burger{
   display:none; background:none; border:0; cursor:pointer; padding:8px;
   position:absolute; right:18px; top:50%; transform:translateY(-50%);
@@ -607,7 +610,7 @@ body.cy-console-mode main.cy-main {
 .cy-header__lang{
   background:none; border:0; color:inherit; font:inherit; font-size:13px; font-weight:500;
   color:rgba(255,255,255,.74); cursor:pointer; padding:10px 6px; margin-right:6px; letter-spacing:.02em;
-  transition:color .18s ease;
+  transition:color .18s ease; white-space:nowrap;
 }
 .cy-header__lang:hover{ color:#fff; }
 .cy-header__lang:focus-visible{ outline:2px solid #ffc857; outline-offset:2px; }

@@ -780,25 +780,77 @@
       var observedSet = new WeakSet();
       var floatEls = [];
 
-      var io = new IntersectionObserver(function (entries) {
-        var batch = 0;
-        entries.forEach(function (entry) {
-          var el = entry.target;
-          if (entry.isIntersecting) {
-            el.style.setProperty('--cy-delay', Math.min(batch * 55, 200) + 'ms');
-            batch++;
-            el.classList.add('is-inview');
-            setTimeout(function () { el.classList.add('is-settled'); }, 720);
-            io.unobserve(el); // 获奖站原则：揭示后保持常驻清晰，不再回滚闪烁消失
-          }
-        });
-      }, { threshold: 0.05, rootMargin: '0px 0px -24px 0px' });
+      // 浮现是锦上添花，正文看不见才是事故。下面任何一步出问题，都退回“全部直接显示”：
+      //   · IntersectionObserver 建不起来或回调报错；
+      //   · 系统中途切到“减少动态效果”、打印；
+      //   · 自动化浏览器（整页截图不会滚动，观察器永远等不到）；
+      //   · 观察器漏报：滚动停下后，已经在视口里却还没显示的，直接显示。
+      var revealOff = navigator.webdriver === true;
+      var io = null;
+      function showRevealed(el, instant) {
+        el.classList.add('is-inview');
+        if (instant) el.classList.add('is-settled');
+        else setTimeout(function () { el.classList.add('is-settled'); }, 720);
+        if (io) { try { io.unobserve(el); } catch (err) {} }
+      }
+      function revealEverything() {
+        revealOff = true;
+        if (io) { try { io.disconnect(); } catch (err) {} }
+        try {
+          document.querySelectorAll('.cy-sr-reveal:not(.is-inview), .cy-sr-reveal:not(.is-settled)').forEach(function (el) {
+            el.classList.add('is-inview', 'is-settled');
+          });
+        } catch (err) {}
+      }
+      if (!revealOff) {
+        try {
+          io = new IntersectionObserver(function (entries) {
+            try {
+              var batch = 0;
+              entries.forEach(function (entry) {
+                var el = entry.target;
+                if (entry.isIntersecting) {
+                  el.style.setProperty('--cy-delay', Math.min(batch * 55, 200) + 'ms');
+                  batch++;
+                  showRevealed(el, false); // 获奖站原则：揭示后保持常驻清晰，不再回滚闪烁消失
+                }
+              });
+            } catch (err) { revealEverything(); }
+          }, { threshold: 0.05, rootMargin: '0px 0px -24px 0px' });
+        } catch (err) { io = null; revealOff = true; }
+      }
+      if (!revealOff) {
+        var revealSweepTimer = 0;
+        var sweepReveal = function () {
+          if (revealOff) return;
+          try {
+            var vh = window.innerHeight || document.documentElement.clientHeight;
+            document.querySelectorAll('.cy-sr-reveal:not(.is-inview)').forEach(function (el) {
+              var r = el.getBoundingClientRect();
+              if (r.top < vh && r.bottom > 0) showRevealed(el, false);
+            });
+          } catch (err) { revealEverything(); }
+        };
+        var queueSweep = function () { clearTimeout(revealSweepTimer); revealSweepTimer = setTimeout(sweepReveal, 260); };
+        window.addEventListener('scroll', queueSweep, { passive: true });
+        window.addEventListener('resize', queueSweep, { passive: true });
+        window.addEventListener('load', queueSweep);
+        window.addEventListener('pageshow', queueSweep);
+        window.addEventListener('beforeprint', revealEverything);
+        try {
+          var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+          var onMotionChange = function (e) { if (e.matches) revealEverything(); };
+          if (motionQuery.addEventListener) motionQuery.addEventListener('change', onMotionChange);
+          else if (motionQuery.addListener) motionQuery.addListener(onMotionChange);
+        } catch (err) {}
+      }
 
       function registerRevealTargets(root) {
         if (!root || !root.querySelectorAll) return;
         var sel = isHome
           ? '.cy-footer'
           : 'main .cy-h1, main .cy-lead, main .cy-card, main .cy-topic-card, main section, main article, .AppCard, .cy-footer';
+        if (revealOff || !io) return;
         var nodes = root.querySelectorAll(sel);
         nodes.forEach(function (el) {
           if (observedSet.has(el)) return;
@@ -828,17 +880,20 @@
           if (r.top < window.innerHeight * 0.96 && r.bottom > 0) {
             el.classList.add('is-inview', 'is-settled');
           }
-          io.observe(el);
+          try { io.observe(el); } catch (err) { revealEverything(); return; }
           if (el.classList.contains('cy-card') || el.classList.contains('cy-topic-card') || el.classList.contains('AppCard')) {
             floatEls.push(el);
           }
         });
       }
 
-      registerRevealTargets(document);
+      var safeRegister = function (root) {
+        try { registerRevealTargets(root); } catch (err) { revealEverything(); }
+      };
+      safeRegister(document);
       var mainEl = document.querySelector('main');
       if (mainEl && 'MutationObserver' in window) {
-        var mo = new MutationObserver(function () { registerRevealTargets(mainEl); });
+        var mo = new MutationObserver(function () { safeRegister(mainEl); });
         mo.observe(mainEl, { childList: true, subtree: true });
       }
 

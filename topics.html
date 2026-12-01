@@ -76,6 +76,8 @@
     const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const FALLBACK_COVER = '/assets/live-covers/tpl-990051.webp';
     const PAGE = 20;
+    // 列表里用 480 宽的小封面（原图留给主题页）；线上接口返回的行没有小封面这一项，按编号对上
+    const THUMB_BY_ID = Object.fromEntries(REAL_THEME_FALLBACK.filter((x) => x.thumbUrl).map((x) => [String(x.id), x.thumbUrl]));
 
     // 英文版：本页自己的几句话（站壳词表里没有的）
     if (EN) {
@@ -120,7 +122,7 @@
       const pack = (EN ? PACK_LABELS_EN : PACK_LABELS)[item.packType];
       return {
         href: `/topic.html?id=${encodeURIComponent(item.id)}`,
-        cover: item.imgUrl || item.coverImg || FALLBACK_COVER,
+        cover: item.thumbUrl || THUMB_BY_ID[String(item.id)] || item.imgUrl || item.coverImg || FALLBACK_COVER,
         title: (EN && r && r.titleEn) || item.title,
         where: r ? dot(EN ? r.cityEn : city, EN ? r.areaEn : r.area) : (EN ? CITY_EN[city] || city : city),
         kind: r ? dot(EN ? r.genreEn : r.genre, mins(r.mins)) : dot(pack, mins(item.duration)),

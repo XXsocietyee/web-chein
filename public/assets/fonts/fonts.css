@@ -92,7 +92,10 @@ html, body, button, input, textarea, select {
    标题  Chein Display = Bodoni Moda（英文与数字，SIL OFL）+ 未来荧黑 Glow Sans SC Light（中文细黑体，SIL OFL）
    正文  Chein Text    = Inter（英文与数字）+ HarmonyOS Sans SC（中文）
    不再用宋体。页面里写的字重不管是多少，标题一律用细的那一档（下面的字重范围就是为了这个）。 */
-@font-face { font-family: "Chein Display"; src: url("/assets/fonts/BodoniModa.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; unicode-range: U+0000-024F, U+2010-2027, U+2030-205E, U+20AC, U+2190-2199, U+221E; }
+/* Bodoni Moda 的字重钉在 500（build-fonts.py 里做的）。同一份文件登记两次，字重范围跟下面两条荧黑一模一样：
+   浏览器是先按字重选中一组范围相同的规则、再按 unicode-range 分字的；范围对不上，英文和数字就会掉到系统字体（以前只登记 500，标题写 600 时就是这样） */
+@font-face { font-family: "Chein Display"; src: url("/assets/fonts/BodoniModa.woff2") format("woff2"); font-weight: 100 600; font-style: normal; font-display: swap; unicode-range: U+0000-024F, U+2010-2027, U+2030-205E, U+20AC, U+2190-2199, U+221E; }
+@font-face { font-family: "Chein Display"; src: url("/assets/fonts/BodoniModa.woff2") format("woff2"); font-weight: 601 900; font-style: normal; font-display: swap; unicode-range: U+0000-024F, U+2010-2027, U+2030-205E, U+20AC, U+2190-2199, U+221E; }
 @font-face { font-family: "Chein Display"; src: url("/assets/fonts/GlowSansSC-Light.woff2") format("woff2"); font-weight: 100 600; font-style: normal; font-display: swap; unicode-range: U+2E80-9FFF, U+3000-303F, U+FF00-FFEF; }
 @font-face { font-family: "Chein Display"; src: url("/assets/fonts/GlowSansSC-Book.woff2") format("woff2"); font-weight: 601 900; font-style: normal; font-display: swap; unicode-range: U+2E80-9FFF, U+3000-303F, U+FF00-FFEF; }
 @font-face { font-family: "Chein Text"; src: url("/assets/fonts/Inter.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0000-024F, U+2010-2027, U+2030-205E, U+20AC, U+2190-2199, U+221E; }

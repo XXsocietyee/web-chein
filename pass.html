@@ -89,14 +89,14 @@
 
     // 卡面：前七个主题的封面，竖着切成七条
     const wall = document.getElementById('passWall');
-    wall.innerHTML = topics.slice(0, 7).map((t, i) => `<img src="${esc(t.imgUrl)}" alt="" decoding="async" style="--d:${(i * 0.07).toFixed(2)}s" />`).join('');
+    wall.innerHTML = topics.slice(0, 7).map((t, i) => `<img src="${esc(t.thumbUrl || t.imgUrl)}" alt="" decoding="async" style="--d:${(i * 0.07).toFixed(2)}s" />`).join('');
     watch(wall);
 
     // 卡片下面：全部主题排成一条，可以横着滑
     const reel = document.getElementById('passReel');
     reel.innerHTML = topics.map((t) => `
       <a href="/topic.html?id=${encodeURIComponent(t.id)}" data-id="${esc(t.id)}" data-noi18n>
-        <figure><img src="${esc(t.imgUrl)}" alt="" loading="lazy" decoding="async" /></figure>
+        <figure><img src="${esc(t.thumbUrl || t.imgUrl)}" alt="" loading="lazy" decoding="async" /></figure>
         <span>${esc(t.title)}</span>
       </a>`).join('');
     watch(reel);
