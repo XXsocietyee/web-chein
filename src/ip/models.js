@@ -10,24 +10,24 @@ export const MODELS = [
     zh: {
       name: '城市定向',
       one: '跟着一个故事，一站一站走完一条真实的路线。',
-      lead: '每个主题都是一部写在真实地点上的剧本。人到了地方，下一段才解锁；扫码、拍照、答题、对暗号，找到的线索决定结局。',
+      lead: '每个主题都是一部写在真实地点上的剧本。走到起点 300–500 米内，点一下“我已到达”，故事就开始；拍照、答题，找到的线索决定结局。',
       facts: [['32', '个主题，八座城市'], ['90', '分钟左右，1–4 人'], ['¥29.9', '单个主题，或 30 天通行证 ¥39']],
       blocks: [
         { type: 'steps', h: '从组队到结案，一夜怎么玩', items: [
-          ['单人或组队', '一个人也能加入，也可以邀请朋友拼一支 1–6 人的小队。'],
+          ['单人或组队', '一个人也能加入，也可以邀请朋友拼一支 1–4 人的小队。'],
           ['领取身份', '进入故事后各自拿到角色与任务，有人读线索，有人盯时间。'],
-          ['跟着城市走', 'App 用定位和时间逐站解锁剧情，从静安别墅一路推进到外滩。'],
-          ['现场取证', '扫码、拍照、答题、对暗号，把门牌、倒影、传呼代码变成线索。'],
+          ['跟着城市走', '走到起点附近，点一下“我已到达”。剧情一站一站往下走，从静安别墅一路推进到外滩。'],
+          ['现场取证', '拍照、答题，把门牌、倒影、传呼代码变成线索。'],
           ['队友协作', '进度实时共享，不同人看到不同信息，需要拼在一起才完整。'],
           ['结算', '线索完整度与排时间的顺序，决定你们的结局、排名和成就。'],
         ] },
-        { type: 'case', h: '案例 · 那一夜，我们一起当警察', sub: '一条 6.2 公里的上海夜行，把整座城市变成案发现场',
+        { type: 'case', h: '案例 · 那一夜，我们一起当警察', sub: '一条上海夜行，把整座城市变成案发现场',
           p: ['你和朋友组成一支临时小队，沿南京西路一路走到外滩。线索藏在门牌、橱窗、路牌和传呼机代码里。', '走到哪、看见什么、怎么把时间重新排好，决定你们解开的是哪一个版本的结局。'],
-          meta: [['类型', '城市主题 · 实景叙事'], ['人数', '1–6 人'], ['时长', '约 3 小时'], ['路线', '上海 · 静安 → 外滩 6.2 KM']] },
+          meta: [['类型', '城市主题 · 实景叙事'], ['路线', '上海 · 静安 → 外滩']] },
         { type: 'table', h: 'App 怎么撑起这场城市游戏', rows: [
           ['找队友', '邀请 · 匹配 · 队伍房间', '从建队到全员准备，在一个房间里集合。'],
-          ['到现场', 'LBS · 地图 · 路线导航', '任务点和距离实时变化，带你走到下一站。'],
-          ['收线索', '扫码 · 拍照 · 答题 · 口令', '多种验证方式，只有到了现场才能触发。'],
+          ['到现场', '定位 · 地图 · 路线导航', '任务点和距离实时变化，带你走到下一站。'],
+          ['收线索', '拍照 · 答题', '线索在门牌、橱窗和路牌上，到了现场才看得见。'],
           ['推剧情', '任务状态 · 分支条件 · AI 角色', '你的每个选择都在改变下一步走向。'],
           ['协作', '队员状态 · 共享物品 · 分工任务', '不同玩家看到不同信息，缺一不可。'],
           ['完成', '结算 · 排行榜 · 成就 · 奖励', '给出结果，也给出继续游玩的入口。'],
@@ -46,24 +46,24 @@ export const MODELS = [
     en: {
       name: 'City Orienteering',
       one: 'Follow one story down a real route, stop by stop.',
-      lead: 'Every theme is a script written onto real places. The next chapter unlocks only when you arrive; scan, photograph, answer, give the password. The clues you find decide the ending.',
+      lead: 'Every theme is a script written onto real places. Come within 300–500 m of the start and tap “I’m here”, and the story begins; photograph and answer. The clues you find decide the ending.',
       facts: [['32', 'themes across eight cities'], ['90', 'minutes or so, 1–4 players'], ['¥29.9', 'per theme, or ¥39 for a 30-day pass']],
       blocks: [
         { type: 'steps', h: 'One night, from team-up to case closed', items: [
-          ['Solo or team', 'Join alone, or invite friends and form a squad of 1–6.'],
+          ['Solo or team', 'Join alone, or invite friends and form a squad of 1–4.'],
           ['Take a role', 'Each player gets a character and a task: someone reads clues, someone watches the clock.'],
-          ['Follow the city', 'The app unlocks the story stop by stop using location and time, from Jing’an Villa to the Bund.'],
-          ['Collect evidence', 'Scan, photograph, answer, give passwords. Door plates, reflections and pager codes become clues.'],
+          ['Follow the city', 'Get near the start and tap “I’m here”. The story moves on stop by stop, from Jing’an Villa to the Bund.'],
+          ['Collect evidence', 'Photograph and answer. Door plates, reflections and pager codes become clues.'],
           ['Work together', 'Progress is shared live. Each player sees different information, and it only makes sense combined.'],
           ['Results', 'How complete your clues are, and the order you put events in, decide your ending, rank and achievements.'],
         ] },
-        { type: 'case', h: 'Case · The Night We All Played Police', sub: 'A 6.2 km night walk that turns Shanghai into a crime scene',
+        { type: 'case', h: 'Case · The Night We All Played Police', sub: 'A night walk that turns Shanghai into a crime scene',
           p: ['You and your friends form a temporary squad and walk West Nanjing Road all the way to the Bund. Clues hide in door plates, shop windows, street signs and pager codes.', 'Where you go, what you notice and how you put the timeline back together decide which version of the ending you solve.'],
-          meta: [['Type', 'City theme · on-site story'], ['Players', '1–6'], ['Length', 'About 3 hours'], ['Route', 'Shanghai · Jing’an → the Bund, 6.2 km']] },
+          meta: [['Type', 'City theme · on-site story'], ['Route', 'Shanghai · Jing’an → the Bund']] },
         { type: 'table', h: 'How the app holds the game together', rows: [
           ['Find teammates', 'Invites · matching · team room', 'From forming a team to everyone ready, in one room.'],
           ['Get there', 'Location · map · route guidance', 'Task points and distances update live and lead you to the next stop.'],
-          ['Collect clues', 'Scan · photo · quiz · password', 'Several ways to verify, all of which only work on site.'],
+          ['Collect clues', 'Photo · quiz', 'The clues are on door plates, shop windows and street signs; you see them once you are there.'],
           ['Move the plot', 'Task state · branches · AI characters', 'Each choice changes what happens next.'],
           ['Cooperate', 'Team status · shared items · split tasks', 'Players see different information; nobody is spare.'],
           ['Finish', 'Results · leaderboard · achievements · rewards', 'An outcome, and a way into the next game.'],
@@ -87,20 +87,19 @@ export const MODELS = [
     zh: {
       name: '自由探索',
       one: '没有路线，只有一包门店卡，想先去哪家都行。',
-      lead: '买一张探索通行证，得到一组真实门店的卡片。到店扫码、拍照，店员核销，这家店就点亮了。先去哪家，由你决定。',
-      facts: [['0', '条固定路线，顺序自由'], ['3', '步到店：扫码、拍照、核销'], ['每一次', '点亮都经过店员核销']],
+      lead: '买一张探索通行证，得到一组真实门店的卡片。走到门店 300–500 米内，点一下“我已到达”，这家店就点亮了。先去哪家，由你决定。',
+      facts: [['0', '条固定路线，顺序自由'], ['300–500', '米内，点“我已到达”'], ['不用', '店员核验，店家不用配合']],
       blocks: [
-        { type: 'steps', h: '到店三步', items: [
-          ['扫码', '到了店里，扫一下门店的码。'],
-          ['拍照', '拍一张现场的照片，留下你来过的证据。'],
-          ['店员核销', '店员确认后，这家店在你的地图上点亮。'],
+        { type: 'steps', h: '到店两步', items: [
+          ['走到附近', '走到门店 300–500 米内。'],
+          ['点“我已到达”', '这家店在你的地图上点亮。'],
         ] },
         { type: 'prose', h: '定向，还是自由', p: [
           '你现在可以选择城市定向主题：在规定的时间有俱乐部和你一起玩；也可以选择自由探索主题：自己在规定时间内，任意自己探索，或和朋友组队！',
           '没有固定顺序，想先去哪家都行。',
         ] },
         { type: 'prose', h: '对门店意味着什么', p: [
-          '商家看到的不是曝光量，而是核销过的真实客流：谁来了，什么时候来的，店员亲手确认过。',
+          '店家不需要特别配合，也不用店员核验。玩家在店里的消费，和店家当面结算。',
         ] },
       ],
       links: [['看上海的主题', '/topics.html?type=themes&city=%E4%B8%8A%E6%B5%B7', 1], ['30 天通行证 ¥39', '/pass.html'], ['门店怎么接入', '/build.html#merchant']],
@@ -109,20 +108,19 @@ export const MODELS = [
     en: {
       name: 'Free Roam',
       one: 'No route. Just a pack of shop cards, in any order you like.',
-      lead: 'An explorer pass gives you a set of cards for real shops. Scan and photograph at the shop, staff confirm, and the shop is lit. The order is yours.',
-      facts: [['0', 'fixed routes; any order'], ['3', 'steps on site: scan, photo, confirm'], ['Every', 'lit card is confirmed by staff']],
+      lead: 'An explorer pass gives you a set of cards for real shops. Come within 300–500 m of a shop and tap “I’m here”, and the shop is lit. The order is yours.',
+      facts: [['0', 'fixed routes; any order'], ['300–500', 'metres away, tap “I’m here”'], ['No', 'staff check; shops need not take part']],
       blocks: [
-        { type: 'steps', h: 'Three steps at the shop', items: [
-          ['Scan', 'At the shop, scan its code.'],
-          ['Photograph', 'Take one photo on site as proof you were there.'],
-          ['Staff confirm', 'Once staff confirm, the shop lights up on your map.'],
+        { type: 'steps', h: 'Two steps at the shop', items: [
+          ['Get close', 'Come within 300–500 m of the shop.'],
+          ['Tap “I’m here”', 'The shop lights up on your map.'],
         ] },
         { type: 'prose', h: 'Orienteering or free roam', p: [
           'You can choose a City Orienteering theme, where a club plays with you at a set time. Or choose Free Roam: explore however you like within the time limit, alone or with friends.',
           'There is no fixed order. Go to whichever shop you like first.',
         ] },
         { type: 'prose', h: 'What it means for a shop', p: [
-          'A merchant sees verified footfall, not impressions: who came, when, and confirmed by their own staff.',
+          'A shop does not need to do anything special, and staff do not check anyone in. Whatever players spend in the shop is settled with the shop in person.',
         ] },
       ],
       links: [['See themes in Shanghai', '/topics.html?type=themes&city=%E4%B8%8A%E6%B5%B7', 1], ['30-day pass, ¥39', '/pass.html'], ['How shops join', '/build.html#merchant']],
@@ -137,7 +135,7 @@ export const MODELS = [
       name: '城市大富翁',
       one: '把城市当棋盘，和别的队伍争地盘。',
       lead: '真实的街区就是格子。到现场拍照加定位，占下一块地；地盘越多，积分越高。适合俱乐部和朋友组队。',
-      facts: [['1', '张照片加定位，占下一块地'], ['0', '现金，只结算积分'], ['80 m', '以内，本人到场才能领奖']],
+      facts: [['1', '张照片加定位，占下一块地'], ['0', '现金，只结算积分'], ['本人', '到场才能领奖']],
       blocks: [
         { type: 'steps', h: '一局怎么打', items: [
           ['组一支队', '和朋友或俱乐部组成一队。'],
@@ -146,11 +144,11 @@ export const MODELS = [
           ['按积分结算', '只算积分，不涉及现金；奖励要本人到场领取。'],
         ] },
         { type: 'table', h: '不止占地：七种可以套用的对局', note: '城瘾不止一个故事，而是一套能反复组合的城市玩法。同一座城市，可以是一个人的安静探索，也可以是几十人的阵营对抗。每一种模式都规定了人数、时长、目标和结算方式；换一个主题，就能复用同一套玩法。', rows: [
-          ['单人探索', '1 人 · 30–60 分钟', '独自完成路线、线索与隐藏任务。'],
-          ['组队协作', '2–6 人 · 1–2 小时', '队员分工、共享信息、共同解锁。'],
-          ['限时竞速', '多队 · 约 1 小时', '多支队伍在时限内抢完成同一条任务链。'],
-          ['阵营对抗', '2 阵营 · 1–2 小时', '争夺区域、资源或积分。'],
-          ['城市寻宝', '1–6 人 · 1–3 小时', '靠地标、门店与实物线索一路推进。'],
+          ['单人探索', '1 人', '独自完成路线、线索与隐藏任务。'],
+          ['组队协作', '组队', '队员分工、共享信息、共同解锁。'],
+          ['限时竞速', '多队 · 限时', '多支队伍在时限内抢完成同一条任务链。'],
+          ['阵营对抗', '2 阵营', '争夺区域、资源或积分。'],
+          ['城市寻宝', '单人或组队', '靠地标、门店与实物线索一路推进。'],
           ['D20 判定', '全员 · 任意', '用随机判定改变任务风险与剧情结果。'],
           ['排行榜挑战', '多队 · 赛季', '按速度、线索完整度、团队表现结算。'],
         ] },
@@ -168,7 +166,7 @@ export const MODELS = [
       name: 'City Tycoon',
       one: 'The city is the board. Fight other teams for territory.',
       lead: 'Real blocks are the squares. A photo with your location, taken on site, claims one; more territory means more points. Made for clubs and groups of friends.',
-      facts: [['1', 'photo plus location claims a block'], ['0', 'cash; points only'], ['80 m', 'or closer, in person, to collect a prize']],
+      facts: [['1', 'photo plus location claims a block'], ['0', 'cash; points only'], ['In person', 'to collect a prize']],
       blocks: [
         { type: 'steps', h: 'How a match goes', items: [
           ['Form a team', 'Team up with friends or a club.'],
@@ -177,11 +175,11 @@ export const MODELS = [
           ['Settle by points', 'Points only, no cash. Prizes are collected in person.'],
         ] },
         { type: 'table', h: 'More than territory: seven reusable match types', note: 'Chein is a set of city game formats that can be recombined, more than a single story. The same city can be one person’s quiet walk or a faction battle between dozens. Each format fixes player count, length, goal and scoring; change the theme and the same format works again.', rows: [
-          ['Solo exploration', '1 player · 30–60 min', 'Finish the route, clues and hidden tasks alone.'],
-          ['Team co-op', '2–6 players · 1–2 h', 'Split roles, share information, unlock together.'],
-          ['Timed race', 'Several teams · about 1 h', 'Teams race to finish the same task chain in time.'],
-          ['Faction battle', '2 factions · 1–2 h', 'Fight over areas, resources or points.'],
-          ['City treasure hunt', '1–6 players · 1–3 h', 'Advance through landmarks, shops and physical clues.'],
+          ['Solo exploration', '1 player', 'Finish the route, clues and hidden tasks alone.'],
+          ['Team co-op', 'A team', 'Split roles, share information, unlock together.'],
+          ['Timed race', 'Several teams · timed', 'Teams race to finish the same task chain in time.'],
+          ['Faction battle', '2 factions', 'Fight over areas, resources or points.'],
+          ['City treasure hunt', 'Solo or a team', 'Advance through landmarks, shops and physical clues.'],
           ['D20 checks', 'Everyone · any length', 'Random rolls change task risk and plot outcomes.'],
           ['Leaderboard challenge', 'Several teams · a season', 'Scored on speed, clue completeness and teamwork.'],
         ] },

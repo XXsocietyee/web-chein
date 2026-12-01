@@ -129,7 +129,7 @@
               </div>
 
               <div class="cy-field-group">
-                <label class="cy-label" for="topicStory">主题背景故事（journeyStory）*</label>
+                <label class="cy-label" for="topicStory">主题背景故事 *</label>
                 <textarea class="cy-textarea" id="topicStory" style="min-height:76px;" placeholder="描述整个城市主题的世界观与探索目标..."></textarea>
               </div>
 
@@ -167,7 +167,7 @@
                 <input class="cy-input" id="chapName" type="text" placeholder="例如：第一章 · 雾夜电报" />
               </div>
               <div class="cy-field-group">
-                <label class="cy-label" for="chapStory">章节开场剧情块（Story Block）</label>
+                <label class="cy-label" for="chapStory">章节开场剧情</label>
                 <textarea class="cy-textarea" id="chapStory" style="min-height:70px;" placeholder="进入本章节时向玩家展示的剧情文本..."></textarea>
               </div>
             </div>
@@ -242,7 +242,7 @@
           <h2 style="margin:0 0 12px;font-size:20px;color:#fff;">分章节的地图编辑器</h2>
           <p class="cy-muted">把几个真实地标连成一条分章节的路线：</p>
           <ul style="color:var(--cy-mut);font-size:14px;line-height:1.9;padding-left:18px;">
-            <li><strong>真实地理围栏点位：</strong>每个点位绑定经纬度，可以要求玩家走到那里，也可以只做线上剧情。</li>
+            <li><strong>真实点位：</strong>每个点位绑定经纬度，可以要求玩家走到附近点“我已到达”，也可以只做线上剧情。</li>
             <li><strong>商家节点招商：</strong>开启「开放商家节点承接」后，合作门店可在商家工作台报名承接对应章节站点。</li>
           </ul>
         </div>
@@ -300,7 +300,7 @@
           story: '夜色降临，你收到一封来自老洋房的加密信件，请前往第一个坐标点寻找线索。',
           nodes: [
             { name: '起点 · 武康大楼', address: '淮海中路1850号', lat: 31.2116, lng: 121.4384, nodeTime: 15, locationRequired: true, hookText: '观察大楼底层骑楼的拱门数量，输入数字解锁下一站。' },
-            { name: '第二站 · 街角咖啡馆', address: '武康路378号', lat: 31.2145, lng: 121.4372, nodeTime: 20, locationRequired: true, hookText: '向店员说出接头暗号“城瘾夜行”，领取实体线索卡。' },
+            { name: '第二站 · 街角咖啡馆', address: '武康路378号', lat: 31.2145, lng: 121.4372, nodeTime: 20, locationRequired: true, hookText: '数一数店门口招牌上有几个字，输入数字解锁下一站。' },
           ],
         },
       ],
@@ -349,7 +349,7 @@
     // 实时经纬度遥测（NASA Eyes 风格）
     map.on('mousemove', (e) => {
       const el = document.getElementById('mapTelemetry');
-      if (el) el.textContent = `CURSOR: ${e.latlng.lat.toFixed(5)}°N, ${e.latlng.lng.toFixed(5)}°E · Z${map.getZoom()} · GEOFENCE 50M`;
+      if (el) el.textContent = `${e.latlng.lat.toFixed(5)}°N, ${e.latlng.lng.toFixed(5)}°E`;
     });
 
     function renderMapAndStats() {
@@ -367,7 +367,7 @@
             allPoints.push({ lat, lng, name: nd.name, chName: ch.name, seq });
             if (nd.locationRequired) {
               L.circle([lat, lng], {
-                radius: 50,
+                radius: 500,
                 color: '#ff5a36',
                 weight: 1,
                 dashArray: '4 4',
@@ -597,7 +597,7 @@
       if (!dto.title) return showMsg('请填写主题名称', 'err');
       try {
         const res = await createTopicV2(dto);
-        showMsg(saveDraft ? `草稿已保存（Topic ID: ${res.data?.topicId || res.data || '已存'}）` : `多章节主题发布成功（Topic ID: ${res.data?.topicId || res.data}）！`);
+        showMsg(saveDraft ? `草稿已保存（主题编号 ${res.data?.topicId || res.data || '已存'}）` : `多章节主题发布成功（主题编号 ${res.data?.topicId || res.data}）！`);
       } catch (err) {
         showMsg(err.message || '提交失败', 'err');
       }
@@ -692,7 +692,7 @@
             chName: ch.name,
             title: `#${i + 1} ${nd.name}`,
             text: nd.hookText || '抵达此坐标完成任务解锁。',
-            meta: `${nd.locationRequired ? '须到点 GPS 打卡 (50m)' : '纯线上剧情'} · ${nd.address || ''}`,
+            meta: `${nd.locationRequired ? '须到点打卡' : '纯线上剧情'} · ${nd.address || ''}`,
           });
         });
       });

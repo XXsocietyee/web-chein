@@ -149,10 +149,10 @@ IC = {
     'code': '<path d="M9 8l-4 4 4 4M15 8l4 4-4 4M13 5.500l-2 13"/>',
 }
 FACTS = {
-    'how': [('sync', '官网和小程序同步在售', 'On sale on the website and the mini-program alike'), ('refund', '未核销可以申请退款', 'Refund on request if unredeemed')],
+    'how': [('sync', '官网和小程序同步在售', 'On sale on the website and the mini-program alike'), ('refund', '没开玩可以申请退款', 'Refund on request before you start')],
     'ai': [('pin', 'AI 导航：路面上带路', 'AI guide: arrows on the road'), ('bot', 'AI 店主：在店门口等你', 'AI shopkeeper: waiting at the door'), ('wave', '天气和时段会改变剧情', 'Weather and time of day change the plot'), ('scan', '拍照识别线索', 'Photo recognition of clues'), ('doc', '剧本持续修订', 'Scripts keep being revised')],
     'games': [('film', '影视、游戏、品牌', 'Films, games, brands'), ('tag', '独立定价上架', 'Listed at its own price'), ('doc', '合作按项目商定', 'Terms agreed per project')],
-    'merchant': [('scan', '到店扫码，店员核销', 'Scan at the shop, staff confirm'), ('grid', '后台管订单与核销', 'Orders and redemptions in the console'), ('bot', '可配置游戏关卡和 AI 形象', 'Configure a game level and AI avatar')],
+    'merchant': [('pin', '玩家走到 300–500 米内，点“我已到达”', 'Players come within 300–500 m and tap “I’m here”'), ('check', '不用店员核验', 'No staff check'), ('grid', '后台管店铺与订单', 'Shop and orders in the console'), ('bot', '可配置游戏关卡和 AI 形象', 'Configure a game level and AI avatar')],
     'labs': [('pad', '六款示例可以直接玩', 'Six samples you can play now'), ('code', '开源作品，作者与许可已注明', 'Open source, authors and licences credited')],
 }
 
@@ -172,7 +172,7 @@ def row(no, id_, label, label_en, h, h_en, p, p_en, link, link_zh, link_en, img,
 
 # 构建页第二屏：一个主题怎么做出来（地点 → 章节 → 玩法 → 发布）。左边一张示意地图跟着右边四步一步步长出来
 # （src/build-motion.js 切换 is-1 … is-4；样式在 src/styles/build-motion.css）。
-# 每一步的说法都来自创作者工作台（creators.html）里真实有的东西：地图打点、50 米围栏、章节标题与开场剧情、
+# 每一步的说法都来自创作者工作台（creators.html）里真实有的东西：地图打点、章节标题与开场剧情、
 # 点位的谜题 / 打卡要求 / 剧情提示、须到点打卡或纯线上剧情、手机端试玩、票价、组队人数上限、商家承接、先审后发。
 MK_NODES = [  # x, y, 第几章, 须到点打卡?
     (60, 420, 1, True), (150, 330, 1, True), (240, 330, 1, False),
@@ -182,8 +182,8 @@ MK_NODES = [  # x, y, 第几章, 须到点打卡?
 MK_PATHS = ['M60 420H150V330H240', 'M240 330V240H420', 'M420 240V150H330V60H510']
 MK_STEPS = [
     ('地点', 'Places',
-     '在地图上点一下，落一个点位。每个点位有名字、地址、坐标和停留时间，围栏 50 米。',
-     'Tap the map to drop a stop. Each stop has a name, an address, coordinates and a stay time, inside a 50-metre geofence.'),
+     '在地图上点一下，落一个点位。每个点位有名字、地址、坐标和停留时间。',
+     'Tap the map to drop a stop. Each stop has a name, an address, coordinates and a stay time.'),
     ('章节', 'Chapters',
      '把点位编进章节。每一章有标题，和一段进入时给玩家看的开场剧情。',
      'Group the stops into chapters. Each chapter has a title and an opening story shown as players enter.'),
