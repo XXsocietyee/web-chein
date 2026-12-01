@@ -15,6 +15,12 @@ export function translate(root = document) {
   root.querySelectorAll('[data-en-label]').forEach(el => { el.setAttribute('aria-label', el.dataset.enLabel) })
   root.querySelectorAll('[data-en-alt]').forEach(el => { el.setAttribute('alt', el.dataset.enAlt) })
   root.querySelectorAll('[data-en-placeholder]').forEach(el => { el.setAttribute('placeholder', el.dataset.enPlaceholder) })
+  // 画面里烧了字的图和视频：英文版的文件写在 data-en-src / data-en-poster 上（见 scripts/gen-inner-pages.py）
+  root.querySelectorAll('[data-en-poster]').forEach(el => { el.setAttribute('poster', el.dataset.enPoster) })
+  root.querySelectorAll('img[data-en-src], source[data-en-src]').forEach(el => {
+    el.setAttribute('src', el.dataset.enSrc)
+    if (el.tagName === 'SOURCE' && el.parentElement && el.parentElement.load) el.parentElement.load()   // preload="none"：只换地址，不下载
+  })
 }
 
 // 顶栏导航：全站同一组（和 public/site-shell.js 那一套保持一致）。
