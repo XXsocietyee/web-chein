@@ -52,7 +52,7 @@ if (EN) {
     '.skip': 'Skip to the story list',
     '.ft__credit': 'The 3D city on this page is built on the open-source project <a href="https://github.com/huangserva/manhattan-free-roam" target="_blank" rel="noopener noreferrer">manhattan-free-roam</a> (MIT). Models generated with Tripo, CC BY 4.0. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors, ODbL.',
     '.boot__line': 'Loading',
-    '.hd__nav a:nth-child(1)': 'Home', '.hd__nav a:nth-child(2)': 'Modes', '.hd__nav a:nth-child(3)': 'Build', '.hd__nav a:nth-child(4)': 'Partners',
+    '.hd__nav a[href="/"]': 'Home', '.hd__nav a[href="/topics.html"]': 'Themes', '.hd__nav a[href="/ip.html"]': 'Modes', '.hd__nav a[href="/build.html"]': 'Build', '.hd__nav a[href="/about.html"]': 'Partners',
     '#soundLabel': 'Sound on', '#authLink': 'Sign in',
     '.title': '<span class="title__col">Turn the city into a real-world mystery game</span>',
     '.hero__lead': 'Pick a story and walk it on real streets.<br />Door numbers, reflections and things in shop windows are the clues.',
