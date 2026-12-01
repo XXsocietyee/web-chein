@@ -66,18 +66,6 @@
   display:flex; align-items:center; line-height:0;
   text-decoration:none;
 }
-.cy-header__back{
-  position:absolute; left:90px; top:50%; transform:translateY(-50%);
-  background:transparent; border:1px solid rgba(255,255,255,.2); border-radius:999px;
-  padding:5px 12px; color:rgba(255,255,255,.78); font-size:12px; font-weight:500;
-  font-family:inherit; cursor:pointer; white-space:nowrap;
-  transition:border-color .18s ease, color .18s ease, transform .16s ease;
-}
-.cy-header__back:hover{ border-color:#fff; color:#fff; }
-.cy-header__back:active{ transform:translateY(-50%) scale(0.95); }
-@media (max-width: 720px) {
-  .cy-header__back { left: 72px; padding: 4px 10px; font-size: 11px; }
-}
 .cy-header__logo img{
   display:block; height:36px; width:auto;
   filter:invert(1);
@@ -282,7 +270,7 @@ dialog.cy-dialog[open]:where(:not([data-closing])) {
   text-decoration: none; font-size: 14px; transition: background 0.15s;
 }
 .cy-cmdk-item:hover, .cy-cmdk-item:focus-visible, .cy-cmdk-item.is-selected { background: rgba(255, 255, 255, 0.12); color: #fff; outline: none; }
-.cy-cmdk-item span:last-child { font-family: "DM Mono", monospace; font-size: 11px; color: rgba(255, 255, 255, 0.45); }
+.cy-cmdk-item span:last-child { font-family: "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; font-size: 11px; color: rgba(255, 255, 255, 0.45); }
 
 /* ── 深化波次：全站胶片颗粒纹理 + 底部 Diegetic OS 状态条 + 粒子微交互 + 容错抖动 ── */
 .cy-grain {
@@ -307,7 +295,7 @@ dialog.cy-dialog[open]:where(:not([data-closing])) {
   background: rgba(8, 8, 11, 0.72);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  font-family: "DM Mono", ui-monospace, monospace;
+  font-family: "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
   font-size: 11px;
   letter-spacing: 0.06em;
   color: rgba(255, 255, 255, 0.58);
@@ -545,10 +533,10 @@ body.cy-console-mode .cy-os-dock { display: none !important; }
   flex: none;
 }
 .cy-con-user strong { display: block; font-size: 13px; font-weight: 500; color: #fff; }
-.cy-con-user small { display: block; font-family: "DM Mono", monospace; font-size: 10px; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.42); margin-top: 2px; }
+.cy-con-user small { display: block; font-family: "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; font-size: 10px; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.42); margin-top: 2px; }
 .cy-con-nav { display: flex; flex-direction: column; gap: 3px; flex: 1; }
 .cy-con-group {
-  font-family: "DM Mono", monospace;
+  font-family: "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
   font-size: 10px;
   letter-spacing: 0.12em;
   color: rgba(255, 255, 255, 0.34);
@@ -566,7 +554,7 @@ body.cy-console-mode .cy-os-dock { display: none !important; }
   border-left: 2px solid transparent;
   transition: color 0.16s, background 0.16s, border-color 0.16s;
 }
-.cy-con-link em { font-style: normal; font-family: "DM Mono", monospace; font-size: 10px; opacity: 0.45; }
+.cy-con-link em { font-style: normal; font-family: "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; font-size: 10px; opacity: 0.45; }
 .cy-con-link:hover { color: #fff; background: rgba(255, 255, 255, 0.035); }
 .cy-con-link.is-active {
   color: #fff;
@@ -629,3 +617,7 @@ body.cy-console-mode main.cy-main {
 @media(max-width:960px){
   .cy-nav{ background:#08080b; -webkit-backdrop-filter:none; backdrop-filter:none; }
 }
+
+/* ── 2026-12-01：字重。导航、按钮 Medium；页脚小标题 Medium ───────────────── */
+.cy-nav a, .cy-header__pill, .cy-header__lang, .cy-nav-mobile-auth, .cy-auth-dropdown a, .cy-auth-dropdown button { font-weight: 500; }
+.cy-footer h3, .cy-footer h4, .cy-footer strong { font-weight: 500; }

@@ -6,7 +6,7 @@ window.__siteContent = {
     brandStyle: {
       selector: '.brand, .hud__status, .hud__bottom',
       css: {
-        'font-family': "'Inter', system-ui, -apple-system, sans-serif",
+        'font-family': '"HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif',
         'font-size': '13px',
         'font-weight': '500',
         'line-height': '1',
@@ -18,7 +18,7 @@ window.__siteContent = {
     eyebrowStyle: {
       selector: '.eyebrow',
       css: {
-        'font-family': "'Inter', system-ui, -apple-system, sans-serif",
+        'font-family': '"HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif',
         'font-size': '11px',
         'font-weight': '600',
         'line-height': '1',
@@ -30,7 +30,7 @@ window.__siteContent = {
     heroTitleStyle: {
       selector: '#hero-title',
       css: {
-        'font-family': "'Inter', system-ui, -apple-system, sans-serif",
+        'font-family': '"HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif',
         'font-size': 'clamp(46px, 9vw, 112px)',
         'font-weight': '400',
         'line-height': '0.88',
@@ -41,7 +41,7 @@ window.__siteContent = {
     heroCopyStyle: {
       selector: '.hero-panel__copy',
       css: {
-        'font-family': "'Inter', system-ui, -apple-system, sans-serif",
+        'font-family': '"HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif',
         'font-size': 'clamp(14px, 1.35vw, 17px)',
         'font-weight': '400',
         'line-height': '1.55',
@@ -64,7 +64,7 @@ window.__siteContent = {
       navStyle: {
         selector: '.Header-nav button',
         css: {
-          'font-family': "'DM Mono', monospace",
+          'font-family': '"HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif',
           'font-size': '20px',
           'font-weight': '500',
           'line-height': '1',
@@ -97,7 +97,7 @@ window.__siteContent = {
       categoryStyle: {
         selector: '.Hero-hot-badge .font-sans',
         css: {
-          'font-family': "'DM Sans', system-ui, sans-serif",
+          'font-family': '"HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif',
           'font-size': '16px',
           'font-weight': '400',
           'line-height': '1.3',
@@ -109,7 +109,7 @@ window.__siteContent = {
       hotBadgeStyle: {
         selector: '.Hero-hot-badge .font-manuka',
         css: {
-          'font-family': "'Bebas Neue', 'Oswald', sans-serif",
+          'font-family': '"HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif',
           'font-size': '32px',
           'font-weight': '400',
           'line-height': '0.785',
@@ -121,7 +121,7 @@ window.__siteContent = {
       descriptionStyle: {
         selector: '.Hero-description p span',
         css: {
-          'font-family': "'DM Sans', system-ui, sans-serif",
+          'font-family': '"HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif',
           'font-size': '12px',
           'font-weight': '400',
           'line-height': '1.3',
@@ -133,7 +133,7 @@ window.__siteContent = {
       buttonStyle: {
         selector: '.UIBtn',
         css: {
-          'font-family': "'DM Mono', monospace",
+          'font-family': '"HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif',
           'font-size': '12px',
           'font-weight': '500',
           'line-height': '1',
@@ -145,7 +145,7 @@ window.__siteContent = {
       seeAllStyle: {
         selector: '.UILink',
         css: {
-          'font-family': "'DM Mono', monospace",
+          'font-family': '"HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif',
           'font-size': '12px',
           'font-weight': '500',
           'line-height': '1.12',
@@ -274,7 +274,7 @@ window.__siteContent = {
       titleStyle: {
         selector: '.Spotlight-text h2',
         css: {
-          'font-family': "'Bebas Neue', 'Oswald', sans-serif",
+          'font-family': '"HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif',
           'font-size': '30px',
           'font-weight': '400',
           'line-height': '0.785',
@@ -295,7 +295,7 @@ window.__siteContent = {
       paragraphStyle: {
         selector: '.Spotlight-text .desc',
         css: {
-          'font-family': "'DM Sans', system-ui, sans-serif",
+          'font-family': '"HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif',
           'font-size': '14px',
           'font-weight': '400',
           'line-height': '1.3',
@@ -315,7 +315,7 @@ window.__siteContent = {
         nameStyle: {
           selector: '.Spotlight-featured-card .card-text h3',
           css: {
-            'font-family': "'Bebas Neue', 'Oswald', sans-serif",
+            'font-family': '"HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif',
             'font-size': '32px',
             'font-weight': '400',
             'line-height': '1',
@@ -332,7 +332,7 @@ window.__siteContent = {
         descriptionStyle: {
           selector: '.Spotlight-featured-card .card-text p',
           css: {
-            'font-family': "'DM Mono', monospace",
+            'font-family': '"HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif',
             'font-size': '12px',
             'font-weight': '400',
             'line-height': '14px',
@@ -348,7 +348,7 @@ window.__siteContent = {
       titleStyle: {
         selector: '.SectionGridCarousel .section-title h2',
         css: {
-          'font-family': "'Bebas Neue', 'Oswald', sans-serif",
+          'font-family': '"HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif',
           'font-size': '56px',
           'font-weight': '400',
           'line-height': '0.785',
@@ -366,7 +366,7 @@ window.__siteContent = {
       cardCategoryStyle: {
         selector: '.SimpleSlider .pill',
         css: {
-          'font-family': "'DM Mono', monospace",
+          'font-family': '"HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif',
           'font-size': '10px',
           'font-weight': '500',
           'line-height': '1',
@@ -377,7 +377,7 @@ window.__siteContent = {
       cardNameStyle: {
         selector: '.SimpleSlider .AppCard-name',
         css: {
-          'font-family': "'Bebas Neue', 'Oswald', sans-serif",
+          'font-family': '"HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif',
           'font-size': '24px',
           'font-weight': '400',
           'line-height': '1',
@@ -394,7 +394,7 @@ window.__siteContent = {
       cardDescriptionStyle: {
         selector: '.SimpleSlider .AppCard-desc',
         css: {
-          'font-family': "'DM Mono', monospace",
+          'font-family': '"HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif',
           'font-size': '10px',
           'font-weight': '400',
           'line-height': '14px',
@@ -459,7 +459,7 @@ window.__siteContent = {
       brandStyle: {
         selector: '.Footer-big-word',
         css: {
-          'font-family': "'Bebas Neue', 'Oswald', sans-serif",
+          'font-family': '"HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif',
           'font-size': 'clamp(120px, 26vw, 420px)',
           'font-weight': '400',
           'line-height': '0.78',
@@ -472,7 +472,7 @@ window.__siteContent = {
       legalStyle: {
         selector: '.Footer-bottom-inner',
         css: {
-          'font-family': "'DM Mono', monospace",
+          'font-family': '"HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif',
           'font-size': '12px',
           'font-weight': '400',
           'line-height': '14px',
@@ -483,7 +483,7 @@ window.__siteContent = {
       columnTitleStyle: {
         selector: '.Footer-col h4',
         css: {
-          'font-family': "'Bebas Neue', 'Oswald', sans-serif",
+          'font-family': '"HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif',
           'font-size': '26px',
           'font-weight': '400',
           'line-height': '1',
@@ -494,7 +494,7 @@ window.__siteContent = {
       columnLinkStyle: {
         selector: '.Footer-col li a',
         css: {
-          'font-family': "'DM Mono', monospace",
+          'font-family': '"HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif',
           'font-size': '12px',
           'font-weight': '400',
           'line-height': '14px',

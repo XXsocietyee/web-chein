@@ -160,7 +160,7 @@ FACTS = {
     'labs': [('pad', '六款示例可以直接玩', 'Six samples you can play right now'), ('code', '开源作品，作者与许可已注明', 'Open source, with authors and licenses credited')],
 }
 
-def row(no, id_, h, h_en, p, p_en, link, link_zh, link_en):
+def row(id_, h, h_en, p, p_en, link, link_zh, link_en):
     lay, vid, alt_zh, alt_en = SHOW[id_]
     facts = ('<ul class="pg-facts">' + ''.join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{IC[ic]}</svg><span data-en="{en}">{zh}</span></li>' for ic, zh, en in FACTS[id_]) + '</ul>') if FACTS[id_] else ''
     text = f'''<div class="pg-txt rv">
@@ -170,63 +170,10 @@ def row(no, id_, h, h_en, p, p_en, link, link_zh, link_en):
       </div>'''
     shelf = AICFG if vid is None else f'<figure class="pg-vid pg-vid--{lay} rv">{clip(vid, alt_zh, alt_en)}</figure>'
     body = f'{shelf}\n      {text}' if lay == 'ptr' else f'{text}\n      {shelf}'
-    return f'''    <section class="pg-row pg-row--{lay}" id="{id_}" data-no="{no}">
+    bg = ' data-still' if lay == 'wide' else ''     # 通栏的段落：底是这一段片子的封面，糊掉压暗（src/site/site.css）
+    return f'''    <section class="pg-row pg-row--{lay}" id="{id_}"{bg}>
       {body}
     </section>'''
-
-# 构建页第二屏：一个主题怎么做出来（地点 → 章节 → 玩法 → 发布）。左边一张示意地图跟着右边四步一步步长出来
-# （src/build-motion.js 切换 is-1 … is-4；样式在 src/styles/build-motion.css）。
-# 每一步的说法都来自创作者工作台（creators.html）里真实有的东西：地图打点、章节标题与开场剧情、
-# 点位的谜题 / 打卡要求 / 剧情提示、须到点打卡或纯线上剧情、手机端试玩、票价、组队人数上限、商家承接、先审后发。
-MK_NODES = [  # x, y, 第几章, 须到点打卡?
-    (60, 420, 1, True), (150, 330, 1, True), (240, 330, 1, False),
-    (330, 240, 2, True), (420, 240, 2, False),
-    (330, 150, 3, True), (510, 60, 3, True),
-]
-MK_PATHS = ['M60 420H150V330H240', 'M240 330V240H420', 'M420 240V150H330V60H510']
-MK_STEPS = [
-    ('地点', 'Places',
-     '在地图上点一下，落一个点位。每个点位有名字、地址、坐标和停留时间。',
-     'Tap the map to drop a stop. Each stop has a name, an address, coordinates, and how long players stay.'),
-    ('章节', 'Chapters',
-     '把点位编进章节。每一章有标题，和一段进入时给玩家看的开场剧情。',
-     'Group the stops into chapters. Each chapter has a title and an opening story shown as players enter.'),
-    ('玩法', 'Play',
-     '给每个点位写谜题、打卡要求或剧情提示。可以要求到点打卡，也可以是纯线上剧情。写完先在手机上试玩。',
-     'Give each stop a puzzle, a check-in task, or a story hint. A stop can require being there in person or run online only. Then play it through on a phone.'),
-    ('发布', 'Publish',
-     '定票价和组队人数上限，选择是否开放给商家承接。提交后先审核，通过再上线。',
-     'Set the ticket price and the team size, and decide whether shops can host stops. Every theme is reviewed before it goes live.'),
-]
-
-def make():
-    streets = ''.join(f'<path d="M{x} -40V520"/>' for x in range(-30, 600, 90)) + ''.join(f'<path d="M-60 {y}H630"/>' for y in range(-30, 520, 90))
-    nodes = ''.join(
-        f'<g class="mk-nd mk-nd--c{c}{"" if on else " mk-nd--off"}" style="--i:{i}" transform="translate({x} {y})">'
-        f'<circle class="mk-nd__fence" r="26"/><circle class="mk-nd__dot" r="7"/><rect class="mk-nd__off" x="-7" y="-7" width="14" height="14" transform="rotate(45)"/></g>'
-        for i, (x, y, c, on) in enumerate(MK_NODES))
-    paths = ''.join(f'<path class="mk-ch mk-ch--c{i + 1}" pathLength="1" d="{d}"/>' for i, d in enumerate(MK_PATHS))
-    full = MK_PATHS[0] + ''.join(p[p.index('V'):] if p[0] == 'M' else p for p in MK_PATHS[1:])
-    rail = ''.join(f'<a href="#make-{i + 1}" data-en="{en}">{zh}</a>' for i, (zh, en, _, _) in enumerate(MK_STEPS))
-    steps = ''.join(
-        f'<li class="mk__step" id="make-{i + 1}"><h3><i aria-hidden="true">{i + 1}</i><span data-en="{en}">{zh}</span></h3><p data-en="{p_en}">{p}</p></li>'
-        for i, (zh, en, p, p_en) in enumerate(MK_STEPS))
-    return f"""    <section class="mk is-1 is-2 is-3 is-4" id="make">
-      <h2 class="mk__h rv" data-en="How a theme is built">一个主题怎么做出来</h2>
-      <div class="mk__body">
-        <div class="mk__stage">
-          <svg class="mk__map" viewBox="-20 -10 600 500" role="img" aria-label="一条路线的示意图：七个点位，分成三章" data-en-label="Diagram of a route: seven stops in three chapters">
-            <g class="mk-streets">{streets}<path class="mk-river" d="M-60 150C120 110 180 250 330 420S560 470 640 400"/></g>
-            <g class="mk-chs">{paths}</g>
-            <g class="mk-nds">{nodes}</g>
-            <circle class="mk-run" r="6" style="offset-path:path('{full}')"/>
-          </svg>
-          <nav class="mk__rail" aria-label="四步" data-en-label="Four steps">{rail}</nav>
-        </div>
-        <ol class="mk__steps">{steps}</ol>
-      </div>
-      <a class="pg-link mk__go rv" href="/login.html?redirect=%2Fworkspace.html"><span data-en="Open the creator console">打开创作者工作台</span><i aria-hidden="true">→</i></a>
-    </section>"""
 
 GAMES = 6  # 小游戏数量，改了 games-catalog.js 记得同步
 
@@ -259,11 +206,11 @@ BUILD_ROWS = [
 ]
 
 def build():
-    rows = '\n\n'.join(row(f'{i + 1:02d}', *r) for i, r in enumerate(BUILD_ROWS))
+    rows = '\n\n'.join(row(*r) for r in BUILD_ROWS)
     return head('构建 · 城瘾', 'Build · Chein',
                 '一个城瘾主题怎么做出来：在地图上落点位，编成章节，写玩法，审核后发布。也讲玩法模组、模板库、门店接入和 IP 合作。', 'build.html') + f'''
 <body class="pg-video pg-quiet">
-  <a class="skip" href="#make" data-en="Skip to the content">跳到正文</a>
+  <a class="skip" href="#how" data-en="Skip to the content">跳到正文</a>
   <div class="pg-bgv" aria-hidden="true"></div>
 {header('build')}
 
@@ -276,13 +223,11 @@ def build():
       <div class="pg-foot">
         <p class="pg-lead" data-en="Chein is a platform for games played on real streets. Creators write the routes, shops host the stops, clubs bring the group, and players walk it.">城瘾是一个实景游戏平台，游戏在真实的街道上进行。创作者写路线，商家提供地点，俱乐部带队，玩家去走。</p>
         <div class="pg-cta">
-          <a class="btn btn--lamp" href="#make" data-en="How a theme is built">主题怎么做</a>
+          <a class="btn btn--lamp" href="#how" data-en="How a theme is built">主题怎么做</a>
           <a class="btn btn--line" href="/topics.html" data-en="All themes">看全部主题</a>
         </div>
       </div>
     </section>
-
-{make()}
 
 {rows}
 
@@ -297,7 +242,6 @@ def build():
 
 {FOOTER}
   <script type="module" src="/src/site/page.js"></script>
-  <script type="module" src="/src/build-motion.js"></script>
 </body>
 </html>
 '''
@@ -332,7 +276,8 @@ def partner(id_, lay, media, alt_zh, alt_en, h, h_en, p, p_en, link, link_zh, li
         <a class="pg-link" href="{link}"><span data-en="{link_en}">{link_zh}</span><i aria-hidden="true">→</i></a>
       </div>'''
     body = f'{shelf}\n      {text}' if lay == 'ptr' else f'{text}\n      {shelf}'
-    return f'''    <section class="pg-row pg-row--{lay}" id="{id_}">
+    bg = ' data-still' if id_ == 'merchants' else ''
+    return f'''    <section class="pg-row pg-row--{lay}" id="{id_}"{bg}>
       {body}
     </section>'''
 

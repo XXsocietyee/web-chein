@@ -14,8 +14,8 @@
   --rule: rgba(241, 237, 228, 0.14);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --pad: clamp(20px, 5.2vw, 84px);
-  --display: "Chein Display", "Didot", "Bodoni 72", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --font: "Chein Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --display: "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font: "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -659,16 +659,19 @@ html.no-city .ai__chips { display: none; }
   .no-webgl .hero__fallback img:nth-child(2) { transform: translateY(3vh); }
 }
 
-/* 首页自己的正文字体名：只指向站点字符子集（每个字重 0.23 MB）。
-   fonts.css 里整套字体和子集的 unicode-range 是重叠的，Chrome 会把两份都下载（多 1.9 MB）。
-   这里先用只有子集的 “Chein Home”（不写 unicode-range：子集里有的字都用它，拉丁字母和数字也是，跟现在实际渲染出来的一样），
-   子集里没有的字用系统字体（改了文案照常重建子集就不会出现）。只对 <html class="home"> 生效，其它页面不变 */
+/* 首页自己的字体名 “Chein Home”：就是 HarmonyOS Sans SC 的三份站点字符子集（Regular / Medium / Bold，每份约 0.24 MB），
+   不带整份后备 —— 子集里没有的字用系统字体（改了文案照常重建子集就不会出现），首页永远不会去下载 0.95 MB 的整份。
+   字重分档和 fonts.css 一样：100–450 Regular，451–599 Medium，600–900 Bold。只对 <html class="home"> 生效 */
 @font-face { font-family: "Chein Home"; src: url("/assets/fonts/HarmonyOS_Sans_SC_Regular.site.woff2") format("woff2"); font-weight: 100 450; font-style: normal; font-display: swap; }
-@font-face { font-family: "Chein Home"; src: url("/assets/fonts/HarmonyOS_Sans_SC_Medium.site.woff2") format("woff2"); font-weight: 451 900; font-style: normal; font-display: swap; }
-/* “¥” 不在子集里（字体那一步补上之前）：用系统自带的字画它，不为这一个符号去下载整套字体 */
-@font-face { font-family: "Chein Home"; src: local("PingFang SC"), local("Microsoft YaHei"), local("Roboto"), local("Arial"), local("Helvetica Neue"), local("Noto Sans CJK SC"), local("Liberation Sans"), local("DejaVu Sans"); font-weight: 100 450; font-style: normal; unicode-range: U+A5; }
-@font-face { font-family: "Chein Home"; src: local("PingFang SC"), local("Microsoft YaHei"), local("Roboto"), local("Arial"), local("Helvetica Neue"), local("Noto Sans CJK SC"), local("Liberation Sans"), local("DejaVu Sans"); font-weight: 451 900; font-style: normal; unicode-range: U+A5; }
-/* 后面不再跟 “Chein Text”：子集还在下载的那一瞬间，浏览器会顺着这串名字往下找，把整套字体也请下来 */
-html.home { --font: "Chein Home", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; }
-/* fonts.css 给 html、body、button、input… 都写了 “Chein Text”，这里一并改过来 */
+@font-face { font-family: "Chein Home"; src: url("/assets/fonts/HarmonyOS_Sans_SC_Medium.site.woff2") format("woff2"); font-weight: 451 599; font-style: normal; font-display: swap; }
+@font-face { font-family: "Chein Home"; src: url("/assets/fonts/HarmonyOS_Sans_SC_Bold.site.woff2") format("woff2"); font-weight: 600 900; font-style: normal; font-display: swap; }
+html.home { --font: "Chein Home", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; --display: var(--font); }
+/* fonts.css 给 html、body、button、input… 都写了 “HarmonyOS Sans SC”，这里一并改过来 */
 html.home, html.home body, html.home button, html.home input, html.home textarea, html.home select, html.home output { font-family: var(--font); }
+
+/* ── 2026-12-01：全站一个无衬线字族（HarmonyOS Sans SC），字重加粗 ──────────────────────────────
+   标题 Bold（700）；小标题、按钮、导航 Medium（500）；正文 Regular，压在暗底上显得细的那几处提到 Medium */
+h1, h2, .title, .street__line, .go__title, .tuner__name, .rows__name, .ft__brand, .s h2 { font-weight: 700; }
+h3, .how__steps h3, .btn, .hd__nav, .hd__side, .hd__login, .hd__lang, .ft__nav h3, .ai__list b, .q__tag b, .fcards span { font-weight: 500; }
+.hd__nav a, .hd__lang, .hd__sound { opacity: 0.82; }
+.hd__nav a:hover, .hd__nav a[aria-current="page"], .hd__lang:hover { opacity: 1; }

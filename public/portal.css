@@ -13,8 +13,8 @@
   --cy-violet: #6FE3FF;
   --cy-danger: #EB8280;
   --cy-warn: #EBBF9A;
-  --cy-sans: "HarmonyOS Sans SC", "DM Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
-  --cy-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --cy-sans: "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --cy-mono: "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -890,7 +890,7 @@ body.cy-portal .auth-foot { position: static; width: fit-content; max-width: 100
 .cy-console-sidebar { width: 216px !important; padding: 96px 18px 22px !important; background: rgba(5, 6, 7, 0.86) !important; border-right: 1px solid rgba(241, 237, 228, 0.08) !important; }
 body.cy-console-mode main.cy-main { margin-left: 216px !important; padding: 104px clamp(24px, 4vw, 64px) 96px !important; max-width: 1180px !important; }
 .cy-con-user { padding: 0 6px 18px !important; margin-bottom: 14px !important; border: 0 !important; border-bottom: 1px solid rgba(241, 237, 228, 0.1) !important; background: none !important; border-radius: 0 !important; }
-.cy-con-user strong { font-family: "Chein Display", "Didot", "Bodoni 72", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif !important; font-size: 17px !important; font-weight: 600 !important; }
+.cy-con-user strong { font-family: "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif !important; font-size: 17px !important; font-weight: 600 !important; }
 .cy-con-user small { font-family: inherit !important; letter-spacing: 0 !important; font-size: 12px !important; }
 .cy-con-dot { background: #4fd6a8 !important; box-shadow: 0 0 10px #4fd6a8 !important; }
 .cy-con-group { font-family: inherit !important; font-size: 12px !important; letter-spacing: 0 !important; text-transform: none !important; color: rgba(241, 237, 228, 0.45) !important; margin: 20px 6px 6px !important; }
@@ -901,14 +901,14 @@ body.cy-console-mode main.cy-main { margin-left: 216px !important; padding: 104p
 .cy-con-foot button { color: rgba(241, 237, 228, 0.6) !important; }
 @media (max-width: 900px) { body.cy-console-mode main.cy-main { margin-left: 0 !important; padding: 88px 18px 64px !important; } }
 
-.home-hi { margin: 0; font-family: "Chein Display", "Didot", "Bodoni 72", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-weight: 600; font-size: clamp(32px, 4vw, 56px); line-height: 1.12; letter-spacing: 0; color: #f2efe8; }
+.home-hi { margin: 0; font-family: "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; font-weight: 600; font-size: clamp(32px, 4vw, 56px); line-height: 1.12; letter-spacing: 0; color: #f2efe8; }
 .home-hi + .cy-lead { margin-top: 10px; max-width: 30em; }
 .pg-home { gap: 0 !important; margin: 34px 0 40px !important; border-top: 1px solid rgba(241, 237, 228, 0.12); border-bottom: 1px solid rgba(241, 237, 228, 0.12); }
 .pg-home .pg-tile { background: none !important; color: #f2efe8 !important; min-height: 0 !important; padding: 24px 22px 22px !important; gap: 10px; border-left: 1px solid rgba(241, 237, 228, 0.1); justify-content: flex-start !important; transition: background-color 0.25s !important; }
 .pg-home .pg-tile:first-child { border-left: 0; padding-left: 0 !important; }
 .pg-home .pg-tile:hover { transform: none !important; background: rgba(241, 237, 228, 0.04) !important; }
 .pg-home .pg-tile span { font-size: 13px !important; color: rgba(241, 237, 228, 0.6); }
-.pg-home .pg-tile strong { font-family: "Chein Display", "Didot", "Bodoni 72", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-weight: 600 !important; font-size: clamp(24px, 2.6vw, 38px) !important; line-height: 1.15 !important; }
+.pg-home .pg-tile strong { font-family: "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; font-weight: 600 !important; font-size: clamp(24px, 2.6vw, 38px) !important; line-height: 1.15 !important; }
 .pg-home .pg-tile small { font-size: 12px !important; line-height: 1.6; color: rgba(241, 237, 228, 0.5); opacity: 1 !important; }
 .home-cols { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 20px; align-items: start; }
 .home-card { background: rgba(241, 237, 228, 0.035) !important; border: 1px solid rgba(241, 237, 228, 0.09) !important; border-radius: 18px !important; padding: 24px !important; }
@@ -935,8 +935,9 @@ video.auth-field { object-fit: cover; filter: brightness(0.36) contrast(1.1); } 
   --pt-line: rgba(241, 237, 228, 0.14);
   --pt-lamp: #ff5a36;
   position: relative; z-index: 2;
-  max-width: 1320px; margin: 0 auto;
-  padding: 0 clamp(16px, 4.4vw, 64px) clamp(72px, 10vw, 140px);
+  /* 不限宽：各段的底要铺满整个窗口。内容还是最多 1192px 宽，靠两边的留白收住 */
+  --pt-pad: max(clamp(16px, 4.4vw, 64px), calc(50vw - 596px));
+  margin: 0; padding: 0 var(--pt-pad) clamp(72px, 10vw, 140px);
   color: var(--pt-fg);
   overflow-x: clip;
 }
@@ -1127,7 +1128,31 @@ html.en .pt-who li { font-size: clamp(20px, 2.3vw, 34px); }
 .cy-gate__actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .pt-who li:last-child { border-bottom: 0; padding-bottom: 0; }
 
-/* 标题字：字重写 500，英文和数字才会用上 Bodoni（fonts.css 里它只登记了 500 这一档） */
-body.cy-portal .pt-page h1, body.cy-portal .pt-page h2 { font-weight: 500 !important; }
-.pt-split__big, .pt-split__small, .pt-steps li::before { font-family: "Chein Display", "Didot", "Bodoni 72", serif; font-weight: 500; }
 .pt-split__big { letter-spacing: -0.03em; }
+
+/* ── 2026-12-01：字重。标题 Bold，小标题 / 按钮 / 标签 Medium，暗底上的正文 Medium ─────────────────── */
+.cy-h1, .cy-portal h1, .cy-portal h2, .cy-auth-title, .cy-auth-side h1, .cy-auth-side h2, .cy-gate__title,
+body.cy-portal .pt-page h1, body.cy-portal .pt-page h2, .pt-page .pt-h1, .pt-join h2, .pt-split__big, .pt-split__small { font-weight: 700 !important; letter-spacing: 0; }
+.cy-portal h3, .cy-btn, .cy-label, .cy-eyebrow, .cy-tab, .cy-table th, .pt-get h3, .pt-steps h3, .pt-steps li::before, .pt-who li, .pt-split__who, .pt-radius__shop, .pt-radius__m { font-weight: 500; }
+.pt-page .pt-lead, .pt-get p, .pt-steps p, .pt-split__note, .cy-lead, .cy-gate__text { font-weight: 500; }
+.pt-page .pt-h1, html.en .pt-page .pt-h1 { letter-spacing: -0.01em; }
+
+/* ── 2026-12-01：创作者 / 商家 / 俱乐部 介绍页，每一段有自己的底。近黑 → 暖炭灰 → 冷墨蓝 轮着来，
+   每段一块很大的柔光；“三步”那一段的底是这一页对应的产品片封面，糊掉、压暗（public/assets/bg/）。 ── */
+.pt-page { --bg-black: #050607; --bg-warm: #16110d; --bg-ink: #0a121f; }
+.pt-hero, .pt-band { position: relative; isolation: isolate; }
+.pt-hero::before, .pt-band::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--pt-pad) * -1); right: calc(var(--pt-pad) * -1); z-index: -2; pointer-events: none; background: var(--sec-bg, var(--bg-black)); }
+.pt-band { border-top: 0; }
+.pt-band::after { content: ""; position: absolute; top: 0; left: calc(var(--pt-pad) * -1); right: calc(var(--pt-pad) * -1); height: 1px; background: rgba(241, 237, 228, 0.09); pointer-events: none; }
+.pt-hero { --sec-bg: radial-gradient(56vw 80vh at 80% 46%, rgba(255, 90, 54, 0.13), transparent 68%), radial-gradient(44vw 60vh at 0% 100%, rgba(255, 200, 87, 0.07), transparent 70%), var(--bg-black); }
+.pt-who { --sec-bg: radial-gradient(50vw 90% at 0% 40%, rgba(255, 200, 87, 0.10), transparent 70%), var(--bg-warm); }
+.pt-split { --sec-bg: radial-gradient(60vw 100% at 70% 30%, rgba(255, 90, 54, 0.10), transparent 70%), var(--bg-black); }
+.pt-get { --sec-bg: radial-gradient(56vw 100% at 100% 60%, rgba(132, 164, 255, 0.14), transparent 70%), var(--bg-ink); }
+.pt-steps { --still: url("/assets/bg/create.jpg"); --still-tint: #0d0c0a; --still-veil: rgba(13, 12, 10, 0.80); padding-bottom: clamp(72px, 10vw, 140px); }
+[data-theme="merchant"] .pt-steps { --still: url("/assets/bg/merchant.jpg"); --still-tint: #100d08; --still-veil: rgba(16, 13, 8, 0.66); }
+[data-theme="clubs"] .pt-steps { --still: url("/assets/bg/club.jpg"); --still-tint: #120a08; --still-veil: rgba(18, 10, 8, 0.80); }
+.pt-steps::before { background:
+  linear-gradient(180deg, var(--still-tint) 0%, var(--still-veil) 30%, var(--still-veil) 70%, var(--still-tint) 100%),
+  var(--still) center / cover no-repeat, var(--still-tint); }
+.pt-join { margin-top: clamp(56px, 8vw, 120px); }
+.pt-get li, .pt-steps li, .pt-who li { border-color: rgba(241, 237, 228, 0.16); }

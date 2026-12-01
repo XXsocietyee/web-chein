@@ -425,8 +425,8 @@ function baseStyles() {
         --bg: #000;
         --white: #f7f7f7;
         --pill: rgba(21,21,24,0.94);
-        --mono: "Input Mono", "SFMono-Regular", "Roboto Mono", ui-monospace, monospace;
-        --display: "Bebas Neue", Impact, sans-serif;
+        --mono: "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+        --display: "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
         font-family: var(--mono);
       }
       * { box-sizing: border-box; }
@@ -613,7 +613,7 @@ function renderDetail() {
         overflow: hidden;
         border: 10px solid #050505;
         color: #050505;
-        font-family: "Inter", "PingFang SC", "Noto Sans SC", sans-serif;
+        font-family: "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
       }
       .poster-surface::before {
         content: "";
@@ -678,7 +678,7 @@ function renderDetail() {
         filter: blur(34px) grayscale(1) contrast(1.14);
       }
       .project-nightwatch .hero-title {
-        font-family: "Inter", "PingFang SC", "Noto Sans SC", sans-serif;
+        font-family: "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
         top: 620px;
         font-size: clamp(42px, 5.2vw, 82px);
         font-weight: 900;
@@ -703,7 +703,7 @@ function renderDetail() {
         filter: saturate(0.9) contrast(1.06);
       }
       .project-nightwatch .play {
-        font-family: "Inter", "PingFang SC", "Noto Sans SC", sans-serif;
+        font-family: "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
         font-size: 0;
         font-weight: 900;
         text-transform: none;
@@ -716,7 +716,7 @@ function renderDetail() {
       }
       .project-nightwatch .play::after { font-size: 16px; }
       .project-nightwatch .article h2 {
-        font-family: "Inter", "PingFang SC", "Noto Sans SC", sans-serif;
+        font-family: "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
         font-size: clamp(40px, 5vw, 76px);
         font-weight: 900;
         line-height: 1.08;
@@ -1459,7 +1459,7 @@ function renderDetail() {
       .page .ip-copy p {
         margin: 0 0 34px;
         color: rgba(255,255,255,0.78);
-        font-family: "Inter", "PingFang SC", "Noto Sans SC", sans-serif;
+        font-family: "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
         font-size: clamp(18px, 1.5vw, 24px);
         font-weight: 500;
         line-height: 1.82;
