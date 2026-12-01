@@ -1,0 +1,82 @@
+# 合进 main 就自动发布到 chein.ink（业主 2026-12-01 授权）。
+# 流程：构建 → 两项上线检查 → 备份并安装 nginx 配置（nginx -t 不过就恢复旧配置并停下）→ 上传新 release 并切换 current → 线上回查。
+# 需要的仓库 secret：CHEIN_DEPLOY_KEY（部署私钥）。可选 CHEIN_KNOWN_HOSTS（服务器 host key 一行；不配就首次信任）。
+# 回滚：服务器上 ln -sfn releases/<上一个> /www/wwwroot/chein.ink/current；nginx 用同目录下 .bak-<时间> 恢复。
+name: deploy
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['review/**', '**/*.md', 'legacy/**', 'vendor/**']
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-chein
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    env:
+      HOST: root@47.103.124.64
+      VHOST: /www/server/panel/vhost/nginx/html_chein.ink.conf
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Build
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - name: Release checks
+        run: |
+          python3 scripts/qa/check-dist.py
+          python3 scripts/qa/check-links.py
+
+      - name: SSH key
+        env:
+          KEY: ${{ secrets.CHEIN_DEPLOY_KEY }}
+          KNOWN: ${{ secrets.CHEIN_KNOWN_HOSTS }}
+        run: |
+          test -n "$KEY" || { echo "secret CHEIN_DEPLOY_KEY missing"; exit 1; }
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/chengyin_deploy && chmod 600 ~/.ssh/chengyin_deploy
+          if [ -n "$KNOWN" ]; then printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts; else ssh-keyscan -T 20 47.103.124.64 > ~/.ssh/known_hosts 2>/dev/null; fi
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: nginx (backup, install, test, reload)
+        run: |
+          SSH="ssh -i $HOME/.ssh/chengyin_deploy -o IdentitiesOnly=yes $HOST"
+          STAMP=$(date -u +%Y%m%d-%H%M%S)
+          $SSH "test -f $VHOST && cp -a $VHOST $VHOST.bak-$STAMP"
+          scp -i ~/.ssh/chengyin_deploy -o IdentitiesOnly=yes nginx.chein.ink.conf "$HOST:$VHOST.new"
+          $SSH "mkdir -p /var/cache/nginx/chein_tiles && mv $VHOST.new $VHOST && if nginx -t; then nginx -s reload; else cp -a $VHOST.bak-$STAMP $VHOST; nginx -t; echo 'nginx -t failed, old config restored'; exit 1; fi"
+
+      - name: Upload site
+        run: bash scripts/deploy-chein.sh
+
+      - name: Live check
+        run: |
+          sleep 5
+          fail=0
+          for p in "" topics.html topic.html pass.html creators.html merchant.html clubs.html help.html support.html login.html; do
+            c=$(curl -s -o /dev/null -w '%{http_code}' "https://chein.ink/$p"); echo "$c /$p"; [ "$c" = 200 ] || fail=1
+          done
+          w=$(ls dist/assets | grep -m1 'maplibre-gl-worker' || true)
+          [ -z "$w" ] || curl -sI "https://chein.ink/assets/$w" | grep -qi 'content-type: application/javascript' || { echo "map worker MIME wrong"; fail=1; }
+          curl -s https://chein.ink/ | grep -o 'build-version[^>]*' | grep -q "$(git rev-parse --short HEAD)" || { echo "live build-version is not this commit"; fail=1; }
+          exit $fail
+
+      - name: Clean up key
+        if: always()
+        run: rm -f ~/.ssh/chengyin_deploy
