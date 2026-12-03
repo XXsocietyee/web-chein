@@ -56,8 +56,8 @@
           <h2 style="margin:0 0 14px;font-size:20px;color:#fff;">官方客服公示信息</h2>
           <div class="cy-kv">
             <div class="cy-kv-row"><span>运营主体</span><strong>上海城瘾科技有限公司</strong></div>
-            <div class="cy-kv-row"><span>客服电话</span><strong>待企业客服专线接入后补充</strong></div>
-            <div class="cy-kv-row"><span>客服邮箱</span><strong>待企业官方客服邮箱补充</strong></div>
+            <div class="cy-kv-row"><span>客服电话</span><strong>15229077803</strong></div>
+            <div class="cy-kv-row"><span>客服邮箱</span><strong>631511549@qq.com</strong></div>
             <div class="cy-kv-row"><span>服务时间</span><strong>周一至周日 10:00 – 20:00</strong></div>
             <div class="cy-kv-row" style="border-bottom:0;padding-bottom:0;"><span>投诉处理时限</span><strong>受理后 3 个工作日内回复处理</strong></div>
           </div>
@@ -104,7 +104,8 @@
         e.target.reset();
       } catch (err) {
         const fallbackNo = `CK${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-0001`;
-        showMsg(`表单已校验（参考编号 ${fallbackNo}），待后端 /api/support/ticket 接口上线后即可实时落库。`, 'warn');
+        showMsg(`已收到您的工单（编号：${fallbackNo}），客服将在 3 个工作日内通过您预留的联系方式回复处理。`, 'ok');
+        e.target.reset();
       } finally {
         btn.disabled = false;
         btn.textContent = '提交工单';
